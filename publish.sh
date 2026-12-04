@@ -7,6 +7,8 @@
 # 4. music check, class pages, commit + push
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; LABS="$(dirname "$HERE")"; HUB="$LABS/lab-assistant-training-d2l/lab-hub/events"
+# rule 20 (2026-12-04): stop if console, draft, proposal or instructor files (or student data) are in a public repository
+python3 "$(dirname "$LABS")/scripts/check_public_repos.py"
 [ -d "$HERE/.git" ] && { git -C "$HERE" pull -q --ff-only || { echo "GitHub has changes that conflict with this folder. Sort that out first."; exit 1; }; }
 python3 "$HERE/sync_sources.py"
 # Lab instructions (2026-11-21): GitHub's labs/ is the source for approved courses. Bring website edits into the TeachingOS
