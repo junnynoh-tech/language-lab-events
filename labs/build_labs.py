@@ -187,9 +187,9 @@ def build_course(code, R, themes, warn):
         shutil.copytree(work / "course" / "site", dest)
         campuses = load(LABS / "shared" / "campuses.json")["campuses"]
         if C.get("campus_codes"): campuses = [c for c in campuses if c["code"] in C["campus_codes"]]
-        for c in campuses:   # the D2L pages too (announcement, Guidelines Quiz and mini-quiz descriptions), for previews and copying
-            d2l = work / "course" / c["code"] / "d2l"
-            if d2l.exists(): shutil.copytree(d2l, dest / c["code"] / "d2l")
+        for cc in [c["code"] for c in campuses] + ["all"]:   # the D2L pages too (announcement, Guidelines Quiz and mini-quiz descriptions), for previews and copying; all/ = the campus-neutral template copy
+            d2l = work / "course" / cc / "d2l"
+            if d2l.exists(): shutil.copytree(d2l, dest / cc / "d2l")
         byid = {L["id"]: L for L in C["labs"]}
         def vlabs(v):   # the labs in this section type's order, with its own titles
             return [{"n": i, "id": lid, "title": (v.get("overrides", {}).get(lid, {}).get("title") or byid[lid]["title"]), "mode": byid[lid].get("mode", "")}

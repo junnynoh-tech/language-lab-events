@@ -107,10 +107,11 @@ def main():
     if SITE.exists(): shutil.rmtree(SITE)
     SITE.mkdir()
     n = 0
-    for c in B.CAMPUSES:
-        d = SITE / c["code"]; d.mkdir()
-        for f in (B.OUT / c["code"] / "github").glob("*.html"): shutil.copy(f, d / f.name); n += 1
-        for f in (B.OUT / c["code"] / "d2l").glob(f"{B.CODE}-lab-folder-*.html"): shutil.copy(f, d / f.name); n += 1
+    for code in [c["code"] for c in B.CAMPUSES] + ["all"]:   # all/: the campus-neutral copy for the shared lab template (2026-12-07)
+        if not (B.OUT / code).exists(): continue
+        d = SITE / code; d.mkdir()
+        for f in (B.OUT / code / "github").glob("*.html"): shutil.copy(f, d / f.name); n += 1
+        for f in (B.OUT / code / "d2l").glob(f"{B.CODE}-lab-folder-*.html"): shutil.copy(f, d / f.name); n += 1
     (SITE / "index.html").write_text(index(), encoding="utf8")
     print(f"site/: index.html + {n} pages in {len(B.CAMPUSES)} campus folders")
 

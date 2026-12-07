@@ -54,7 +54,15 @@ if C.get("campus_codes"): CAMPUSES = [c for c in CAMPUSES if c["code"] in C["cam
 CAMPUS = CAMPUSES[0]          # the campus being built; set_campus() switches it
 def set_campus(code):
     global CAMPUS
-    CAMPUS = next(c for c in CAMPUSES if c["code"] == code)
+    CAMPUS = NEUTRAL if code == "all" else next(c for c in CAMPUSES if c["code"] == code)
+# One lab template for every campus (2026-12-07, Daniel: "we currently use the same template ... separate folders for
+# campus specific information"). <course>/all/ is a campus-neutral copy of every page: no campus in the headers, and
+# every spot that named one campus lists each of the course's campuses. Each campus also gets a small "Your Language Lab"
+# page for its own folder in the template; whoever rolls a section over selects only that campus's folder (online
+# sections: the campus the Semester plan assigns them). The per-campus pages stay as they are.
+NEUTRAL = {"code": "all", "name": "", "wconline": CAMPUSES[0]["wconline"]}
+ALL = lambda: CAMPUS["code"] == "all"
+def CT(): return "" if ALL() else f" · {e(CAMPUS['name'])}"     # " · Gainesville" in a header, nothing in the neutral copy
 
 def e(s): return html.escape(s, quote=True)
 def es(s):
@@ -549,7 +557,7 @@ def talk_lab0(v):
 <div class="box"><h3>Set up your account (one time)</h3>{steps(l0["steps"])}</div>
 <div class="note"><b>Your labs unlock</b> when you pass the Guidelines Quiz.</div>"""
     tabs = [("assignment", "Lab 0", "Assignment", task, ""), ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v, {"n": 0}), "")]
-    return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"), f'{e(l0["title"])} · Lab page · {e(v["label"])} · {e(CAMPUS["name"])}', console(tabs, "Lab 0 sections"), num="0")
+    return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"), f'{e(l0["title"])} · Lab page · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
 def assignment_tab(L, v):
     if L.get("talk") or L.get("review"): return talk_tab(L, v)
@@ -615,6 +623,7 @@ def vocab_tab(L, v):
     return f'<h2>Vocabulary</h2><p>{intro}</p><div class="subtabs" role="tablist" aria-label="Vocabulary lists">{nav}</div>{panels}'
 
 def emails_html():
+    if ALL(): return "<p>" + "<br>".join(f'<a href="mailto:{c["email"]}">{c["email"]}</a> ({e(c["name"])})' for c in CAMPUSES) + "</p>"
     return f'<p><a href="mailto:{CAMPUS["email"]}">{CAMPUS["email"]}</a> ({e(CAMPUS["name"])} Language Lab)</p>'
 
 def labs_with(v, test):
@@ -721,7 +730,7 @@ def trouble_blocks(v, L=None):
 
 def inlab_tab(context="lab", L=None):
     """Recording Bongo in the Lab, for section types with "inlab" (regular in-person sections)."""
-    rooms = f'<p>{e(CAMPUS["room"])} ({e(CAMPUS["name"])})<br>{e(CAMPUS["hours"])}</p>'
+    rooms = ("<p>" + "<br>".join(f'{e(c["room"])} ({e(c["name"])})' for c in CAMPUSES) + f'<br>{e(CAMPUSES[0]["hours"])}</p>') if ALL() else f'<p>{e(CAMPUS["room"])} ({e(CAMPUS["name"])})<br>{e(CAMPUS["hours"])}</p>'
     intro = ("You can record this lab at home or in the Language Lab." if context == "lab"
              else "You can record your labs at home or in the Language Lab. In the Lab:")
     bring = "Bring your notecard" + (" and slides" if (L and L["mode"] == "Camera + Screen") or context != "lab" else "") + "."
@@ -766,7 +775,7 @@ def bongo_page(L, v):
     if v.get("inlab"):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("lab", L), "lab"))
     return page(f"{C['course']} · Lab {L['n']} · {L['title']}", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Bongo assignment · {e(v["label"])} · {e(CAMPUS["name"])}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
+                f'<span lang="es">{e(L["title"])}</span> · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
 
 def walt_page(L, v):
     """FREN 1002 workshop alternative (2026-11-13, Daniel): the lab page's look and hero image, for students the Lab
@@ -800,7 +809,7 @@ def walt_page(L, v):
             ("submit", "Step 3", "Submit", submit, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), ""),
             ("help", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>" + '<div class="box">' + ul(H["help"]) + "</div>", "")]
     return page(f"{C['course']} · Lab {L['n']} · Workshop alternative", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])} · {e(CAMPUS["name"])}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
+                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
 
 def walt_review_page(L, v):
     """FREN 1002 workshop alternative for a lab with a TalkAbroad conversation (2026-11-16, Daniel), in two parts so no
@@ -839,7 +848,7 @@ def walt_review_page(L, v):
             ("submit", "Step 3", "Submit", submit, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), ""),
             ("help", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>" + '<div class="box">' + ul(H["help"]) + "</div>", "")]
     return page(f"{C['course']} · Lab {L['n']} · Workshop alternative", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])} · {e(CAMPUS["name"])}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
+                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
 
 def lab0_page(v):
     """Lab 0: the Bongo setup check (Camera + Screen, PowerPoint slides). Ungraded; with the
@@ -869,7 +878,7 @@ def lab0_page(v):
     tabs = [("assignment", "Lab 0", "Assignment", task, ""),
             ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v, L), "")]
     return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"),
-                f'{e(l0["title"])} · Bongo assignment · {e(v["label"])} · {e(CAMPUS["name"])}', console(tabs, "Lab 0 sections"), num="0")
+                f'{e(l0["title"])} · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
 # ---------------- LAB folder description ----------------
 
@@ -920,10 +929,10 @@ def folder_page(v):
 <li>Spelling and accents count in fill-in answers. When a question says so, write numbers as words.</li>
 <li>Set up accents <b>before</b> your first quiz.</li></ul></div>
 {K.section("fold", 3)}"""
-    c = CAMPUS
-    camps = f"""<div class="camp"><h3>{e(c["name"])} Language Lab</h3>
+    camp_card = lambda c: f"""<div class="camp"><h3>{e(c["name"])} Language Lab</h3>
 {e(c["coordinator"])}, coordinator<br>{e(c["room"])}<br>{e(c["hours"])}<br>
 <a href="mailto:{c["email"]}">{c["email"]}</a><br>{e(c["phone"])}</div>"""
+    camps = "".join(camp_card(c) for c in CAMPUSES) if ALL() else camp_card(CAMPUS)
     contact = f"""<h2>Contact</h2>
 <div class="grid2">{camps}</div>
 <div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p>{ul(C["email_include"])}</div>
@@ -937,7 +946,7 @@ def folder_page(v):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("folder"), "lab"))
     if C.get("no_accents"): tabs = [x for x in tabs if x[0] != "quizzes"]
     return page(f"{C['course']} · Language Lab", head(""),
-                f"{e(C['course_name'])} · {e(v['sub'])} · {e(CAMPUS['name'])} · {e(v.get('term', SEMESTER))}", console(tabs, "Lab folder sections") + FOLDER_JS, kb=True)
+                f"{e(C['course_name'])} · {e(v['sub'])}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Lab folder sections") + FOLDER_JS, kb=True)
 
 FOLDER_JS = """<script>
 window.addEventListener('DOMContentLoaded', function(){
@@ -1000,10 +1009,10 @@ def announcement_page(v):
 </ol></div>
 <ul class="facts">{facts}</ul>
 {tut}
-<p style="margin-top:14px">Questions? Email the {e(CAMPUS["name"])} Language Lab:</p>{emails_html()}
+<p style="margin-top:14px">Questions? Email {"your campus’s Language Lab" if ALL() else "the " + e(CAMPUS["name"]) + " Language Lab"}:</p>{emails_html()}
 <p lang="es">¡Buen semestre!<br>UNG Language Lab</p>
 </main>"""
-    return page(f"{C['course']} · Language Lab announcement", head(""), f"Welcome · {e(v['sub'])} · {e(CAMPUS['name'])}", body)
+    return page(f"{C['course']} · Language Lab announcement", head(""), f"Welcome · {e(v['sub'])}{CT()}", body)
 
 def keyboard_page():
     body = f"""<main id="main" class="single">
@@ -1023,10 +1032,22 @@ def guidelines_page():
 
 def campus_dir(code): return OUT / code
 
+def your_lab_page():
+    """A campus's own contact page, for its "Your Language Lab" folder in the shared template (2026-12-07)."""
+    c = CAMPUS
+    body = f"""<main id="main" class="wrap">
+<div class="camp" style="max-width:520px"><h3>{e(c["name"])} Language Lab</h3>
+{e(c["coordinator"])}, coordinator<br>{e(c["room"])}<br>{e(c["hours"])}<br>
+<a href="mailto:{c["email"]}">{c["email"]}</a><br>{e(c["phone"])}</div>
+<p style="margin-top:14px"><a class="btn gold" href="{c["wconline"]}" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></p>
+<div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p>{ul(C["email_include"])}</div>
+</main>"""
+    return page(f"{C['course']} · {c['name']} Language Lab", head(""), f"Your Language Lab · {e(c['name'])}", body)
+
 def outputs():
     """Pages for every campus: <course>/<campus>/d2l/... and <course>/<campus>/github/..."""
     out = []
-    for camp in CAMPUSES:
+    for camp in CAMPUSES + [NEUTRAL]:
         set_campus(camp["code"])
         D2L, GH = campus_dir(camp["code"]) / "d2l", campus_dir(camp["code"]) / "github"
         D2L.mkdir(parents=True, exist_ok=True); GH.mkdir(parents=True, exist_ok=True)
@@ -1042,6 +1063,7 @@ def outputs():
                 name = D2L / f"{CODE}-lab-{L['n']}-quiz{quiz_suffix(v)}.html"
                 if MINI_QUIZZES and name not in seen:
                     seen.add(name); out.append((name, quiz_page(L, v)))
+        if camp["code"] != "all": out.append((D2L / f"{CODE}-your-language-lab.html", your_lab_page()))
         out.append((D2L / f"{CODE}-spanish-keyboard.html", keyboard_page()))
         out.append((D2L / f"{CODE}-guidelines-quiz.html", guidelines_page()))
     set_campus(CAMPUSES[0]["code"])
@@ -1054,6 +1076,6 @@ if __name__ == "__main__":
     out = outputs()
     for p, s in out:
         p.write_text(s, encoding="utf8")
-    print(f"{C['course']}: {len(out)} pages written for {len(CAMPUSES)} campuses ({', '.join(c['name'] for c in CAMPUSES)})")
+    print(f"{C['course']}: {len(out)} pages written for {len(CAMPUSES)} campuses ({', '.join(c['name'] for c in CAMPUSES)}) and the campus-neutral template copy (all/)")
     for v in VARIANTS:
         print(f"  {v['label']:10} " + (", ".join(f"Lab {L['n']} {L['title']} ({L['date'].strftime('%b %d') if L['date'] else 'no date'})" for L in v.labs)))
