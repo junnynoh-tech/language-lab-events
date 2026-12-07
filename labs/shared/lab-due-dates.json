@@ -1,7 +1,366 @@
 {
- "_about": "Replace this file with the Semester plan's lab-due-dates.json (Lab calendar › Share › Download), uploaded in the website editor › Lab due dates. Until a course's dates are here, its pages say its due day and time and 'dates in D2L'.",
- "semester": "spring-2027",
- "semester_label": "Spring 2027",
- "generated": "",
- "classes": []
+  "_about": "Published from the Lab console › Semester plan › Lab calendar › Publish to the lab pages. Republish there after any change.",
+  "semester": "spring-2027",
+  "semester_label": "Spring 2027",
+  "generated": "2026-12-07T03:27:03.811Z",
+  "classes": [
+    {
+      "key": "SPAN1001_regular",
+      "class_label": "SPAN1001",
+      "subject": "SPAN",
+      "level": "1001",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-23"
+        }
+      ]
+    },
+    {
+      "key": "SPAN1002_regular",
+      "class_label": "SPAN1002",
+      "subject": "SPAN",
+      "level": "1002",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-23"
+        }
+      ]
+    },
+    {
+      "key": "FREN1001_regular",
+      "class_label": "FREN1001",
+      "subject": "FREN",
+      "level": "1001",
+      "session": "regular",
+      "due_day": "Wednesday",
+      "due_time": "11:59 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-03"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-17"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-03"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-24"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-07"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-21"
+        }
+      ]
+    },
+    {
+      "key": "FREN1002_regular",
+      "class_label": "FREN1002",
+      "subject": "FREN",
+      "level": "1002",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "11:59 PM",
+      "labs": [
+        {
+          "label": "Workshop 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 1",
+          "date": "2027-02-12"
+        },
+        {
+          "label": "Workshop 2",
+          "date": "2027-02-26"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Workshop 3",
+          "date": "2027-03-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Workshop 4",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-04-16"
+        },
+        {
+          "label": "Workshop 5",
+          "date": "2027-04-30"
+        }
+      ]
+    },
+    {
+      "key": "ITAL1001_regular",
+      "class_label": "ITAL1001",
+      "subject": "ITAL",
+      "level": "1001",
+      "session": "regular",
+      "due_day": "Sunday",
+      "due_time": "11:59 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-07"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-21"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-07"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-28"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-11"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-25"
+        }
+      ]
+    },
+    {
+      "key": "ITAL1002_regular",
+      "class_label": "ITAL1002",
+      "subject": "ITAL",
+      "level": "1002",
+      "session": "regular",
+      "due_day": "Sunday",
+      "due_time": "11:59 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-07"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-21"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-07"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-28"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-11"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-25"
+        }
+      ]
+    },
+    {
+      "key": "PORT1001_regular",
+      "class_label": "PORT1001",
+      "subject": "PORT",
+      "level": "1001",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-23"
+        }
+      ]
+    },
+    {
+      "key": "PORT1002_regular",
+      "class_label": "PORT1002",
+      "subject": "PORT",
+      "level": "1002",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        }
+      ]
+    },
+    {
+      "key": "GRMN1001_regular",
+      "class_label": "GRMN1001",
+      "subject": "GRMN",
+      "level": "1001",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-23"
+        }
+      ]
+    },
+    {
+      "key": "GRMN1002_regular",
+      "class_label": "GRMN1002",
+      "subject": "GRMN",
+      "level": "1002",
+      "session": "regular",
+      "due_day": "Friday",
+      "due_time": "5:00 PM",
+      "labs": [
+        {
+          "label": "Lab 1",
+          "date": "2027-02-05"
+        },
+        {
+          "label": "Lab 2",
+          "date": "2027-02-19"
+        },
+        {
+          "label": "Lab 3",
+          "date": "2027-03-05"
+        },
+        {
+          "label": "Lab 4",
+          "date": "2027-03-26"
+        },
+        {
+          "label": "Lab 5",
+          "date": "2027-04-09"
+        },
+        {
+          "label": "Lab 6",
+          "date": "2027-04-23"
+        }
+      ]
+    }
+  ]
 }
