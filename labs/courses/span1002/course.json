@@ -1125,8 +1125,8 @@
   },
   {
    "lab": "salud",
-   "slug": "s2_2",
-   "where": "Question 2 text (section “Un poco de gramática”)",
+   "slug": "q1",
+   "where": "Question 1 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     1
@@ -1156,8 +1156,8 @@
   },
   {
    "lab": "salud",
-   "slug": "s2_3",
-   "where": "Question 3 text (section “Un poco de gramática”)",
+   "slug": "q2",
+   "where": "Question 2 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     2
@@ -1187,13 +1187,13 @@
   },
   {
    "lab": "salud",
-   "slug": "s2_4",
-   "where": "Question 4 text (section “Un poco de gramática”)",
+   "slug": "q4",
+   "where": "Question 4 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     3
    ],
-   "title": "Escucha: pregunta 3",
+   "title": "Escucha: pregunta 4",
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
@@ -1218,13 +1218,13 @@
   },
   {
    "lab": "salud",
-   "slug": "s2_5",
-   "where": "Question 5 text (section “Un poco de gramática”)",
+   "slug": "q5",
+   "where": "Question 5 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     4
    ],
-   "title": "Escucha: pregunta 4",
+   "title": "Escucha: pregunta 5",
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
@@ -1249,13 +1249,13 @@
   },
   {
    "lab": "salud",
-   "slug": "s2_6",
-   "where": "Question 6 text (section “Un poco de gramática”)",
+   "slug": "q6",
+   "where": "Question 6 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     5
    ],
-   "title": "Escucha: pregunta 5",
+   "title": "Escucha: pregunta 6",
    "text": "Listen to the question, then choose the best answer. You may need to select more than one.",
    "media": {
     "inperson": {
