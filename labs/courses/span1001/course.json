@@ -942,6 +942,22 @@
    "tutoring": "online",
    "inlab": false,
    "key": "online"
+  },
+  {
+   "label": "Summer",
+   "sub": "Summer sections",
+   "due_key": "SPAN1001_summer",
+   "term": "Summer session",
+   "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-44661900",
+   "order": [
+    "lab-1",
+    "lab-2",
+    "lab-3",
+    "lab-4"
+   ],
+   "tutoring": "",
+   "inlab": false,
+   "key": "summer"
   }
  ],
  "quiz_exports": {
@@ -983,6 +999,10 @@
     "online": {
      "kind": "kaltura",
      "rcode": "usgx-45407596"
+    },
+    "summer": {
+     "kind": "kaltura",
+     "rcode": "usgx-45407602"
     }
    },
    "media_title": "Mi horario, Ana Martínez (1:40)",
@@ -1004,6 +1024,10 @@
     "online": {
      "kind": "kaltura",
      "rcode": "usgx-45431227"
+    },
+    "summer": {
+     "kind": "kaltura",
+     "rcode": "usgx-45424183"
     }
    },
    "media_title": "Lab 2 quiz audio (0:31)",
