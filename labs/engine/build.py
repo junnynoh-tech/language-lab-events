@@ -1018,10 +1018,10 @@ def announcement_page(v):
              else (f'<li class="due"><b>All labs</b> {when_text(v)}</li>' if C.get("due_day_known") and v.due_day else '<li class="due"><b>Due dates</b> listed in D2L</li>')) + "<li><b>Late work</b> not accepted</li>"
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
-<p>{C['course']} includes {len(v.labs)} short speaking labs. Start with <b>Language Lab Info</b> in Content.</p>
-<div class="btnrow"><a class="btn" href="{e(C["d2l"]["lab_folder"])}">Go to Content</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
+<p>{C['course']} includes {len(v.labs)} short speaking labs. Everything you need is in one page, <b>Language Lab Info</b>: requirements, due dates, accents, help, and your campus Lab’s contact information.</p>
+<div class="btnrow"><a class="btn" href="{CODE}-lab-folder-{v.key}.html" target="_blank" rel="noopener">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
 <div class="box"><h3>Get started</h3><ol class="steps">
-<li>In <b>Content</b>, open <b>Language Lab Info</b> and read it, starting with <b>Requirements</b>.</li>
+<li>Open <b>Language Lab Info</b> (button above; it’s also the first item in the labs in Content) and read it, starting with <b>Requirements</b>.</li>
 <li>Set up Spanish accents on your computer. Steps are in the <b>Quizzes &amp; accents</b> tab.</li>
 <li>Complete <b>Lab 0</b>: pass the <b>Guidelines Quiz</b> (75%), then record the one-minute <b>Bongo setup check</b>. Together they unlock Lab 1.</li>
 <li>For each lab: take the <b>Mini-Quiz</b>, then record the <b>Bongo</b> assignment.</li>
