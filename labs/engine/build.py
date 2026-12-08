@@ -564,7 +564,7 @@ def assignment_tab(L, v):
     facts = [due_chip(L, v), f'<li>{e(L["ch_label"])}</li>', f'<li><b>Mode</b> {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}</li>']
     if length(L): facts.append(f'<li><b>Length</b> {e(length(L))}</li>')
     if L.get("peer"): facts.append('<li><b>+</b> video comment</li>')
-    h = [hero(L), f'<h2>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h2>', '<ul class="facts">' + "".join(facts) + "</ul>", f'<p>{es(L["context"])}</p>']
+    h = [hero(L), f'<h2>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h2>', '<ul class="facts">' + "".join(facts) + "</ul>", f'<p>{es(camp_text(L["context"]))}</p>']
     if "question_groups" in L:
         # Individual assignment with the questions on the page (2026-10-07, SPAN 1002 Labs
         # De compras, Días festivos, La salud; they were Bongo Question & Answer prompts).
@@ -585,9 +585,9 @@ def assignment_tab(L, v):
                  f'<div class="slide-ex"><div class="ok"><b>Good slide</b><span class="t" lang="es">{e(s["good"][0])}</span><span lang="es">{e(s["good"][1])}</span></div>'
                  f'<div class="no"><b>Not this</b><span lang="es">{e(s["bad"])}</span></div></div>')
         if "photo_links" in L and C.get("photo_cards"):
-            h.append(f'<h3>{e(L.get("photo_label", "Photos"))}</h3><div class="pcards">' + "".join(f'<a class="pcard" href="{e(x[1])}" target="_blank" rel="noopener"><b>{e(x[0])}</b><span>{e(x[2])}</span></a>' for x in L["photo_links"]) + "</div>")
+            h.append(f'<h3>{e(L.get("photo_label", "Photos"))}</h3><div class="pcards">' + "".join(f'<a class="pcard" href="{e(x[1])}" target="_blank" rel="noopener"><b>{e(x[0])}</b><span>{e(x[2])}</span></a>' for x in camp_links(L["photo_links"])) + "</div>")
         elif "photo_links" in L:
-            h.append('<p style="margin-top:10px">Photos: ' + " · ".join(f'<a href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>' for x in L["photo_links"]) + "</p>")
+            h.append('<p style="margin-top:10px">Photos: ' + " · ".join(f'<a href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>' for x in camp_links(L["photo_links"])) + "</p>")
         h.append("</div>")
     if "checklist" in L:
         h.append('<div class="box"><h3>Before you record, check that you used:</h3><ul class="check">' + "".join(
@@ -621,6 +621,14 @@ def vocab_tab(L, v):
     intro = "Words for this lab, then the full vocabulary lists by topic." if by_topic else f'{e(L.get("vocab_intro", "Chapters " + L["chapters"]))}. Use these words in your video.'
     if AUDIO: intro = f'{e(L.get("vocab_intro", "Chapters " + L["chapters"]))}. Compare your pronunciation with real speakers: <b>Forvo</b> opens in a new tab. If Forvo has no recording, press <b>▶</b> to hear your device\'s voice.'
     return f'<h2>Vocabulary</h2><p>{intro}</p><div class="subtabs" role="tablist" aria-label="Vocabulary lists">{nav}</div>{panels}'
+
+# a campus's copy names only that campus (2026-12-08, Daniel: "any mention of multiple campuses unified to their specific one;
+# if the CRN doesn't match, the default all-campus page"): campus photo links and "Dahlonega or Gainesville" in a lab's text
+CAMP_RE = re.compile(r"\b(Gainesville|Dahlonega|Oconee|Cumming)((,| or| and|, or|, and) (Gainesville|Dahlonega|Oconee|Cumming))+\b")
+def camp_text(t): return t if ALL() else CAMP_RE.sub(CAMPUS["name"], t)
+def camp_links(links):
+    names = {c["name"] for c in CAMPUSES}
+    return links if ALL() else [x for x in links if x[0] not in names or x[0] == CAMPUS["name"]]
 
 def emails_html():
     if ALL(): return "<p>" + "<br>".join(f'<a href="mailto:{c["email"]}">{c["email"]}</a> ({e(c["name"])})' for c in CAMPUSES) + "</p>"

@@ -33,18 +33,20 @@ html,body{margin:0;padding:0;background:#fff;}
   // The section's CRN (5 digits) is read from this course's address or its D2L title, and matched to the sections the Lab
   // published from the Semester plan (labs/shared/lab-due-dates.json › sections: CRN, course and campus, no names). A campus
   // change in the plan shows here once it's published again. No match (the template, or a section not in the plan yet): all campuses.
-  var CAMPUS = /^([a-z0-9]+)\/campus\//.exec(p);
+  // 2026-12-08: every all-campus page (<course>/all/...) does the same, so the announcement, LAB folder and quiz pages show
+  // the section's own Lab (email, room, coordinator); in the template, or with no match, they list every campus.
+  var CAMPUS = /^([a-z0-9]+)\/(campus|all)\//.exec(p);
   function crns() {
     var t = [location.pathname, document.referrer];
     try { t.push(top.location.pathname, top.document.title); var n = top.document.querySelector('.d2l-navigation-s-title-container, .d2l-navigation-s-link'); if (n) t.push(n.textContent); } catch (e) {}
     var out = []; t.join(' ').replace(/(^|[^0-9])(\d{5})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
   }
   function resolve() {
-    if (!CAMPUS) return Promise.resolve(url);
+    if (!CAMPUS) return Promise.resolve({ url: url, all: url });
     var code = CAMPUS[1], ids = crns();
     return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
       var hit = (d.sections || []).filter(function (x) { return ids.indexOf(String(x.crn)) >= 0 && x.campus; })[0];
-      return url.replace('/' + code + '/campus/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/');
+      return { url: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/'), all: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/all/') };
     });
   }
   function fallback() {
@@ -59,7 +61,9 @@ html,body{margin:0;padding:0;background:#fff;}
     try { m = top.location.pathname.match(/\/d2l\/(?:le|lms|home)\/(?:content\/)?(\d+)/) || top.location.pathname.match(/\/(\d{4,})\//); if (m) return m[1]; } catch (e) {}
     return '';
   }
-  resolve().then(function (u) { url = u; return fetch(url, { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+  resolve().then(function (u) {   // the campus page, or the all-campus one if that campus has no copy of it
+    url = u.url; return fetch(url, { cache: 'no-cache' }).then(function (r) { if (r.ok || u.url === u.all) return r; url = u.all; return fetch(url, { cache: 'no-cache' }); });
+  }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
     var ou = orgUnit();
     if (ou) html = html.split('{orgUnitId}').join(ou);
     var doc = new DOMParser().parseFromString(html, 'text/html');
