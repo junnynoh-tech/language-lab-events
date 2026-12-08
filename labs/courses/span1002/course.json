@@ -1126,7 +1126,7 @@
   {
    "lab": "salud",
    "slug": "q1",
-   "where": "Question 1 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
+   "where": "Listening question 1 (the first “Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     1
@@ -1157,7 +1157,7 @@
   {
    "lab": "salud",
    "slug": "q2",
-   "where": "Question 2 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
+   "where": "Listening question 2 (the second “Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     2
@@ -1187,13 +1187,13 @@
   },
   {
    "lab": "salud",
-   "slug": "q4",
-   "where": "Question 4 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
+   "slug": "q3",
+   "where": "Listening question 3 (the third “Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     3
    ],
-   "title": "Escucha: pregunta 4",
+   "title": "Escucha: pregunta 3",
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
@@ -1218,13 +1218,13 @@
   },
   {
    "lab": "salud",
-   "slug": "q5",
-   "where": "Question 5 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
+   "slug": "q4",
+   "where": "Listening question 4 (the fourth “Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     4
    ],
-   "title": "Escucha: pregunta 5",
+   "title": "Escucha: pregunta 4",
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
@@ -1249,13 +1249,13 @@
   },
   {
    "lab": "salud",
-   "slug": "q6",
-   "where": "Question 6 text (“Listen to the question and pick the answer…”) in “Un poco de gramática”",
+   "slug": "q5",
+   "where": "Listening question 5 (the fifth “Listen to the question and pick the answer…”) in “Un poco de gramática”",
    "item": [
     "Un poco de gramática",
     5
    ],
-   "title": "Escucha: pregunta 6",
+   "title": "Escucha: pregunta 5",
    "text": "Listen to the question, then choose the best answer. You may need to select more than one.",
    "media": {
     "inperson": {
