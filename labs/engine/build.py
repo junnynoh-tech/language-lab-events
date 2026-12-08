@@ -1019,7 +1019,7 @@ def announcement_page(v):
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
 <p>{C['course']} includes {len(v.labs)} short speaking labs. Everything you need is in one page, <b>Language Lab Info</b>: requirements, due dates, accents, help, and your campus Lab’s contact information.</p>
-<div class="btnrow"><a class="btn" href="{CODE}-lab-folder-{v.key}.html" target="_blank" rel="noopener">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
+<div class="btnrow"><a class="btn" href="{e(v.get("lli_link") or "/d2l/le/content/{orgUnitId}/Home")}">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
 <div class="box"><h3>Get started</h3><ol class="steps">
 <li>Open <b>Language Lab Info</b> (button above; it’s also the first item in the labs in Content) and read it, starting with <b>Requirements</b>.</li>
 <li>Set up Spanish accents on your computer. Steps are in the <b>Quizzes &amp; accents</b> tab.</li>
