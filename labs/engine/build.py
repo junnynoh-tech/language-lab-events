@@ -15,7 +15,7 @@ Stone sections don't use lab sessions; like online sections, they book tutoring 
 
 Writes into the course folder (V = variant key):
   d2l/<code>-announcement-V.html        announcement with buttons + getting-started steps
-  d2l/<code>-lab-folder-V.html          LAB folder description
+  d2l/<code>-lab-folder-V.html          Language Lab Info (a topic at the top of the LAB module; file name kept)
   d2l/<code>-guidelines-quiz.html       Guidelines Quiz description
   d2l/<code>-lab-N-quiz[-V].html        mini-quiz descriptions (start page); suffixed only for
                                         variants whose order or dates differ from the first
@@ -897,7 +897,7 @@ def folder_page(v):
     req = f"""<h2>Lab Requirement Summary</h2>
 <ul class="facts"><li><b>{n_labs}</b> labs</li><li><b>{C["points"]}</b> points each</li><li class="due"><b>Due</b> {when_text(v)}</li></ul>
 <p>{es(v.get("credit_line", C["credit_line"]).replace("{N_LABS}", str(n_labs)))}</p>
-<div class="box"><h3>How this folder works</h3><ol class="steps">
+<div class="box"><h3>How the labs work</h3><ol class="steps">
 <li>Complete <b>Lab 0</b> in the first week: pass the <b>Guidelines Quiz</b> (75% or higher; unlimited tries), then record the one-minute <b>Bongo setup check</b>. Together they unlock the labs.</li>
 <li>For each lab, take the <b>Lab Mini-Quiz</b>. It's part of the lab grade.</li>
 <li>Then record the <b>Lab Bongo</b> assignment. Its instructions are inside Bongo.</li>
@@ -927,12 +927,12 @@ def folder_page(v):
 <p class="meta"><b>Complete in the first week</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
 <p style="margin:0">Pass the Guidelines Quiz, then record a one-minute test with your camera and PowerPoint slides. Together they unlock the labs.</p></div></div>""" + rows
     tasks = (f'<h2>Lab tasks</h2><p>{e(v.get("term", SEMESTER))}. ' + (f"All due by {v.due_time}." if v.has_dates else "Due dates are in D2L.") + f"</p>{rows}"
-             '<div class="note" style="margin-top:16px"><b>Don\'t see the labs listed below this description?</b> They unlock when you pass the Guidelines Quiz. '
+             '<div class="note" style="margin-top:16px"><b>Don\'t see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). '
              'Review the <a href="#requirements" data-goto="requirements">Requirements</a> first.</div>')
     wc = tutoring_line(v)
     quizzes = f"""<h2>Quizzes &amp; accents</h2>
 <div class="box"><h3>Mini-quizzes</h3><ul>
-<li>Each lab starts with a mini-quiz in this folder. It's part of the lab grade.</li>
+<li>Each lab starts with a mini-quiz. It's part of the lab grade.</li>
 <li>Some quizzes have a video or audio clip. It plays inside the quiz.</li>
 <li>Spelling and accents count in fill-in answers. When a question says so, write numbers as words.</li>
 <li>Set up accents <b>before</b> your first quiz.</li></ul></div>
@@ -953,8 +953,8 @@ def folder_page(v):
     if v.get("inlab"):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("folder"), "lab"))
     if C.get("no_accents"): tabs = [x for x in tabs if x[0] != "quizzes"]
-    return page(f"{C['course']} · Language Lab", head(""),
-                f"{e(C['course_name'])} · {e(v['sub'])}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Lab folder sections") + FOLDER_JS, kb=True)
+    return page(f"{C['course']} · Language Lab Info", head(""),
+                f"{e(C['course_name'])} · {e(v['sub'])}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Language Lab Info sections") + FOLDER_JS, kb=True)
 
 FOLDER_JS = """<script>
 window.addEventListener('DOMContentLoaded', function(){
@@ -994,7 +994,7 @@ def quiz_page(L, v):
     if items and "Fill in the Blanks" not in types:
         before.append("No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.")
     else:
-        before.append("Spelling and accents count. Set up your Spanish keyboard first: LAB folder description › <b>Quizzes &amp; accents</b>. Inside the quiz there's also a bar to copy accents.")
+        before.append("Spelling and accents count. Set up your Spanish keyboard first: <b>Language Lab Info</b> › <b>Quizzes &amp; accents</b>. Inside the quiz there's also a bar to copy accents.")
     h.append('<div class="box"><h3>Before you start</h3><ul>' + "".join(f"<li>{x}</li>" for x in before) + "</ul></div></main>")
     return page(f"{C['course']} · Lab {L['n']} Mini-Quiz", head("", L["n"]),
                 f'<span lang="es">{e(L["title"])}</span> · Mini-quiz', "\n".join(h), num=str(L["n"]))
@@ -1007,10 +1007,10 @@ def announcement_page(v):
              else (f'<li class="due"><b>All labs</b> {when_text(v)}</li>' if C.get("due_day_known") and v.due_day else '<li class="due"><b>Due dates</b> listed in D2L</li>')) + "<li><b>Late work</b> not accepted</li>"
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
-<p>{C['course']} includes {len(v.labs)} short speaking labs. Everything is in one place: <b>Content › LAB</b>.</p>
-<div class="btnrow"><a class="btn" href="{e(C["d2l"]["lab_folder"])}">Open the LAB folder</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
+<p>{C['course']} includes {len(v.labs)} short speaking labs. Start with <b>Language Lab Info</b> in Content.</p>
+<div class="btnrow"><a class="btn" href="{e(C["d2l"]["lab_folder"])}">Go to Content</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
 <div class="box"><h3>Get started</h3><ol class="steps">
-<li>Open <b>Content › LAB</b> and read the folder description, starting with <b>Requirements</b>.</li>
+<li>In <b>Content</b>, open <b>Language Lab Info</b> and read it, starting with <b>Requirements</b>.</li>
 <li>Set up Spanish accents on your computer. Steps are in the <b>Quizzes &amp; accents</b> tab.</li>
 <li>Complete <b>Lab 0</b>: pass the <b>Guidelines Quiz</b> (75%), then record the one-minute <b>Bongo setup check</b>. Together they unlock Lab 1.</li>
 <li>For each lab: take the <b>Mini-Quiz</b>, then record the <b>Bongo</b> assignment.</li>
@@ -1033,8 +1033,8 @@ def keyboard_page():
 def guidelines_page():
     body = """<main id="main" class="single"><h2>Guidelines Quiz</h2>
 <ul class="facts"><li><b>Pass</b> 75%</li><li><b>Tries</b> unlimited</li><li><b>Counts</b> your highest score</li></ul>
-<p>Read the <b>Requirements</b> tab in the LAB folder description first. The questions come from it.</p>
-<p>Three questions ask you to type a word with an accent. Set up your Spanish keyboard first: LAB folder description › <b>Quizzes &amp; accents</b>.</p>
+<p>Read the <b>Requirements</b> tab in <b>Language Lab Info</b> first. The questions come from it.</p>
+<p>Three questions ask you to type a word with an accent. Set up your Spanish keyboard first: <b>Language Lab Info</b> › <b>Quizzes &amp; accents</b>.</p>
 <p>This is part 1 of Lab 0. Part 2 is the Bongo setup check. Together they unlock your labs.</p></main>"""
     return page(f"{C['course']} · Lab Guidelines Quiz", head(""), "Guidelines Quiz", body)
 

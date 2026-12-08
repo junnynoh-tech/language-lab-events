@@ -96,8 +96,8 @@ def index():
 <ul class="labs" id="labs" aria-label="Labs"></ul>
 <div class="pv"><div class="pvbar"><b id="pvname"></b><a id="pvopen" target="_blank" rel="noopener">Open in a new tab</a></div><iframe id="bongo" title="Bongo instructions"></iframe></div>"""
     req = """<h2>Requirements &amp; help</h2>
-<p>The same LAB folder description you see in D2L: requirements, quizzes and accents, troubleshooting, and contact.</p>
-<div class="pv"><iframe id="folder" title="LAB folder description"></iframe></div>"""
+<p>The same Language Lab Info you see in D2L: requirements, quizzes and accents, troubleshooting, and contact.</p>
+<div class="pv"><iframe id="folder" title="Language Lab Info"></iframe></div>"""
     body = pick + B.console([("labs", "Start here", "My labs", labs, ""), ("help", "From D2L", "Requirements &amp; help", req, "")], "Sections")
     doc = B.page(f"{C['course']} · Language Lab", B.head(""), f"{e(C['course_name'])} · Lab instructions", body)
     doc = doc.replace("</style>", CSS + "</style>", 1).replace("</body>", "<script>" + JS.replace("__DATA__", json.dumps(data(), ensure_ascii=False).replace("</", "<\\/")).replace("__CODE__", B.CODE) + "</script>\n</body>")
