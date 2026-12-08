@@ -1,6 +1,6 @@
 {
  "_about": "Written by labs/build_labs.py. The console's Student view reads it.",
- "built": "2026-12-08T13:38:06Z",
+ "built": "2026-12-08T15:32:49Z",
  "semester": "Spring 2027",
  "courses": {
   "span1001": {
@@ -165,6 +165,7 @@
     "all/d2l/span1001-lab-folder-inperson.html",
     "all/d2l/span1001-lab-folder-online.html",
     "all/d2l/span1001-spanish-keyboard.html",
+    "all/d2l/span1001-your-language-lab.html",
     "all/span1001-lab-0-bongo-inperson.html",
     "all/span1001-lab-0-bongo-online.html",
     "all/span1001-lab-1-bongo-inperson.html",
@@ -550,6 +551,7 @@
     "all/d2l/span1002-lab-folder-stone.html",
     "all/d2l/span1002-lab-folder-summer.html",
     "all/d2l/span1002-spanish-keyboard.html",
+    "all/d2l/span1002-your-language-lab.html",
     "all/span1002-lab-0-bongo-inperson.html",
     "all/span1002-lab-0-bongo-online.html",
     "all/span1002-lab-0-bongo-stone.html",
@@ -1031,6 +1033,7 @@
     "all/d2l/fren1001-lab-folder-online.html",
     "all/d2l/fren1001-lab-folder-summer.html",
     "all/d2l/fren1001-spanish-keyboard.html",
+    "all/d2l/fren1001-your-language-lab.html",
     "all/fren1001-lab-0-bongo-full.html",
     "all/fren1001-lab-0-bongo-inperson.html",
     "all/fren1001-lab-0-bongo-online.html",

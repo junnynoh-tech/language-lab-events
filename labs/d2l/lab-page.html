@@ -23,10 +23,30 @@ html,body{margin:0;padding:0;background:#fff;}
 (function () {
   'use strict';
   var BASE = 'https://junnynoh-tech.github.io/language-lab-events/instructions/';
-  var p = new URLSearchParams(location.search).get('p') || '';
+  var p = (new URLSearchParams(location.search).get('p') || '').trim().replace(/^["'.\/]+|["']+$/g, '').split(/[?#]/)[0].toLowerCase();
   var msg = document.getElementById('msg');
-  if (!/^[a-z0-9]+(\/[a-z0-9-]+)*\.html$/.test(p)) { msg.textContent = 'This Language Lab link is incomplete. Tell your professor or the Language Lab.'; return; }
+  // 2026-12-08: opened by itself (no p=) it now says what it is instead of "incomplete"; a bad p= says what it received
+  if (!p) { msg.innerHTML = '<b>Language Lab page loader.</b> This file shows the Lab’s pages inside D2L when a lab item’s code points to it (<code>lab-page.html?p=…</code>). Opened by itself it has nothing to show, and that’s expected. Keep it in the course’s top folder.'; return; }
+  if (!/^[a-z0-9]+(\/[a-z0-9-]+)*\.html$/.test(p)) { msg.textContent = 'This Language Lab link is incomplete (it asked for “' + p.slice(0, 120) + '”). Tell your professor or the Language Lab.'; return; }
   var url = BASE + p;
+  // the campus contact page (2026-12-08): one code for every campus, p=<course>/campus/d2l/<course>-your-language-lab.html.
+  // The section's CRN (5 digits) is read from this course's address or its D2L title, and matched to the sections the Lab
+  // published from the Semester plan (labs/shared/lab-due-dates.json › sections: CRN, course and campus, no names). A campus
+  // change in the plan shows here once it's published again. No match (the template, or a section not in the plan yet): all campuses.
+  var CAMPUS = /^([a-z0-9]+)\/campus\//.exec(p);
+  function crns() {
+    var t = [location.pathname, document.referrer];
+    try { t.push(top.location.pathname, top.document.title); var n = top.document.querySelector('.d2l-navigation-s-title-container, .d2l-navigation-s-link'); if (n) t.push(n.textContent); } catch (e) {}
+    var out = []; t.join(' ').replace(/(^|[^0-9])(\d{5})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
+  }
+  function resolve() {
+    if (!CAMPUS) return Promise.resolve(url);
+    var code = CAMPUS[1], ids = crns();
+    return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+      var hit = (d.sections || []).filter(function (x) { return ids.indexOf(String(x.crn)) >= 0 && x.campus; })[0];
+      return url.replace('/' + code + '/campus/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/');
+    });
+  }
   function fallback() {
     msg.innerHTML = 'This page didn’t load here. <br><a target="_blank" rel="noopener">Open it in a new tab</a>';
     msg.querySelector('a').href = url;
@@ -39,7 +59,7 @@ html,body{margin:0;padding:0;background:#fff;}
     try { m = top.location.pathname.match(/\/d2l\/(?:le|lms|home)\/(?:content\/)?(\d+)/) || top.location.pathname.match(/\/(\d{4,})\//); if (m) return m[1]; } catch (e) {}
     return '';
   }
-  fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+  resolve().then(function (u) { url = u; return fetch(url, { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
     var ou = orgUnit();
     if (ou) html = html.split('{orgUnitId}').join(ou);
     var doc = new DOMParser().parseFromString(html, 'text/html');

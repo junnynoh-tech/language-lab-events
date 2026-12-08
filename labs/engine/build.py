@@ -1034,6 +1034,10 @@ def campus_dir(code): return OUT / code
 
 def your_lab_page():
     """A campus's own contact page, for its "Your Language Lab" folder in the shared template (2026-12-07)."""
+    if ALL():   # no campus known (the template, or a section not in the Semester plan yet): every campus (2026-12-08)
+        cards = "".join(f'''<div class="camp" style="max-width:520px;margin:0 0 12px"><h3>{e(c["name"])} Language Lab</h3>{e(c["coordinator"])}, coordinator<br>{e(c["room"])}<br>{e(c["hours"])}<br><a href="mailto:{c["email"]}">{c["email"]}</a><br>{e(c["phone"])}<br><a href="{c["wconline"]}" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></div>''' for c in CAMPUSES)
+        body = f'''<main id="main" class="wrap"><p>Your campus’s Language Lab:</p>{cards}<div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p>{ul(C["email_include"])}</div></main>'''
+        return page(f"{C['course']} · Your Language Lab", head(""), "Your Language Lab", body)
     c = CAMPUS
     body = f"""<main id="main" class="wrap">
 <div class="camp" style="max-width:520px"><h3>{e(c["name"])} Language Lab</h3>
@@ -1063,7 +1067,7 @@ def outputs():
                 name = D2L / f"{CODE}-lab-{L['n']}-quiz{quiz_suffix(v)}.html"
                 if MINI_QUIZZES and name not in seen:
                     seen.add(name); out.append((name, quiz_page(L, v)))
-        if camp["code"] != "all": out.append((D2L / f"{CODE}-your-language-lab.html", your_lab_page()))
+        out.append((D2L / f"{CODE}-your-language-lab.html", your_lab_page()))   # 'all' = every campus (the CRN fallback)
         out.append((D2L / f"{CODE}-spanish-keyboard.html", keyboard_page()))
         out.append((D2L / f"{CODE}-guidelines-quiz.html", guidelines_page()))
     set_campus(CAMPUSES[0]["code"])
