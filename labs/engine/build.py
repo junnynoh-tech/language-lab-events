@@ -888,6 +888,20 @@ def lab0_page(v):
     return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"),
                 f'{e(l0["title"])} · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
+def deadline_boxes(dl):
+    """Deadlines in short, labeled pieces (2026-12-08, Daniel: "too dense"). Layout only: the policy sentences are
+    unchanged, split one per line (rule 7)."""
+    sent = lambda t: [x for x in re.split(r"(?<=[.?!])\s+", t.strip()) if x]
+    r, x = sent(POLICY["responsibility"]), sent(POLICY["excused"])
+    tech = [y for y in r if "never extends" not in y]; never = [y for y in r if "never extends" in y]
+    li = lambda L: "".join("<li>" + es(y) + "</li>" for y in L)
+    nv = "".join("<li><b>" + es(y) + "</b></li>" for y in never)
+    if len(x) > 2: ex = '<div class="box"><h3>' + es(x[0]) + '</h3><ol class="steps">' + li(x[1:]) + '</ol></div>'
+    else: ex = '<div class="box"><h3>' + es(x[0]) + '</h3><p>' + es(" ".join(x[1:])) + '</p></div>'
+    return ('<div class="box"><h3>Deadlines</h3><ul><li>' + dl + '</li><li><b>Late work is not accepted.</b></li>' + nv + '</ul></div>'
+            '<div class="box"><h3>Your technology</h3><ul>' + li(tech) + '</ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>'
+            + ex + '<div class="box"><h3>Accommodations</h3><p>' + es(POLICY["accommodations"]) + '</p></div>')
+
 # ---------------- LAB folder description ----------------
 
 def folder_page(v):
@@ -910,10 +924,7 @@ def folder_page(v):
 <ul><li><b>Not allowed:</b> online translators, AI tools (for example ChatGPT or Google Translate), help from another person, or reading from a script.</li>
 <li><b>Allowed while you prepare:</b> {es(v.get("allowed", C["allowed"]))}</li></ul>
 <p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
-<div class="box"><h3>Deadlines and technology</h3><p>{dl} Late work is not accepted.</p>
-<p>{es(POLICY["responsibility"])} If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p>
-<p>{es(POLICY["excused"])}</p>
-<p>{es(POLICY["accommodations"])}</p></div>
+{deadline_boxes(dl)}
 <div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
 <p>Changes to dates or instructions are sent to your UNG email.</p>"""
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
