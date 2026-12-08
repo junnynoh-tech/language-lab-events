@@ -2,7 +2,7 @@
   "_about": "Published from the Lab console › Semester plan › Lab calendar › Publish to the lab pages. Republish there after any change.",
   "semester": "spring-2027",
   "semester_label": "Spring 2027",
-  "generated": "2026-12-07T03:27:03.811Z",
+  "generated": "2026-12-08T13:37:45.932Z",
   "classes": [
     {
       "key": "SPAN1001_regular",
@@ -116,7 +116,7 @@
       "level": "1002",
       "session": "regular",
       "due_day": "Friday",
-      "due_time": "11:59 PM",
+      "due_time": "5:00 PM",
       "labs": [
         {
           "label": "Workshop 1",
