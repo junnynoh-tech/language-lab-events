@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Lab Assistant Availability</title>
+<!-- Lab assistant availability form (2026-12-08; spec: labs/staff-console/AVAILABILITY_REQUESTS_SPEC.md).
+     FERPA: this page holds no data and sends nothing over the network. Answers stay in this browser (to update later) and
+     are saved as a file on the assistant's computer, which they upload to the Lab's OneDrive request folder. The Lab Hub
+     reads that folder on the coordinator's computer. The link carries only the request: campus, semester, dates, due date
+     and the upload folder's link. -->
+<style>
+:root { --navy: #1A3A6B; --gold: #B08D3F; --bg: #F7F7F5; --surface: #FFFFFF; --text: #1F2937; --sub: #5A6472; --line: #DCDDD8; --chip: #EEF0F3;
+  --on: #1A3A6B; --on-ink: #FFFFFF; --away: #F9E3E3; --ok: #1E6B45; --ok-bg: #E3F1E8; --warn: #8A4B08; --warn-bg: #FBEEDB; --bad: #A12A2A; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) { --bg: #0E1F3A; --surface: #132C52; --text: #F7F7F5; --sub: #C9CFD8; --line: #2B4670; --chip: #1C3864;
+  --on: #9CC0F0; --on-ink: #0E1F3A; --ok: #8FD9AE; --ok-bg: #173F33; --warn: #F2C47E; --warn-bg: #4A3415; --bad: #F4A3A3; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "DM Sans", system-ui, Arial, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 700 28px/1.2 Georgia, serif; margin: 4px 0 6px; } h2 { font-size: 19px; margin: 24px 0 8px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0 0; } .facts li { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
+.facts li.due { background: var(--warn-bg); color: var(--warn); font-weight: 700; } .facts li.closed { background: #F9E3E3; color: var(--bad); font-weight: 700; }
+label { font-weight: 600; display: grid; gap: 3px; } input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.btn { font: 600 15px inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; min-height: 40px; }
+.btn.pri { background: var(--navy); color: #fff; border-color: var(--navy); } .btn.sm { padding: 5px 10px; min-height: 32px; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hint { color: var(--sub); font-size: 14px; }
+.gridwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.wk { border-collapse: collapse; width: 100%; min-width: 360px; user-select: none; touch-action: none; }
+table.wk th { font-size: 13px; color: var(--sub); font-weight: 700; padding: 4px; position: sticky; top: 0; background: var(--surface); }
+table.wk td.t { font-size: 13px; color: var(--sub); text-align: right; padding: 0 6px; white-space: nowrap; width: 1%; vertical-align: top; }
+table.wk td.c { padding: 0; border-left: 1px solid var(--line); }
+table.wk tr.hr td.c { border-top: 1px solid var(--line); } table.wk tr.q td.c { border-top: 1px dashed color-mix(in srgb, var(--line) 50%, transparent); }
+.c button { display: block; width: 100%; height: 14px; border: 0; background: transparent; cursor: pointer; padding: 0; }
+.c button[aria-pressed="true"] { background: var(--on); }
+.c button:focus-visible { outline: 3px solid var(--gold); outline-offset: -2px; }
+.tot { font-weight: 700; }
+ul.away { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; } ul.away li { display: flex; gap: 8px; align-items: center; background: var(--chip); border-radius: 8px; padding: 6px 10px; }
+.note { background: var(--ok-bg); color: var(--text); border-radius: 10px; padding: 12px 14px; } .warnbox { background: var(--warn-bg); border-radius: 10px; padding: 12px 14px; }
+.err { color: var(--bad); font-weight: 700; min-height: 1.4em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } h1 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <p class="eyebrow" id="eyebrow">UNG Language Lab</p>
+  <h1>Your availability</h1>
+  <div class="card" id="req"></div>
+
+  <h2>Who you are</h2>
+  <div class="card two">
+    <label>UNG email <input id="email" type="email" autocomplete="email" placeholder="name@ung.edu" required></label>
+    <label>Name <input id="name" autocomplete="name" placeholder="First and last name"></label>
+  </div>
+
+  <h2>When you can work each week</h2>
+  <p class="hint">Drag over the times you’re free (drag over painted times to clear them). Keyboard: arrow keys move, Space marks a time. It repeats every week.</p>
+  <div class="row" style="margin:0 0 8px"><label style="display:flex;gap:6px;align-items:center;font-weight:400">Copy <select id="cpFrom"></select> to <select id="cpTo"></select></label><button class="btn sm" type="button" id="cpBtn">Copy</button><button class="btn sm" type="button" id="clearBtn">Clear all</button><span class="tot" id="tot" aria-live="polite"></span></div>
+  <div class="gridwrap"><table class="wk" id="grid" aria-describedby="gridHelp"><caption class="sr" id="gridHelp">Weekly availability, 15-minute steps. Each button is a time; pressed means you’re free.</caption></table></div>
+  <div class="card" style="margin-top:10px"><b>Your times</b><ul id="list" class="hint" style="margin:4px 0 0;padding-left:20px"></ul></div>
+
+  <h2>Dates you’re away</h2>
+  <div class="card">
+    <div class="row"><label>Date <input type="date" id="awD"></label><label>From <input type="time" id="awF" step="900"></label><label>To <input type="time" id="awT" step="900"></label><button class="btn sm" type="button" id="awAdd" style="align-self:end">Add</button></div>
+    <p class="hint" style="margin:6px 0 0">Leave the times empty if you’re away all day.</p>
+    <ul class="away" id="awList"></ul>
+  </div>
+
+  <h2>Anything else</h2>
+  <div class="card"><label>Note (optional) <input id="note" maxlength="300" placeholder="e.g. I can do more hours after midterms"></label></div>
+
+  <h2>Save and upload</h2>
+  <div class="card">
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="btn pri" type="button" id="save">Save my availability file</button><label class="btn sm" style="display:inline-flex;align-items:center">Open my last file<input type="file" id="open" accept=".json,application/json" class="sr"></label><button class="btn sm" type="button" id="forget">Forget me on this computer</button></div>
+    <div id="done" hidden></div>
+  </div>
+  <p class="hint">Nothing you enter leaves this computer until you upload the file. This page keeps your answers in this browser so you can update them later; <b>Forget me on this computer</b> clears them.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var Q = new URLSearchParams(location.search);
+  var CAMP = { gvl: 'Gainesville', dah: 'Dahlonega', ocn: 'Oconee', cmg: 'Cumming' };
+  var R = {   // the request, from the link (nothing else)
+    campus: CAMP[Q.get('c')] ? Q.get('c') : '', request: (Q.get('r') || '').replace(/[^\w-]/g, '').slice(0, 40), semester: (Q.get('s') || '').replace(/[^\w-]/g, '').slice(0, 12),
+    from: /^\d{4}-\d{2}-\d{2}$/.test(Q.get('from') || '') ? Q.get('from') : '', to: /^\d{4}-\d{2}-\d{2}$/.test(Q.get('to') || '') ? Q.get('to') : '',
+    due: /^\d{4}-\d{2}-\d{2}$/.test(Q.get('due') || '') ? Q.get('due') : '', type: Q.get('t') === 'update' ? 'update' : 'new',
+    upload: /^https:\/\/([a-z0-9-]+\.)*(sharepoint\.com|onedrive\.live\.com|1drv\.ms)\//i.test(Q.get('up') || '') ? Q.get('up') : '',
+    open: /^(\d{1,2})-(\d{1,2})$/.exec(Q.get('h') || '8-17'), weekend: Q.get('wk') === '1' };
+  var H0 = R.open ? Math.max(6, Math.min(+R.open[1], 22)) : 8, H1 = R.open ? Math.max(H0 + 1, Math.min(+R.open[2], 23)) : 17;
+  var DAYS = R.weekend ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  var SLOTS = (H1 - H0) * 4, KEY = 'labAvail:' + (R.campus || 'x') + ':' + (R.semester || 'x');
+  var semLabel = function (s) { var m = /^(\d{4})(sp|su|fa)$/i.exec(s || ''); return m ? ({ sp: 'Spring', su: 'Summer', fa: 'Fall' }[m[2].toLowerCase()] + ' ' + m[1]) : s; };
+  var fmt = function (d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''; };
+  var hm = function (slot) { var m = H0 * 60 + slot * 15; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  var nice = function (t) { var p = t.split(':'), h = +p[0]; return (h % 12 || 12) + (p[1] === '00' ? '' : ':' + p[1]) + (h < 12 ? ' AM' : ' PM'); };
+
+  // header: campus, semester, dates covered, due date with a countdown
+  var days = R.due ? Math.round((new Date(R.due + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5) : null, closed = days != null && days < 0;
+  $('eyebrow').textContent = 'UNG Language Lab' + (R.campus ? ' · ' + CAMP[R.campus] : '');
+  $('req').innerHTML = (R.campus ? '' : '<p class="warnbox" style="margin:0 0 8px">This link is missing its campus. Ask your coordinator for the link again.</p>')
+    + '<p style="margin:0">' + (R.type === 'update' ? '<b>Update your availability</b>: change only what’s different from your last answer.' : 'Mark the times you can work in the Lab each week.') + '</p>'
+    + '<ul class="facts">' + (R.semester ? '<li>' + esc(semLabel(R.semester)) + '</li>' : '') + (R.from && R.to ? '<li>Covers ' + esc(fmt(R.from)) + ' – ' + esc(fmt(R.to)) + '</li>' : '')
+    + '<li>Lab hours ' + esc(nice(hm(0))) + ' – ' + esc(nice(hm(SLOTS))) + '</li>'
+    + (R.due ? (closed ? '<li class="closed">This request closed ' + esc(fmt(R.due)) + '. Ask your coordinator for an extension; you can still save and upload.</li>' : '<li class="due">Due ' + esc(fmt(R.due)) + ' · ' + (days === 0 ? 'today' : days + ' day' + (days === 1 ? '' : 's') + ' left') + '</li>') : '') + '</ul>';
+
+  // state: weekly grid (day -> Set of slots), away dates, who
+  var S = { on: {}, away: [] }; DAYS.forEach(function (d) { S.on[d] = new Set(); });
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(data(true))); } catch (e) {} }
+  function blocks() {   // painted slots -> {day, from, to}
+    var out = []; DAYS.forEach(function (d) { var a = -1; for (var i = 0; i <= SLOTS; i++) { var on = S.on[d].has(i); if (on && a < 0) a = i; if (!on && a >= 0) { out.push({ day: d, from: hm(a), to: hm(i) }); a = -1; } } }); return out; }
+  function data(draft) {
+    return { kind: 'lab-availability', v: 1, campus: R.campus, request: R.request, type: R.type, semester: R.semester, email: $('email').value.trim().toLowerCase(), name: $('name').value.trim(),
+      submittedAt: draft ? undefined : new Date().toISOString(), weekly: blocks(), exceptions: S.away.slice(), note: $('note').value.trim() };
+  }
+  function load(d) {
+    if (!d || d.kind !== 'lab-availability') return false;
+    DAYS.forEach(function (x) { S.on[x] = new Set(); });
+    (d.weekly || []).forEach(function (b) { if (!S.on[b.day]) return; var a = Math.round(((+b.from.slice(0, 2)) * 60 + (+b.from.slice(3)) - H0 * 60) / 15), z = Math.round(((+b.to.slice(0, 2)) * 60 + (+b.to.slice(3)) - H0 * 60) / 15); for (var i = Math.max(0, a); i < Math.min(SLOTS, z); i++) S.on[b.day].add(i); });
+    S.away = Array.isArray(d.exceptions) ? d.exceptions.filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }).map(function (x) { return { date: x.date, from: x.from || '', to: x.to || '' }; }) : [];
+    if (d.email) $('email').value = d.email; if (d.name) $('name').value = d.name; if (d.note) $('note').value = d.note;
+    draw(); return true;
+  }
+
+  // the grid
+  var grid = $('grid'), head = '<thead><tr><th scope="col"><span class="sr">Time</span></th>' + DAYS.map(function (d) { return '<th scope="col">' + d + '</th>'; }).join('') + '</tr></thead><tbody>';
+  for (var i = 0; i < SLOTS; i++) head += '<tr class="' + (i % 4 === 0 ? 'hr' : 'q') + '"><td class="t">' + (i % 4 === 0 ? esc(nice(hm(i))) : '') + '</td>'
+    + DAYS.map(function (d) { return '<td class="c"><button type="button" data-d="' + d + '" data-i="' + i + '" aria-pressed="false" aria-label="' + d + ' ' + nice(hm(i)) + ' to ' + nice(hm(i + 1)) + '" tabindex="-1"></button></td>'; }).join('') + '</tr>';
+  grid.innerHTML += head + '</tbody>';
+  var cells = grid.querySelectorAll('button[data-d]'); cells[0].tabIndex = 0;
+  function draw() {
+    cells.forEach(function (b) { b.setAttribute('aria-pressed', String(S.on[b.dataset.d].has(+b.dataset.i))); });
+    var B = blocks(), mins = B.reduce(function (n, b) { return n + (+b.to.slice(0, 2) * 60 + +b.to.slice(3)) - (+b.from.slice(0, 2) * 60 + +b.from.slice(3)); }, 0);
+    $('tot').textContent = (mins / 60).toFixed(mins % 60 ? 2 : 0).replace(/\.?0+$/, '') + ' hours a week';
+    $('list').innerHTML = B.length ? B.map(function (b) { return '<li>' + b.day + ' ' + esc(nice(b.from)) + ' – ' + esc(nice(b.to)) + '</li>'; }).join('') : '<li>None yet.</li>';
+    $('awList').innerHTML = S.away.map(function (x, k) { return '<li><span style="flex:1">' + esc(fmt(x.date)) + (x.from && x.to ? ', ' + esc(nice(x.from)) + ' – ' + esc(nice(x.to)) : ', all day') + '</span><button class="btn sm" type="button" data-rm="' + k + '">Remove</button></li>'; }).join('');
+    $('awList').querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { S.away.splice(+b.dataset.rm, 1); draw(); store(); }; });
+  }
+  var drag = null;
+  function paint(b) { if (!b || !b.dataset.d) return; var set = S.on[b.dataset.d], i = +b.dataset.i; if (drag.mode) set.add(i); else set.delete(i); b.setAttribute('aria-pressed', String(drag.mode)); }
+  grid.addEventListener('pointerdown', function (e) { var b = e.target.closest('button[data-d]'); if (!b) return; e.preventDefault(); drag = { mode: !S.on[b.dataset.d].has(+b.dataset.i) }; paint(b); });
+  grid.addEventListener('pointermove', function (e) { if (!drag) return; paint(document.elementFromPoint(e.clientX, e.clientY)?.closest?.('button[data-d]')); });
+  addEventListener('pointerup', function () { if (drag) { drag = null; draw(); store(); } });
+  grid.addEventListener('keydown', function (e) {
+    var b = e.target.closest('button[data-d]'); if (!b) return;
+    var di = DAYS.indexOf(b.dataset.d), i = +b.dataset.i, mv = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (mv) { e.preventDefault(); var n = grid.querySelector('button[data-d="' + DAYS[Math.max(0, Math.min(DAYS.length - 1, di + mv[0]))] + '"][data-i="' + Math.max(0, Math.min(SLOTS - 1, i + mv[1])) + '"]'); b.tabIndex = -1; n.tabIndex = 0; n.focus(); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); var s = S.on[b.dataset.d]; s.has(i) ? s.delete(i) : s.add(i); draw(); store(); }
+  });
+  $('cpFrom').innerHTML = DAYS.map(function (d) { return '<option>' + d + '</option>'; }).join(''); $('cpTo').innerHTML = '<option value="*">every other day</option>' + DAYS.map(function (d) { return '<option>' + d + '</option>'; }).join('');
+  $('cpBtn').onclick = function () { var f = $('cpFrom').value, t = $('cpTo').value; DAYS.forEach(function (d) { if (d !== f && (t === '*' || t === d)) S.on[d] = new Set(S.on[f]); }); draw(); store(); };
+  $('clearBtn').onclick = function () { if (!confirm('Clear every time you marked?')) return; DAYS.forEach(function (d) { S.on[d] = new Set(); }); draw(); store(); };
+  $('awAdd').onclick = function () { var d = $('awD').value; if (!d) { $('awD').focus(); return; } var f = $('awF').value, t = $('awT').value; if ((f && !t) || (!f && t) || (f && t && t <= f)) { $('err').textContent = 'Give both times (the end after the start), or leave both empty for all day.'; return; } $('err').textContent = ''; S.away.push({ date: d, from: f, to: t }); S.away.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); $('awD').value = $('awF').value = $('awT').value = ''; draw(); store(); };
+  ['email', 'name', 'note'].forEach(function (id) { $(id).addEventListener('input', store); });
+
+  // save: a file on this computer, then upload it to the Lab's folder
+  $('save').onclick = function () {
+    var d = data(false), err = $('err');
+    if (!R.campus) { err.textContent = 'This link is missing its campus. Ask your coordinator for the link again.'; return; }
+    if (!/^[^\s@]+@ung\.edu$/i.test(d.email)) { err.textContent = 'Type your UNG email (it ends in @ung.edu).'; $('email').focus(); return; }
+    if (!d.weekly.length) { err.textContent = 'Mark at least one time you can work.'; return; }
+    err.textContent = ''; store();
+    var user = d.email.split('@')[0].replace(/[^a-z0-9._-]/g, ''), name = R.campus + '_' + (R.semester || 'term') + '_' + user + '_' + d.submittedAt.slice(0, 10) + '.availability.json';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    var box = $('done'); box.hidden = false;
+    box.innerHTML = '<div class="note" style="margin-top:12px"><b>Saved: ' + esc(name) + '</b> (in your Downloads).<br>' + (R.upload ? 'Now upload it here: <a class="btn pri" style="display:inline-block;margin-top:8px;text-decoration:none" href="' + esc(R.upload) + '" target="_blank" rel="noopener">Upload to the Language Lab</a><br><span class="hint">Sign in with your UNG account, choose the file, and you’re done. You can’t see other people’s files.</span>' : 'Upload it to the Language Lab folder in your coordinator’s email.') + '</div>';
+    box.querySelector('a')?.focus();
+  };
+  $('open').onchange = function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { if (!load(JSON.parse(r.result))) throw 0; store(); $('err').textContent = ''; } catch (x) { $('err').textContent = 'That isn’t an availability file from this form.'; } }; r.readAsText(f); e.target.value = ''; };
+  $('forget').onclick = function () { if (!confirm('Clear your answers from this computer?')) return; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) load(saved); } catch (e) {}
+  draw();
+})();
+</script>
+</body>
+</html>
