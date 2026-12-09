@@ -1040,6 +1040,77 @@ def deadline_boxes(dl):
             '<div class="box"><h3>Your technology</h3><ul>' + li(tech) + '</ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>',
             ex, '<div class="box"><h3>Accommodations</h3><p>' + es(POLICY["accommodations"]) + '</p></div>']
 
+# ---------------- LAB folder map (folder description) ----------------
+MAP_CSS = """
+body{background:transparent;margin:0;}
+.map{max-width:640px;margin:0 auto;padding:6px 4px 10px;font-size:.95rem;}
+.map h2{font:700 1.05rem/1.3 var(--serif,Georgia,serif);color:var(--navy);margin:0 0 8px;}
+.map ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+@media (max-width:480px){.mi{grid-template-columns:28px 1fr;} .mi>label,.mi>.tags{grid-column:2;}}
+.mi{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px 12px;}
+.tags{display:flex;align-items:center;gap:4px;font-size:.75rem;white-space:nowrap;} .tags em{font-style:normal;font-weight:700;color:var(--navy);background:#eef2f7;border-radius:999px;padding:2px 8px;} .tags i{color:var(--muted);font-style:normal;}
+.mi .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#eef2f7;color:var(--navy);font-weight:800;font-size:.85rem;}
+.mi b{display:block;color:var(--ink);line-height:1.25;} .mi small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3;}
+.mi label{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap;}
+.mi input{width:18px;height:18px;accent-color:var(--navy);cursor:pointer;}
+.mi.done{border-color:#9cc9a8;background:#f3faf5;} .mi.done .ic{background:#d9efe0;color:#1e6b45;}
+.cap{margin:10px 2px 6px;font-weight:700;color:var(--navy);font-size:.9rem;}
+.vault{position:relative;border-radius:12px;overflow:hidden;border:1.5px dashed #9aa3ad;background:#e9ecef;}
+.vault ol{padding:8px;filter:blur(3px) grayscale(1);opacity:.45;transition:filter .5s,opacity .5s;user-select:none;}
+.vault .lockwrap{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 10px,transparent 10px 20px);transition:opacity .6s;}
+.vault svg{width:130px;max-width:50%;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15));}
+.vault .shackle{transition:transform .6s;transform-origin:62% 70%;} .vault .chain{transition:transform .7s,opacity .7s;}
+.vault.open{border-style:solid;border-color:var(--line);background:transparent;}
+.vault.open ol{filter:none;opacity:1;user-select:auto;}
+.vault.open .lockwrap{opacity:0;pointer-events:none;}
+.vault.open .shackle{transform:translateY(-10px) rotate(-28deg);} .vault.open .chain{transform:translateY(40px);opacity:0;}
+.mi.lab .ic{background:var(--gold-lt);color:var(--gold-dk);}
+.note2{margin:6px 2px 0;font-size:.78rem;color:var(--muted);}
+@media (prefers-reduced-motion:reduce){.vault *, .vault ol{transition:none!important;}}
+"""
+
+LOCK_SVG = """<svg viewBox="0 0 160 110" role="img" aria-label="Locked"><g class="chain" fill="none" stroke="#6b7480" stroke-width="5" stroke-linecap="round">
+<path d="M4 40 C30 30 50 50 80 44 C110 38 130 58 156 48"/><path d="M4 70 C30 80 52 60 80 66 C108 72 130 52 156 62"/></g>
+<g><path class="shackle" d="M66 52 V36 a14 14 0 0 1 28 0 V52" fill="none" stroke="#3d4650" stroke-width="7" stroke-linecap="round"/>
+<rect x="56" y="50" width="48" height="38" rx="7" fill="#3d4650"/><circle cx="80" cy="66" r="5" fill="#e9ecef"/><rect x="78" y="68" width="4" height="10" rx="2" fill="#e9ecef"/></g></svg>"""
+
+def map_page(v):
+    """The LAB folder's description (2026-12-09, Daniel): a compact map of the folder in order. The labs sit in a grey,
+    chained, locked area until the student ticks the Guidelines Quiz and Lab 0; then the lock opens and shows them.
+    The ticks are the student's own reminder, kept only in their browser; D2L's release conditions do the real unlocking."""
+    l0 = POLICY["lab0"]; talk = C.get("platform") == "talkabroad"
+    l0_title = f'Lab 0: {e(l0["title"])}'
+    l0_act = "Done" if talk else "Submitted"
+    def item(ic, title, sub, cls="", box=""):
+        return f'<li class="mi {cls}"><span class="ic" aria-hidden="true">{ic}</span><span><b>{title}</b>{f"<small>{sub}</small>" if sub else ""}</span>{box}</li>'
+    first = [item("i", "Language Lab Info", "Read first: rules, due dates, help"),
+             item("Q", "Lab Guidelines Quiz", "75% to pass, unlimited tries", "", '<label><input type="checkbox" data-k="gq"> Passed</label>'),
+             item("0", l0_title, "Set up your TalkAbroad account" if talk else "A 1-minute test recording", "", f'<label><input type="checkbox" data-k="l0"> {l0_act}</label>')]
+    labs = []
+    for L in v.labs:
+        d = f'Due {due(L, v).rsplit(",", 1)[0]}' if L["date"] else "Due date in D2L"
+        steps_ = (["Mini-Quiz"] if MINI_QUIZZES and L.get("quiz_topics") else []) + (["Workshop", "TalkAbroad"] if talk and not v.get("no_workshop") else ["TalkAbroad"] if talk else ["Bongo"])
+        tags = '<span class="tags">' + '<i aria-hidden="true">›</i>'.join(f"<em>{x}</em>" for x in steps_) + "</span>"
+        labs.append(item(str(L["n"]), f'Lab {L["n"]}: <span lang="{C.get("locale", "es")}">{e(L["title"])}</span>', d, "lab", tags))
+    cap = ("Remember to pass the Lab Guidelines Quiz" + (" and complete Lab 0" if talk else " and submit Lab 0") + " to unlock the labs.")
+    key = f"labmap:{CODE}:{v.key}"
+    body = f"""<main class="map" id="main"><h2>Your LAB folder, in order</h2>
+<ol>{"".join(first)}</ol>
+<p class="cap" id="cap">{cap}</p>
+<div class="vault" id="vault"><ol aria-hidden="true">{"".join(labs)}</ol><div class="lockwrap">{LOCK_SVG}</div></div>
+<p class="note2">Ticking is your own checklist. The labs open in D2L when you pass the quiz{"" if talk else " and submit Lab 0"}.</p>
+<p class="sr" aria-live="polite" id="said"></p></main>
+<script>(function(){{var K='{key}',st={{}};try{{st=JSON.parse(localStorage.getItem(K)||'{{}}')||{{}};}}catch(e){{}}
+var bx=[].slice.call(document.querySelectorAll('input[data-k]')),v=document.getElementById('vault'),ol=v.querySelector('ol'),cap=document.getElementById('cap'),said=document.getElementById('said');
+function draw(say){{var all=bx.every(function(b){{return b.checked;}});bx.forEach(function(b){{b.closest('.mi').classList.toggle('done',b.checked);}});
+v.classList.toggle('open',all);ol.setAttribute('aria-hidden',String(!all));cap.textContent=all?'Unlocked: here are your labs.':{json.dumps(cap)};if(say)said.textContent=all?'Your labs are shown below.':'';}}
+bx.forEach(function(b){{b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){{st[b.dataset.k]=b.checked;try{{localStorage.setItem(K,JSON.stringify(st));}}catch(e){{}}draw(true);}});}});draw(false);}})();</script>"""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(C['course'])} · LAB folder</title>{FONTS}<style>{CSS}{MAP_CSS}{C.get("theme_css", "")}</style></head>
+<body>{body}</body></html>"""
+
+
 # ---------------- LAB folder description ----------------
 
 def folder_page(v):
@@ -1213,6 +1284,7 @@ def outputs():
         for v in VARIANTS:
             out.append((D2L / f"{CODE}-announcement-{v.key}.html", announcement_page(v)))
             out.append((D2L / f"{CODE}-lab-folder-{v.key}.html", folder_page(v)))
+            out.append((D2L / f"{CODE}-lab-map-{v.key}.html", loc(map_page(v))))
             out.append((GH / f"{CODE}-lab-0-{SLUG}-{v.key}.html", lab0_page(v)))
             for L in v.labs:
                 out.append((GH / f"{CODE}-lab-{L['n']}-{SLUG}-{v.key}.html", bongo_page(L, v)))

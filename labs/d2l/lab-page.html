@@ -118,8 +118,12 @@ html,body{margin:0;padding:0;background:#fff;}
   // A quicklink's rcode belongs to the template's copy of the item, so after a rollover it may not match the new course;
   // this asks the course's own table of contents (same D2L session, read only) for the item, so every copy finds its own.
   // If D2L doesn't answer in 4 seconds, the link keeps the href the page gave it (the course's Content page).
+  var TEMPLATES = ['830130', '3654635', '3443910', '962248'];   // lab template course ids (console › d2l-paths.json)
   function topicLinks(html, ou) {
     if (!ou || html.indexOf('data-d2l-topic') < 0 || !window.fetch) return Promise.resolve(html);
+    // in the template itself the quicklinks are right (they were made there): keep them (2026-12-09, Daniel: the lookup's
+    // link didn't open Language Lab Info in the template). The lookup is only for copies of it.
+    if (TEMPLATES.indexOf(String(ou)) >= 0) return Promise.resolve(html);
     var to = new Promise(function (r) { setTimeout(function () { r(null); }, 4000); });
     var get = fetch('/d2l/api/le/1.50/' + ou + '/content/toc', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
