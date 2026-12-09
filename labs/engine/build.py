@@ -1066,7 +1066,7 @@ def folder_page(v):
 <p class="labstate" aria-hidden="false"></p>
 <h3>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h3>
 <p class="meta"><b>{"Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
-{quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>Bongo:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
+{quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>{"TalkAbroad" if C.get("platform") == "talkabroad" else "Bongo"}:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
     rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + {e(l0["title"])}</h3>

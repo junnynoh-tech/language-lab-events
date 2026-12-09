@@ -1,6 +1,6 @@
 {
  "_about": "Written by labs/build_labs.py. The console's Student view reads it.",
- "built": "2026-12-09T16:49:42Z",
+ "built": "2026-12-09T17:22:37Z",
  "semester": "Spring 2027",
  "courses": {
   "span1001": {
@@ -1236,7 +1236,289 @@
     "gvl/fren1001-lab-folder-summer.html",
     "index.html"
    ]
+  },
+  "fren1002": {
+   "course": "FREN 1002",
+   "variants": [
+    {
+     "key": "inperson",
+     "label": "In-person workshops",
+     "sub": "Sections with in-person workshops",
+     "labs": [
+      {
+       "n": 1,
+       "id": "lab-1",
+       "title": "Ma routine quotidienne",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 2,
+       "id": "lab-2",
+       "title": "La mode et le style",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 3,
+       "id": "lab-3",
+       "title": "Souvenirs d'enfance",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 4,
+       "id": "lab-4",
+       "title": "L'avenir et les possibilités",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 5,
+       "id": "lab-5",
+       "title": "La grande révision",
+       "mode": "Review workshop"
+      }
+     ]
+    },
+    {
+     "key": "online",
+     "label": "Online workshops",
+     "sub": "Sections with online workshops",
+     "labs": [
+      {
+       "n": 1,
+       "id": "lab-1",
+       "title": "Ma routine quotidienne",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 2,
+       "id": "lab-2",
+       "title": "La mode et le style",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 3,
+       "id": "lab-3",
+       "title": "Souvenirs d'enfance",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 4,
+       "id": "lab-4",
+       "title": "L'avenir et les possibilités",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 5,
+       "id": "lab-5",
+       "title": "La grande révision",
+       "mode": "Review workshop"
+      }
+     ]
+    },
+    {
+     "key": "summer",
+     "label": "Summer",
+     "sub": "Summer sections",
+     "labs": [
+      {
+       "n": 1,
+       "id": "lab-1",
+       "title": "Ma routine quotidienne",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 2,
+       "id": "lab-2",
+       "title": "La mode et le style",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 3,
+       "id": "lab-3",
+       "title": "Souvenirs d'enfance",
+       "mode": "TalkAbroad"
+      },
+      {
+       "n": 4,
+       "id": "lab-4",
+       "title": "L'avenir et les possibilités",
+       "mode": "TalkAbroad"
+      }
+     ]
+    }
+   ],
+   "campuses": [
+    {
+     "code": "gvl",
+     "name": "Gainesville"
+    },
+    {
+     "code": "dah",
+     "name": "Dahlonega"
+    }
+   ],
+   "labs": [
+    {
+     "id": "lab-1",
+     "title": "Ma routine quotidienne",
+     "mode": "TalkAbroad",
+     "ch": "Ch. 7"
+    },
+    {
+     "id": "lab-2",
+     "title": "La mode et le style",
+     "mode": "TalkAbroad",
+     "ch": "Ch. 9"
+    },
+    {
+     "id": "lab-3",
+     "title": "Souvenirs d'enfance",
+     "mode": "TalkAbroad",
+     "ch": "Ch. 10"
+    },
+    {
+     "id": "lab-4",
+     "title": "L'avenir et les possibilités",
+     "mode": "TalkAbroad",
+     "ch": "Ch. 11–12"
+    },
+    {
+     "id": "lab-5",
+     "title": "La grande révision",
+     "mode": "Review workshop",
+     "ch": "Ch. 7–12"
+    }
+   ],
+   "slug": "lab",
+   "mini_quizzes": false,
+   "has_policy": true,
+   "files": [
+    "all/d2l/fren1002-announcement-inperson.html",
+    "all/d2l/fren1002-announcement-online.html",
+    "all/d2l/fren1002-announcement-summer.html",
+    "all/d2l/fren1002-guidelines-quiz.html",
+    "all/d2l/fren1002-lab-folder-inperson.html",
+    "all/d2l/fren1002-lab-folder-online.html",
+    "all/d2l/fren1002-lab-folder-summer.html",
+    "all/d2l/fren1002-spanish-keyboard.html",
+    "all/d2l/fren1002-your-language-lab.html",
+    "all/fren1002-lab-0-lab-inperson.html",
+    "all/fren1002-lab-0-lab-online.html",
+    "all/fren1002-lab-0-lab-summer.html",
+    "all/fren1002-lab-1-lab-inperson.html",
+    "all/fren1002-lab-1-lab-online.html",
+    "all/fren1002-lab-1-lab-summer.html",
+    "all/fren1002-lab-1-workshop-alt-inperson.html",
+    "all/fren1002-lab-1-workshop-alt-online.html",
+    "all/fren1002-lab-2-lab-inperson.html",
+    "all/fren1002-lab-2-lab-online.html",
+    "all/fren1002-lab-2-lab-summer.html",
+    "all/fren1002-lab-2-workshop-alt-inperson.html",
+    "all/fren1002-lab-2-workshop-alt-online.html",
+    "all/fren1002-lab-3-lab-inperson.html",
+    "all/fren1002-lab-3-lab-online.html",
+    "all/fren1002-lab-3-lab-summer.html",
+    "all/fren1002-lab-3-workshop-alt-inperson.html",
+    "all/fren1002-lab-3-workshop-alt-online.html",
+    "all/fren1002-lab-4-lab-inperson.html",
+    "all/fren1002-lab-4-lab-online.html",
+    "all/fren1002-lab-4-lab-summer.html",
+    "all/fren1002-lab-4-workshop-alt-inperson.html",
+    "all/fren1002-lab-4-workshop-alt-online.html",
+    "all/fren1002-lab-5-lab-inperson.html",
+    "all/fren1002-lab-5-lab-online.html",
+    "all/fren1002-lab-5-workshop-alt-inperson.html",
+    "all/fren1002-lab-5-workshop-alt-online.html",
+    "all/fren1002-lab-folder-inperson.html",
+    "all/fren1002-lab-folder-online.html",
+    "all/fren1002-lab-folder-summer.html",
+    "dah/d2l/fren1002-announcement-inperson.html",
+    "dah/d2l/fren1002-announcement-online.html",
+    "dah/d2l/fren1002-announcement-summer.html",
+    "dah/d2l/fren1002-guidelines-quiz.html",
+    "dah/d2l/fren1002-lab-folder-inperson.html",
+    "dah/d2l/fren1002-lab-folder-online.html",
+    "dah/d2l/fren1002-lab-folder-summer.html",
+    "dah/d2l/fren1002-spanish-keyboard.html",
+    "dah/d2l/fren1002-your-language-lab.html",
+    "dah/fren1002-lab-0-lab-inperson.html",
+    "dah/fren1002-lab-0-lab-online.html",
+    "dah/fren1002-lab-0-lab-summer.html",
+    "dah/fren1002-lab-1-lab-inperson.html",
+    "dah/fren1002-lab-1-lab-online.html",
+    "dah/fren1002-lab-1-lab-summer.html",
+    "dah/fren1002-lab-1-workshop-alt-inperson.html",
+    "dah/fren1002-lab-1-workshop-alt-online.html",
+    "dah/fren1002-lab-2-lab-inperson.html",
+    "dah/fren1002-lab-2-lab-online.html",
+    "dah/fren1002-lab-2-lab-summer.html",
+    "dah/fren1002-lab-2-workshop-alt-inperson.html",
+    "dah/fren1002-lab-2-workshop-alt-online.html",
+    "dah/fren1002-lab-3-lab-inperson.html",
+    "dah/fren1002-lab-3-lab-online.html",
+    "dah/fren1002-lab-3-lab-summer.html",
+    "dah/fren1002-lab-3-workshop-alt-inperson.html",
+    "dah/fren1002-lab-3-workshop-alt-online.html",
+    "dah/fren1002-lab-4-lab-inperson.html",
+    "dah/fren1002-lab-4-lab-online.html",
+    "dah/fren1002-lab-4-lab-summer.html",
+    "dah/fren1002-lab-4-workshop-alt-inperson.html",
+    "dah/fren1002-lab-4-workshop-alt-online.html",
+    "dah/fren1002-lab-5-lab-inperson.html",
+    "dah/fren1002-lab-5-lab-online.html",
+    "dah/fren1002-lab-5-workshop-alt-inperson.html",
+    "dah/fren1002-lab-5-workshop-alt-online.html",
+    "dah/fren1002-lab-folder-inperson.html",
+    "dah/fren1002-lab-folder-online.html",
+    "dah/fren1002-lab-folder-summer.html",
+    "gvl/d2l/fren1002-announcement-inperson.html",
+    "gvl/d2l/fren1002-announcement-online.html",
+    "gvl/d2l/fren1002-announcement-summer.html",
+    "gvl/d2l/fren1002-guidelines-quiz.html",
+    "gvl/d2l/fren1002-lab-folder-inperson.html",
+    "gvl/d2l/fren1002-lab-folder-online.html",
+    "gvl/d2l/fren1002-lab-folder-summer.html",
+    "gvl/d2l/fren1002-spanish-keyboard.html",
+    "gvl/d2l/fren1002-your-language-lab.html",
+    "gvl/fren1002-lab-0-lab-inperson.html",
+    "gvl/fren1002-lab-0-lab-online.html",
+    "gvl/fren1002-lab-0-lab-summer.html",
+    "gvl/fren1002-lab-1-lab-inperson.html",
+    "gvl/fren1002-lab-1-lab-online.html",
+    "gvl/fren1002-lab-1-lab-summer.html",
+    "gvl/fren1002-lab-1-workshop-alt-inperson.html",
+    "gvl/fren1002-lab-1-workshop-alt-online.html",
+    "gvl/fren1002-lab-2-lab-inperson.html",
+    "gvl/fren1002-lab-2-lab-online.html",
+    "gvl/fren1002-lab-2-lab-summer.html",
+    "gvl/fren1002-lab-2-workshop-alt-inperson.html",
+    "gvl/fren1002-lab-2-workshop-alt-online.html",
+    "gvl/fren1002-lab-3-lab-inperson.html",
+    "gvl/fren1002-lab-3-lab-online.html",
+    "gvl/fren1002-lab-3-lab-summer.html",
+    "gvl/fren1002-lab-3-workshop-alt-inperson.html",
+    "gvl/fren1002-lab-3-workshop-alt-online.html",
+    "gvl/fren1002-lab-4-lab-inperson.html",
+    "gvl/fren1002-lab-4-lab-online.html",
+    "gvl/fren1002-lab-4-lab-summer.html",
+    "gvl/fren1002-lab-4-workshop-alt-inperson.html",
+    "gvl/fren1002-lab-4-workshop-alt-online.html",
+    "gvl/fren1002-lab-5-lab-inperson.html",
+    "gvl/fren1002-lab-5-lab-online.html",
+    "gvl/fren1002-lab-5-workshop-alt-inperson.html",
+    "gvl/fren1002-lab-5-workshop-alt-online.html",
+    "gvl/fren1002-lab-folder-inperson.html",
+    "gvl/fren1002-lab-folder-online.html",
+    "gvl/fren1002-lab-folder-summer.html",
+    "index.html",
+    "reflection.html",
+    "workshop-alternative.html"
+   ]
   }
  },
- "warnings": []
+ "warnings": [
+  {
+   "course": "fren1002",
+   "text": "FREN 1002: the Semester plan says Fridays at 11:59 PM, the course is set to Fridays at 5:00 PM. Pages use the course setting; fix the Semester plan's Lab calendar so the two agree."
+  }
+ ]
 }

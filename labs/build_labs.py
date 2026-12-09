@@ -29,7 +29,7 @@ LABS = Path(__file__).resolve().parent
 REPO = LABS.parent
 OUT = REPO / "instructions"
 ENGINE = LABS / "engine"
-ENGINE_FILES = ["build.py", "make_site.py", "keyboard.py", "keyboard_fr.py", "fr_locale.py"]
+ENGINE_FILES = ["build.py", "make_site.py", "keyboard.py", "keyboard_fr.py", "fr_locale.py"]   # make_forms.py: copied from labs/lab-builder (2026-12-09)
 load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
 dump = lambda o: json.dumps(o, ensure_ascii=False, indent=1) + "\n"
 
@@ -179,7 +179,7 @@ def build_course(code, R, themes, warn):
     reg = R["courses"][code]
     src = LABS / "courses" / code
     try:
-        for step in ("build.py", "make_site.py"):
+        for step in ("build.py", "make_site.py") + (("make_forms.py",) if (eng / "make_forms.py").exists() else ()):   # forms: TalkAbroad courses only (2026-12-09)
             r = subprocess.run([sys.executable, step], cwd=eng, env=env, capture_output=True, text=True)
             if r.returncode: raise RuntimeError(f"{code} {step} failed:\n{r.stderr[-2000:]}")
         dest = OUT / code

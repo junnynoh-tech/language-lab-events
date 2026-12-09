@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('framed');}catch(e){document.documentElement.classList.add('framed');}</script>
+<title>FREN 1002 · Lab 2 · La mode et le style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#132C52;--navy-2:#1A3A6B;--blue:#1f5fa8;--sky:#b9d3f0;--red:#c8102e;--gold:#c8102e;--gold-dk:#a11528;--gold-lt:#fdf0f2;
+--ink:#0d1525;--muted:#4a5f75;--cream:#f7f9fc;--white:#fff;--line:#d5e0ee;--line-2:#9fb3cc;--green:#1a5c1a;--green-lt:#eef8ee;--red-lt:#fff0f2;}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-variant-numeric:lining-nums;font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);}
+a{color:var(--blue);} a:hover{color:var(--navy);}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold-dk);color:#fff;padding:10px 16px;font-weight:700;z-index:100;}
+.skip:focus{left:0;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+header.top{background:var(--navy);color:#fff;padding:20px 28px;display:flex;align-items:center;gap:18px;}
+.flag{display:flex;flex-direction:column;gap:3px;flex-shrink:0;position:relative;}.flag i{display:block;width:34px;height:5px;border-radius:2px;background:#0055a4;transition:background .9s ease;}.flag i:nth-child(2){background:#ffffff;}.flag i:nth-child(3){background:#ef4135;}
+.flag .flagtip{position:absolute;left:44px;top:-4px;background:rgba(0,0,0,.8);color:#fff;font:700 13px 'DM Sans',Arial,sans-serif;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10;}
+.flag:hover .flagtip{opacity:1;}
+.top h1 .c{transition:color .9s ease;}
+.top h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:1.65rem;line-height:1.15;margin:0;}
+.top h1 .c{color:var(--sky);}
+.top p{margin:2px 0 0;font-size:.95rem;color:#d6e2f0;}
+.top .num{margin-left:auto;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:3rem;line-height:1;color:var(--sky);}
+/* Console (2026-11-10, like the events console admin/console.html): the flag banner on top, then a white
+   rail flush left with compact items, and the content using the full width. No vh units: in a D2L iframe
+   the frame grows to fit the page, and a vh height would make it grow forever. */
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:stretch;}
+.side{background:var(--white);border-right:1px solid var(--line);padding:18px 12px 24px;}
+.tabs{display:flex;flex-direction:column;gap:2px;position:sticky;top:12px;}
+.grp{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 10px 4px;}
+.grp:first-child{margin-top:0;}
+.tab{display:block;width:100%;text-align:left;font:inherit;font-size:.97rem;font-weight:600;line-height:1.3;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:40px;}
+.tab small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1px;}
+.tab:hover{background:#eef2f7;}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;}
+.tab[aria-selected="true"] small{color:#e8d080;}
+.tab.lab{background:var(--gold-lt);box-shadow:inset 3px 0 0 var(--gold);}
+.tab.sub{font-size:.9rem;font-weight:500;min-height:32px;padding:5px 10px 5px 14px;margin-left:12px;width:calc(100% - 12px);border-left:2px solid var(--line);border-radius:0 8px 8px 0;}
+.tab.sub[hidden]{display:none;}
+.tab[data-has-sub]::after{content:"";float:right;margin-top:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.6;}
+.tab[data-has-sub][aria-expanded="true"]::after{transform:rotate(45deg);}
+.parts{list-style:none;margin:16px 0 0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.parts li+li{border-top:1px solid var(--line);}
+.parts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 18px;color:var(--navy);font-weight:600;text-decoration:none;}
+.parts a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.55;}
+.parts a:hover{background:#eef2f7;} .parts a:hover::after{opacity:1;}
+.parts a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px;}
+.parts b{font-weight:600;}
+.labrow .quizline{margin:6px 0 0;font-size:.95rem;} .labrow .quizline b{color:var(--navy);}
+.tab.lab:hover{background:#f8ecc8;}
+.tab.lab[aria-selected="true"]{background:var(--gold-dk);color:#fff;box-shadow:none;}
+.tab.lab[aria-selected="true"] small{color:#fff3cf;}
+.layout>main{padding:22px clamp(16px,3vw,44px) 56px;}
+.layout>main>.panel{max-width:1100px;}
+.panel[hidden]{display:none;}
+.panel:focus{outline:none;}
+main{min-width:0;}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;color:var(--navy);margin:0 0 10px;line-height:1.25;}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 6px;}
+p{margin:0 0 10px;}
+ul,ol{margin:0 0 10px;padding-left:22px;} li{margin:3px 0;}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none;}
+.facts li{margin:0;background:var(--white);border:1.5px solid var(--line-2);border-radius:999px;padding:5px 14px;font-size:.95rem;}
+.facts li b{color:var(--navy);}
+.facts li.due{border-color:var(--red);background:var(--red-lt);}
+.box{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 14px;}
+.box h3:first-child{margin-top:0;}
+.box h3:first-child+h3{margin-top:6px;}
+.note{border-left:4px solid var(--gold);background:var(--white);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 14px;}
+.qlist{list-style:none;padding:0;margin:0;counter-reset:q;}
+.qlist li{counter-increment:q;position:relative;padding:9px 0 9px 42px;border-bottom:1px solid var(--line);margin:0;}
+.qlist li:last-child{border-bottom:none;}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.qlist .q{display:block;font-size:1.1rem;font-weight:600;color:var(--navy);}
+.qlist .q i{font-style:normal;}
+.qlist .g{display:block;color:var(--muted);font-size:.95rem;}
+.qlist .t{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--navy);margin:0 0 4px;}
+.qsub{list-style:none;padding:0;margin:0;}
+.qsub li{counter-increment:none;padding:5px 0 5px 0;border:none;}
+.qsub li::before{content:none;}
+.qlist .qsub .q{font-size:1.05rem;}
+.steps{counter-reset:s;list-style:none;padding:0;}
+.steps li{counter-increment:s;padding-left:34px;position:relative;margin:6px 0;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;}
+.slide-ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 0;}
+.slide-ex div{border-radius:8px;padding:10px 12px;font-size:.95rem;}
+.slide-ex .ok{background:var(--green-lt);border:1.5px solid var(--green);}
+.slide-ex .no{background:var(--red-lt);border:1.5px solid var(--red);}
+.slide-ex b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;}
+.slide-ex .ok b{color:var(--green);} .slide-ex .no b{color:#9b0c23;}
+.slide-ex .t{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.1rem;color:var(--navy);display:block;}
+.check{list-style:none;padding:0;} .check li{display:flex;gap:10px;align-items:flex-start;}
+.check input{width:24px;height:24px;margin-top:4px;accent-color:var(--navy);flex-shrink:0;}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;}
+.subtab{font:inherit;font-size:.95rem;font-weight:600;padding:6px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--white);color:var(--navy);cursor:pointer;}
+.subtab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+table{border-collapse:collapse;width:100%;margin:0 0 8px;background:var(--white);font-size:.98rem;}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--cream);}
+td:first-child{font-weight:600;color:var(--navy);width:48%;}
+.say{border:1px solid var(--line-2);background:var(--white);color:var(--navy);border-radius:6px;min-width:36px;min-height:36px;cursor:pointer;margin-left:6px;font-size:.95rem;}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 6px;}
+.imgs figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.imgs img{width:100%;height:110px;object-fit:cover;display:block;}
+.imgs figcaption{padding:6px 9px;font-size:.92rem;} .imgs figcaption b{display:block;color:var(--navy);}
+.credit{font-size:.85rem;color:var(--muted);}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.camp{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;}
+.camp h3{margin:0 0 4px;}
+.camp a{display:inline-block;padding:3px 0;min-height:24px;}
+.labrow{display:grid;grid-template-columns:52px 1fr;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;}
+.labrow .n{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:2rem;color:var(--blue);line-height:1;}
+.labrow h3{margin:0 0 2px;}
+.labstate{margin:0;font-size:.875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.labstate:empty{display:none;}
+.labrow.past{background:var(--cream);border-style:dashed;}
+.labrow.past .n,.labrow.past h3,.labrow.past p,.labrow.past .meta b{color:var(--muted);}
+.labrow.current{border:2px solid var(--gold);box-shadow:0 6px 20px rgba(122,93,20,.18);transform:scale(1.015);background:var(--gold-lt);}
+.labrow.current .labstate{display:inline-block;background:var(--gold-dk);color:#fff;border-radius:999px;padding:1px 10px;margin-bottom:4px;}
+.box.honesty{border-left:5px solid var(--red);}
+.labrow .meta{font-size:.92rem;color:var(--muted);margin:0 0 4px;}
+.labrow .meta b{color:var(--red);}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;min-height:44px;}
+.btn:hover{background:var(--navy-2);color:#fff;}
+.btn.gold{background:var(--gold-dk);} .btn.gold:hover{background:#5f480f;}
+.labpanel{background:var(--gold-lt);border:1.5px solid var(--gold);border-radius:12px;padding:18px 20px;}
+.cards{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 6px;}
+.cards li{margin:0;}
+.wcard{font:inherit;min-width:150px;min-height:64px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--navy);background:var(--white);cursor:pointer;text-align:center;}
+.wcard .w{display:block;font-weight:700;font-size:1.1rem;color:var(--navy);}
+.wcard .m{display:block;font-size:.95rem;color:var(--muted);}
+.wcard .m[hidden]{display:none;}
+.wcard[aria-expanded="true"]{background:var(--sky);border-color:var(--sky);}
+.wcard[aria-expanded="true"] .m{color:var(--ink);}
+.linkbtn{font:inherit;font-weight:700;color:var(--navy);background:var(--white);border:1.5px solid var(--navy);border-radius:999px;padding:6px 16px;min-height:44px;cursor:pointer;}
+.hero{margin:0 0 14px;}
+.hero img{display:block;width:100%;height:180px;object-fit:cover;border-radius:12px;}
+.hero figcaption{font-size:.85rem;color:var(--muted);margin-top:4px;}
+.hero figcaption a{color:var(--muted);display:inline-block;min-height:24px;padding:2px 0;}
+.video{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;background:#0b1a2e;border-radius:12px;overflow:hidden;margin:0 0 14px;}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+details.box summary{cursor:pointer;min-height:32px;color:var(--navy);}
+details.box[open] summary{margin-bottom:6px;}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px;}
+.btn.ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--navy);}
+.btn.ghost:hover{background:var(--cream);color:var(--navy);}
+footer.foot{margin:0 0 0 248px;padding:0 clamp(16px,3vw,44px) 30px;font-size:.88rem;color:var(--muted);}
+.single{max-width:760px;margin:0 auto;padding:22px 24px 60px;}
+/* pages with a side menu fill their frame (one screen): the menu and the reading pane scroll on their own (2026-12-09) */
+html:not(.framed) body:has(>.layout){height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+html:not(.framed) body:has(>.layout) header.top{padding:12px 24px;flex:none;}
+html:not(.framed) body:has(>.layout) .layout{flex:1 1 auto;min-height:0;position:relative;}
+html:not(.framed) body:has(>.layout) .side{overflow-y:auto;}
+html:not(.framed) body:has(>.layout) .layout>main{overflow-y:auto;min-height:0;padding-top:0;}
+html.framed .layout{position:relative;} html.framed .layout>main{padding-top:0;}
+.layout.nav-off{grid-template-columns:minmax(0,1fr);} .layout.nav-off .side{display:none;}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:44px;margin:0 calc(-1*clamp(16px,3vw,44px)) 14px;padding:8px clamp(16px,3vw,44px);background:var(--bg,#f6f7fb);border-bottom:1px solid var(--line);}
+.menubtn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;margin-left:-8px;color:#fff;background:transparent;border:0;border-radius:10px;cursor:pointer;}
+.menubtn:hover{background:rgba(255,255,255,.12);} .menubtn:focus-visible{outline:3px solid #e8d080;outline-offset:2px;}
+.menubtn[aria-expanded="true"]{background:rgba(255,255,255,.16);}
+.ham{display:grid;gap:4px;width:22px;} .ham i{display:block;height:2.5px;border-radius:2px;background:currentColor;}
+.mcur{font-weight:600;color:var(--muted);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .mcur a{color:var(--navy);}
+.crumbs{margin:0 0 6px;font-size:.9rem;color:var(--muted);} .crumbs a{color:var(--navy);font-weight:600;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line);}
+.pager a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;text-decoration:none;}
+.pager a:hover{border-color:var(--navy);} .pager .next{text-align:right;} .pager small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pager .prev small::before{content:"← ";} .pager .next small::after{content:" →";}
+@media (max-width:820px){
+ .layout{grid-template-columns:minmax(0,1fr);}
+ .side{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(290px,86%);border-right:1px solid var(--line);box-shadow:8px 0 24px rgba(0,0,0,.18);display:none;}
+ .layout.nav-on .side{display:block;} .layout.nav-on::after{content:"";position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.25);}
+ .layout>main{padding:0 16px 32px;} footer.foot{margin:0;padding:0 16px 24px;} .mbar{margin:0 -16px 12px;padding:8px 16px;}
+ header.top{padding:16px;} .top .num{font-size:2.3rem;} .slide-ex{grid-template-columns:1fr;}
+ .single{padding:14px 16px 50px;}
+}
+@page{size:letter;margin:.65in;}
+@media print{
+ .side,.skip,.no-print,.accent-tab,.say{display:none!important;}
+ body{background:#fff;} header.top{background:#fff;color:#000;border-bottom:2px solid #000;}
+ .top h1 .c,.top .num,.top p{color:#000;}
+ .layout{grid-template-columns:1fr;} .layout>main{padding:0;overflow:visible!important;} footer.foot{margin:0;} .panel[hidden]{display:block!important;}
+ body:has(>.layout){height:auto!important;display:block!important;overflow:visible!important;} .mbar,.pager,.crumbs{display:none!important;}
+ .box,.labrow,.camp{break-inside:avoid;}
+}
+
+.os-switch{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;margin:0 0 14px;}
+.os-switch button{font:inherit;font-weight:700;padding:8px 22px;min-height:44px;border:none;background:var(--white);color:var(--navy);cursor:pointer;}
+.os-switch button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+.kb{display:flex;flex-direction:column;gap:4px;background:#e9eef5;border:1px solid var(--line-2);border-radius:12px;padding:10px;margin:8px 0 6px;max-width:760px;overflow-x:auto;}
+.kb-row{display:flex;gap:4px;}
+.key{flex:1 0 40px;min-width:42px;height:54px;border-radius:6px;background:#fff;border:1px solid #b9c6d6;box-shadow:0 1px 0 #9fb3cc;position:relative;font-size:15px;line-height:1;color:var(--ink);}
+.key .o{position:absolute;left:7px;bottom:7px;font-weight:700;font-size:17px;}
+.key .s{position:absolute;left:7px;top:5px;font-size:14px;color:var(--muted);}
+.key .us{position:absolute;right:5px;bottom:6px;font-size:14px;color:#5b6b7f;}
+.key.w15{flex-basis:62px;} .key.w2{flex-basis:80px;} .key.w25{flex-basis:96px;} .key.sp{flex:6 0 200px;}
+.key.mod .o{font-size:14px;font-weight:600;color:var(--muted);}
+.key.moved{background:var(--gold-lt);border-color:var(--gold);}
+.key.blank{background:#f3f5f8;}
+.key.hl{background:var(--navy);border-color:var(--navy);}
+.key.hl .o,.key.hl .s,.key.hl .us{color:#fff;}
+.kb-legend{font-size:.92rem;color:var(--muted);margin:0 0 10px;}
+.kb-legend span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px;}
+kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap;}
+.practice{background:var(--white);border:1.5px solid var(--navy);border-radius:12px;padding:14px 18px;margin:10px 0;}
+.practice .target{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--navy);margin:2px 0 8px;}
+.practice input{width:100%;max-width:520px;font:inherit;font-size:1.15rem;padding:9px 12px;border:1.5px solid var(--line-2);border-radius:8px;min-height:48px;}
+.practice input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;}
+.practice .fb{min-height:52px;margin:8px 0;font-weight:600;}
+.practice .fb.ok{color:var(--green);} .practice .fb.hint{color:var(--navy);}
+.practice .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.practice .count{color:var(--muted);font-size:.92rem;}
+@media print{.practice,.os-switch{display:none!important;}}
+
+.kb[data-os="mac"] .key .us{right:5px;top:4px;bottom:auto;font-size:13px;}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 0;}
+.pcard{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;background:var(--white);border:1.5px solid var(--line-2);border-radius:10px;text-decoration:none;color:var(--ink);}
+.pcard:hover{border-color:var(--navy);color:var(--ink);} .pcard b{color:var(--navy);} .pcard span{font-size:.88rem;color:var(--muted);}
+.au{display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle;}.au .say{margin-left:0;}
+.fv{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;border:1px solid var(--line-2);border-radius:6px;background:var(--white);color:var(--navy);font-size:.8rem;}
+@media print{.au{display:none!important;}}.wk-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none;} .wk-meta li{margin:0;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem;font-weight:600;}
+.wk-st{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px;}
+.wk-st>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;background:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;}
+.wk-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;}
+.wk-st h3{margin:2px 0 4px;font-size:1.05rem;} .wk-st h3 small{font-weight:400;color:var(--muted);font-size:.88rem;} .wk-st p{margin:0 0 6px;}
+.wk-say{margin:6px 0 0;padding:6px 10px;background:var(--cream);border-left:4px solid var(--blue);border-radius:6px;font-size:.95rem;} .wk-say span{display:block;}
+.wk-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--navy);border-radius:8px;overflow:hidden;margin:6px 0 0;}
+.wk-board div{padding:6px 10px;border-right:1px solid var(--line);font-size:.93rem;} .wk-board div:last-child{border-right:0;} .wk-board b{display:block;color:var(--navy);}
+@media(max-width:620px){.wk-board{grid-template-columns:1fr;} .wk-board div{border-right:0;border-bottom:1px solid var(--line);}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <span class="flag" role="img" aria-label="Flag of France"><i></i><i></i><i></i><span class="flagtip" aria-hidden="true">France</span></span>
+  <div><h1>FREN <span class="c">1002</span> · Lab 2</h1><p><span lang="fr">La mode et le style</span> · Lab page · Online workshops · Dahlonega</p></div>
+  <span class="num" aria-hidden="true">2</span>
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Lab 2 sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Lab 2 sections">
+<button type="button" role="tab" class="tab" id="tab-assignment" aria-controls="p-assignment" aria-selected="true" tabindex="0"><small>Lab 2</small>Assignment</button>
+<button type="button" role="tab" class="tab" id="tab-workshop" aria-controls="p-workshop" aria-selected="false" tabindex="-1"><small>Before you talk</small>Workshop</button>
+<button type="button" role="tab" class="tab" id="tab-vocabulary" aria-controls="p-vocabulary" aria-selected="false" tabindex="-1"><small>Ch. 9</small>Vocabulary</button>
+<button type="button" role="tab" class="tab" id="tab-troubleshooting" aria-controls="p-troubleshooting" aria-selected="false" tabindex="-1"><small>Help</small>Troubleshooting</button>
+</div></nav>
+<main id="main">
+<div class="mbar"><button type="button" class="menubtn" aria-controls="side" aria-expanded="true" aria-label="Hide menu"><span class="ham" aria-hidden="true"><i></i><i></i><i></i></span></button><span class="mcur" aria-live="polite"></span></div>
+<section class="panel" role="tabpanel" id="p-assignment" aria-labelledby="tab-assignment" tabindex="-1">
+<figure class="hero"><img src="https://junnynoh-tech.github.io/fren1001/images/fren1002-lab-2-image-1.jpg" alt=""><figcaption><a href="https://unsplash.com/photos/a-group-of-people-standing-around-a-store-jOSRH5sjNJI" target="_blank" rel="noopener">Photo by Moses Malik Roldan on Unsplash</a></figcaption></figure>
+<h2>Lab 2: <span lang="fr">La mode et le style</span></h2>
+<ul class="facts"><li class="due"><b>Due</b> Fri, Mar 5, 5:00 PM</li><li>Ch. 9</li><li><b>Mode</b> TalkAbroad</li><li><b>Length</b> 15 min</li></ul>
+<div class="box"><h3>What to do</h3><ol class="steps"><li><b>Workshop:</b> sign up and attend online by Feb 26. See the <a href="#workshop" data-goto="workshop">Workshop</a> tab.</li><li><b>Talk:</b> book at least 36 hours ahead, then have your 15-minute conversation in French. Ask your partner at least 2 questions.</li><li><b>Submit:</b> upload your preparation notes and your conversation video to the <b>Lab 2 TalkAbroad</b> dropbox.</li></ol></div>
+<div class="box"><h3>Talk about</h3><h3>Your style</h3><ul><li>How would you describe your personal style?</li><li>Where do you usually shop: online, boutiques, department stores?</li><li>Describe what you&#x27;re wearing today.</li></ul><h3>Ask your partner</h3><ul><li>What is shopping like where they live?</li><li>What kinds of stores or markets do they prefer?</li><li>Is fashion important in their culture?</li></ul><h3>Compare</h3><ul><li>How do shopping habits differ between your contexts?</li><li>What&#x27;s the biggest style difference you&#x27;ve noticed?</li><li>Have you bought anything recently you&#x27;re excited about?</li></ul><h3>Use</h3><p>Comparatives : plus… que, moins… que, aussi… que; Object pronouns to avoid repetition: le, la, les, lui, leur; Présent and passé composé for habits and recent purchases</p></div>
+<div class="box"><h3>Your preparation notes</h3><p>Key words, a few ideas and 2–3 questions for your partner. Cover every part of the topic and add your own ideas: preparation is graded. Notes, not a script.</p><p><a href="../reflection.html?lab=2" target="_blank" rel="noopener">Optional: download the PDF form</a> for your notes and reflection, fill it in, and upload it with your video.</p></div>
+<nav class="pager" aria-label="Back and next"><span></span><a class="next" href="#workshop" data-goto="workshop"><small>Next</small>Workshop</a></nav></section>
+<section class="panel" role="tabpanel" id="p-workshop" aria-labelledby="tab-workshop" tabindex="-1" hidden>
+<h2>Workshop</h2><p>Practice with your lab assistant and 3–5 classmates online before your conversation. It's informal and all in French. Graded on attendance and participation. Nothing to submit.</p><p><a class="btn gold" href="https://unglanglab.mywconline.com/schedule/calendar?scheduleid=sc6655efb977156" target="_blank" rel="noopener">Sign up on WCONLINE</a></p><div class="note"><b>Can't make any time at your campus?</b> Book any online workshop that week on WCONLINE. Lab assistants from Dahlonega and Gainesville run them, and any of them counts.</div><ul class="wk-meta"><li>About 30 min</li><li>Groups of 4–6</li><li>French only</li></ul><ol class="wk-st"><li><span class="wk-n" aria-hidden="true">1</span><div><h3><span lang="fr">Échauffement</span> <small>Warm-up · 5 min · whole group</small></h3><p>The lab assistant asks each of you: <i>Qu'est-ce que tu portes aujourd'hui ?</i></p><p class="wk-say" lang="fr"><span>Aujourd&#x27;hui, je porte un jean et une veste bleue.</span><span>Et toi, qu&#x27;est-ce que tu portes ?</span></p></div></li><li><span class="wk-n" aria-hidden="true">2</span><div><h3><span lang="fr">Les mots</span> <small>Word bank · 5 min · whole group</small></h3><p>Add 1 word to the board: clothes, colors or where to buy.</p><div class="wk-board"><div><b lang="fr">Les vêtements</b><span lang="fr">un pantalon, une robe, des baskets</span></div><div><b lang="fr">Les couleurs</b><span lang="fr">noir, blanc, rouge</span></div><div><b lang="fr">Où acheter</b><span lang="fr">un magasin, une boutique, en ligne</span></div></div></div></li><li><span class="wk-n" aria-hidden="true">3</span><div><h3><span lang="fr">Parle de toi</span> <small>Talk about yourself · 7 min · pairs</small></h3><p>In pairs: your style in 3 words and where you shop. Your partner asks: <i>Tu y vas souvent ?</i></p><p class="wk-say" lang="fr"><span>Mon style est simple, sportif et confortable.</span><span>J&#x27;achète mes vêtements dans une boutique.</span><span>Tu y vas souvent ? Oui, j&#x27;y vais souvent.</span></p></div></li><li><span class="wk-n" aria-hidden="true">4</span><div><h3><span lang="fr">Devine, puis demande</span> <small>Guess, then ask · 8 min · around the circle</small></h3><p>Guess what the person on your left wears to a party, then ask. Then: <i>Tu achètes des vêtements en ligne ?</i></p><p class="wk-say" lang="fr"><span>Je pense que tu mets une robe noire.</span><span>Qu&#x27;est-ce que tu mets pour une fête ?</span><span>Tu achètes des vêtements en ligne ? Oui, j&#x27;en achète. / Non, je n&#x27;en achète pas.</span></p></div></li><li><span class="wk-n" aria-hidden="true">5</span><div><h3><span lang="fr">Compare et prépare</span> <small>Compare and get ready · 5 min · around the circle, then alone</small></h3><p>Online or in a store? Say why, with <i>plus / moins / aussi … que</i>. Then write 5 words and 2 questions.</p><p class="wk-say" lang="fr"><span>En ligne, c&#x27;est plus pratique que le magasin.</span><span>Où est-ce qu&#x27;on achète des vêtements chez vous ?</span><span>Est-ce que la mode est importante dans votre pays ?</span></p></div></li></ol><div class="note"><b>You leave with</b> 5 key words and 2 questions for your TalkAbroad partner: your preparation notes. Want them on paper? Use the optional <a href="../reflection.html?lab=2" target="_blank" rel="noopener">notes form</a>.</div>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#assignment" data-goto="assignment"><small>Back</small>Assignment</a><a class="next" href="#vocabulary" data-goto="vocabulary"><small>Next</small>Vocabulary</a></nav></section>
+<section class="panel" role="tabpanel" id="p-vocabulary" aria-labelledby="tab-vocabulary" tabindex="-1" hidden>
+<h2>Vocabulary</h2><p>Chapitre 9. Compare your pronunciation with real speakers: <b>Forvo</b> opens in a new tab. If Forvo has no recording, press <b>▶</b> to hear your device's voice.</p><div class="subtabs" role="tablist" aria-label="Vocabulary lists"><button type="button" role="tab" class="subtab" id="st-ch9" aria-controls="sp-ch9" aria-selected="true" tabindex="0"><span lang="en">Chapter 9</span></button></div><div role="tabpanel" id="sp-ch9" aria-labelledby="st-ch9" tabindex="0"><h3>Les vêtements</h3><table><caption class="sr">Les vêtements</caption><thead><tr><th scope="col">Français</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="fr">Un bonnet<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/bonnet/fr/" target="_blank" rel="noopener" aria-label="Hear Un bonnet on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un bonnet" aria-label="Listen: Un bonnet">▶</button></span></td><td>A wool hat</td></tr><tr><td lang="fr">Des bottes<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/bottes/fr/" target="_blank" rel="noopener" aria-label="Hear Des bottes on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des bottes" aria-label="Listen: Des bottes">▶</button></span></td><td>Boots</td></tr><tr><td lang="fr">Un caleçon<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/cale%C3%A7on/fr/" target="_blank" rel="noopener" aria-label="Hear Un caleçon on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un caleçon" aria-label="Listen: Un caleçon">▶</button></span></td><td>Boxers</td></tr><tr><td lang="fr">Une casquette<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/casquette/fr/" target="_blank" rel="noopener" aria-label="Hear Une casquette on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une casquette" aria-label="Listen: Une casquette">▶</button></span></td><td>A ball cap</td></tr><tr><td lang="fr">Un chapeau<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chapeau/fr/" target="_blank" rel="noopener" aria-label="Hear Un chapeau on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un chapeau" aria-label="Listen: Un chapeau">▶</button></span></td><td>A hat</td></tr><tr><td lang="fr">Des chaussettes<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chaussettes/fr/" target="_blank" rel="noopener" aria-label="Hear Des chaussettes on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des chaussettes" aria-label="Listen: Des chaussettes">▶</button></span></td><td>Socks</td></tr><tr><td lang="fr">Des chaussures<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chaussures/fr/" target="_blank" rel="noopener" aria-label="Hear Des chaussures on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des chaussures" aria-label="Listen: Des chaussures">▶</button></span></td><td>Shoes</td></tr><tr><td lang="fr">Une chemise<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chemise/fr/" target="_blank" rel="noopener" aria-label="Hear Une chemise on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une chemise" aria-label="Listen: Une chemise">▶</button></span></td><td>A shirt</td></tr><tr><td lang="fr">Un chemisier<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chemisier/fr/" target="_blank" rel="noopener" aria-label="Hear Un chemisier on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un chemisier" aria-label="Listen: Un chemisier">▶</button></span></td><td>A blouse</td></tr><tr><td lang="fr">Un costume<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/costume/fr/" target="_blank" rel="noopener" aria-label="Hear Un costume on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un costume" aria-label="Listen: Un costume">▶</button></span></td><td>A suit</td></tr><tr><td lang="fr">Une cravate<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/cravate/fr/" target="_blank" rel="noopener" aria-label="Hear Une cravate on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une cravate" aria-label="Listen: Une cravate">▶</button></span></td><td>A tie</td></tr><tr><td lang="fr">Une culotte<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/culotte/fr/" target="_blank" rel="noopener" aria-label="Hear Une culotte on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une culotte" aria-label="Listen: Une culotte">▶</button></span></td><td>Panties</td></tr><tr><td lang="fr">Une écharpe<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/%C3%A9charpe/fr/" target="_blank" rel="noopener" aria-label="Hear Une écharpe on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une écharpe" aria-label="Listen: Une écharpe">▶</button></span></td><td>A winter scarf</td></tr><tr><td lang="fr">Un foulard<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/foulard/fr/" target="_blank" rel="noopener" aria-label="Hear Un foulard on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un foulard" aria-label="Listen: Un foulard">▶</button></span></td><td>A scarf</td></tr><tr><td lang="fr">Un jean<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/jean/fr/" target="_blank" rel="noopener" aria-label="Hear Un jean on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un jean" aria-label="Listen: Un jean">▶</button></span></td><td>Jeans</td></tr><tr><td lang="fr">Une jupe<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/jupe/fr/" target="_blank" rel="noopener" aria-label="Hear Une jupe on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une jupe" aria-label="Listen: Une jupe">▶</button></span></td><td>A skirt</td></tr><tr><td lang="fr">Un manteau<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/manteau/fr/" target="_blank" rel="noopener" aria-label="Hear Un manteau on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un manteau" aria-label="Listen: Un manteau">▶</button></span></td><td>A coat</td></tr><tr><td lang="fr">Un pantalon<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/pantalon/fr/" target="_blank" rel="noopener" aria-label="Hear Un pantalon on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un pantalon" aria-label="Listen: Un pantalon">▶</button></span></td><td>Pants</td></tr><tr><td lang="fr">Un pull<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/pull/fr/" target="_blank" rel="noopener" aria-label="Hear Un pull on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un pull" aria-label="Listen: Un pull">▶</button></span></td><td>A sweater</td></tr><tr><td lang="fr">Un pyjama<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/pyjama/fr/" target="_blank" rel="noopener" aria-label="Hear Un pyjama on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un pyjama" aria-label="Listen: Un pyjama">▶</button></span></td><td>Pajamas</td></tr><tr><td lang="fr">Une robe<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/robe/fr/" target="_blank" rel="noopener" aria-label="Hear Une robe on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une robe" aria-label="Listen: Une robe">▶</button></span></td><td>A dress</td></tr><tr><td lang="fr">Un sac (à main)<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/sac/fr/" target="_blank" rel="noopener" aria-label="Hear Un sac (à main) on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un sac à main" aria-label="Listen: Un sac (à main)">▶</button></span></td><td>A (hand)bag</td></tr><tr><td lang="fr">Des sandales<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/sandales/fr/" target="_blank" rel="noopener" aria-label="Hear Des sandales on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des sandales" aria-label="Listen: Des sandales">▶</button></span></td><td>Sandals</td></tr><tr><td lang="fr">Un short<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/short/fr/" target="_blank" rel="noopener" aria-label="Hear Un short on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un short" aria-label="Listen: Un short">▶</button></span></td><td>Shorts</td></tr><tr><td lang="fr">Un t-shirt<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/t-shirt/fr/" target="_blank" rel="noopener" aria-label="Hear Un t-shirt on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un t-shirt" aria-label="Listen: Un t-shirt">▶</button></span></td><td>Tee-shirt</td></tr><tr><td lang="fr">Une tenue<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/tenue/fr/" target="_blank" rel="noopener" aria-label="Hear Une tenue on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une tenue" aria-label="Listen: Une tenue">▶</button></span></td><td>An outfit</td></tr><tr><td lang="fr">Des vêtements<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/v%C3%AAtements/fr/" target="_blank" rel="noopener" aria-label="Hear Des vêtements on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des vêtements" aria-label="Listen: Des vêtements">▶</button></span></td><td>(some) Clothes</td></tr><tr><td lang="fr">Une veste<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/veste/fr/" target="_blank" rel="noopener" aria-label="Hear Une veste on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une veste" aria-label="Listen: Une veste">▶</button></span></td><td>A jacket</td></tr></tbody></table><h3>Vocabulaire dans les boutiques</h3><table><caption class="sr">Vocabulaire dans les boutiques</caption><thead><tr><th scope="col">Français</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="fr">À la mode<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/%C3%A0%20la%20mode/fr/" target="_blank" rel="noopener" aria-label="Hear À la mode on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="À la mode" aria-label="Listen: À la mode">▶</button></span></td><td>In style</td></tr><tr><td lang="fr">Alors ?<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/alors/fr/" target="_blank" rel="noopener" aria-label="Hear Alors ? on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Alors ?" aria-label="Listen: Alors ?">▶</button></span></td><td>So?</td></tr><tr><td lang="fr">Avoir besoin<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/avoir%20besoin/fr/" target="_blank" rel="noopener" aria-label="Hear Avoir besoin on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Avoir besoin" aria-label="Listen: Avoir besoin">▶</button></span></td><td>To need</td></tr><tr><td lang="fr">La cabine d&#x27;essayage<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/cabine%20d%27essayage/fr/" target="_blank" rel="noopener" aria-label="Hear La cabine d&#x27;essayage on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="La cabine d&#x27;essayage" aria-label="Listen: La cabine d&#x27;essayage">▶</button></span></td><td>The fitting room</td></tr><tr><td lang="fr">La caisse<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/caisse/fr/" target="_blank" rel="noopener" aria-label="Hear La caisse on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="La caisse" aria-label="Listen: La caisse">▶</button></span></td><td>The checkout</td></tr><tr><td lang="fr">Cela vous convient ?<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/cela%20vous%20convient/fr/" target="_blank" rel="noopener" aria-label="Hear Cela vous convient ? on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Cela vous convient ?" aria-label="Listen: Cela vous convient ?">▶</button></span></td><td>Does it suit you?</td></tr><tr><td lang="fr">Chercher<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/chercher/fr/" target="_blank" rel="noopener" aria-label="Hear Chercher on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Chercher" aria-label="Listen: Chercher">▶</button></span></td><td>To look for</td></tr><tr><td lang="fr">La collection<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/collection/fr/" target="_blank" rel="noopener" aria-label="Hear La collection on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="La collection" aria-label="Listen: La collection">▶</button></span></td><td>The collection for a new season of clothes</td></tr><tr><td lang="fr">Coûter<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/co%C3%BBter/fr/" target="_blank" rel="noopener" aria-label="Hear Coûter on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Coûter" aria-label="Listen: Coûter">▶</button></span></td><td>To cost</td></tr><tr><td lang="fr">Démodé<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/d%C3%A9mod%C3%A9/fr/" target="_blank" rel="noopener" aria-label="Hear Démodé on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Démodé" aria-label="Listen: Démodé">▶</button></span></td><td>Out of fashion</td></tr><tr><td lang="fr">En magasin<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/en%20magasin/fr/" target="_blank" rel="noopener" aria-label="Hear En magasin on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="En magasin" aria-label="Listen: En magasin">▶</button></span></td><td>In store</td></tr><tr><td lang="fr">Essayer<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/essayer/fr/" target="_blank" rel="noopener" aria-label="Hear Essayer on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Essayer" aria-label="Listen: Essayer">▶</button></span></td><td>To try</td></tr><tr><td lang="fr">Faire des courses<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/faire%20des%20courses/fr/" target="_blank" rel="noopener" aria-label="Hear Faire des courses on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Faire des courses" aria-label="Listen: Faire des courses">▶</button></span></td><td>To shop (also for groceries)</td></tr><tr><td lang="fr">Faire du shopping<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/faire%20du%20shopping/fr/" target="_blank" rel="noopener" aria-label="Hear Faire du shopping on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Faire du shopping" aria-label="Listen: Faire du shopping">▶</button></span></td><td>To shop</td></tr><tr><td lang="fr">Mettre<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/mettre/fr/" target="_blank" rel="noopener" aria-label="Hear Mettre on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Mettre" aria-label="Listen: Mettre">▶</button></span></td><td>To wear / put on</td></tr><tr><td lang="fr">La mode<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/mode/fr/" target="_blank" rel="noopener" aria-label="Hear La mode on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="La mode" aria-label="Listen: La mode">▶</button></span></td><td>Fashion</td></tr><tr><td lang="fr">Payer<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/payer/fr/" target="_blank" rel="noopener" aria-label="Hear Payer on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Payer" aria-label="Listen: Payer">▶</button></span></td><td>To pay</td></tr><tr><td lang="fr">Le prix<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/prix/fr/" target="_blank" rel="noopener" aria-label="Hear Le prix on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Le prix" aria-label="Listen: Le prix">▶</button></span></td><td>The price</td></tr><tr><td lang="fr">La pub / la publicité<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/pub/fr/" target="_blank" rel="noopener" aria-label="Hear La pub / la publicité on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="La pub, la publicité" aria-label="Listen: La pub / la publicité">▶</button></span></td><td>An ad / commercial</td></tr><tr><td lang="fr">Quelque chose<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/quelque%20chose/fr/" target="_blank" rel="noopener" aria-label="Hear Quelque chose on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Quelque chose" aria-label="Listen: Quelque chose">▶</button></span></td><td>Something</td></tr><tr><td lang="fr">Un rayon<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/rayon/fr/" target="_blank" rel="noopener" aria-label="Hear Un rayon on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un rayon" aria-label="Listen: Un rayon">▶</button></span></td><td>A department / an aisle (in a grocery store)</td></tr><tr><td lang="fr">Un régime<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/r%C3%A9gime/fr/" target="_blank" rel="noopener" aria-label="Hear Un régime on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Un régime" aria-label="Listen: Un régime">▶</button></span></td><td>A diet</td></tr><tr><td lang="fr">Les soldes<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/soldes/fr/" target="_blank" rel="noopener" aria-label="Hear Les soldes on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Les soldes" aria-label="Listen: Les soldes">▶</button></span></td><td>The sales</td></tr><tr><td lang="fr">Sur internet<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/sur%20internet/fr/" target="_blank" rel="noopener" aria-label="Hear Sur internet on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Sur internet" aria-label="Listen: Sur internet">▶</button></span></td><td>Online</td></tr><tr><td lang="fr">Une taille<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/taille/fr/" target="_blank" rel="noopener" aria-label="Hear Une taille on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Une taille" aria-label="Listen: Une taille">▶</button></span></td><td>A size</td></tr><tr><td lang="fr">Je voudrais…<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/je%20voudrais/fr/" target="_blank" rel="noopener" aria-label="Hear Je voudrais… on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Je voudrais" aria-label="Listen: Je voudrais…">▶</button></span></td><td>I would like…</td></tr></tbody></table><h3>Quelques adjectifs</h3><table><caption class="sr">Quelques adjectifs</caption><thead><tr><th scope="col">Français</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="fr">Beau<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/beau/fr/" target="_blank" rel="noopener" aria-label="Hear Beau on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Beau" aria-label="Listen: Beau">▶</button></span></td><td>Beautiful</td></tr><tr><td lang="fr">Joli<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/joli/fr/" target="_blank" rel="noopener" aria-label="Hear Joli on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Joli" aria-label="Listen: Joli">▶</button></span></td><td>Pretty</td></tr><tr><td lang="fr">Moche<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/moche/fr/" target="_blank" rel="noopener" aria-label="Hear Moche on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Moche" aria-label="Listen: Moche">▶</button></span></td><td>Ugly</td></tr><tr><td lang="fr">Nouveau<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/nouveau/fr/" target="_blank" rel="noopener" aria-label="Hear Nouveau on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Nouveau" aria-label="Listen: Nouveau">▶</button></span></td><td>New</td></tr><tr><td lang="fr">Vieux<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/vieux/fr/" target="_blank" rel="noopener" aria-label="Hear Vieux on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Vieux" aria-label="Listen: Vieux">▶</button></span></td><td>Old</td></tr></tbody></table><h3>Mini vocabulaire</h3><table><caption class="sr">Mini vocabulaire</caption><thead><tr><th scope="col">Français</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="fr">Mais<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/mais/fr/" target="_blank" rel="noopener" aria-label="Hear Mais on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Mais" aria-label="Listen: Mais">▶</button></span></td><td>But</td></tr><tr><td lang="fr">Ne… jamais<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/ne%20jamais/fr/" target="_blank" rel="noopener" aria-label="Hear Ne… jamais on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Ne jamais" aria-label="Listen: Ne… jamais">▶</button></span></td><td>Never</td></tr><tr><td lang="fr">Parfois<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/parfois/fr/" target="_blank" rel="noopener" aria-label="Hear Parfois on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Parfois" aria-label="Listen: Parfois">▶</button></span></td><td>Sometimes</td></tr><tr><td lang="fr">Rarement<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/rarement/fr/" target="_blank" rel="noopener" aria-label="Hear Rarement on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Rarement" aria-label="Listen: Rarement">▶</button></span></td><td>Rarely</td></tr><tr><td lang="fr">Souvent<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/souvent/fr/" target="_blank" rel="noopener" aria-label="Hear Souvent on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Souvent" aria-label="Listen: Souvent">▶</button></span></td><td>Often</td></tr></tbody></table><h3>Aussi dans le chapitre et les labs</h3><table><caption class="sr">Aussi dans le chapitre et les labs</caption><thead><tr><th scope="col">Français</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="fr">Porter<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/porter/fr/" target="_blank" rel="noopener" aria-label="Hear Porter on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Porter" aria-label="Listen: Porter">▶</button></span></td><td>To wear / to carry</td></tr><tr><td lang="fr">Acheter<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/acheter/fr/" target="_blank" rel="noopener" aria-label="Hear Acheter on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Acheter" aria-label="Listen: Acheter">▶</button></span></td><td>To buy</td></tr><tr><td lang="fr">Des baskets<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/baskets/fr/" target="_blank" rel="noopener" aria-label="Hear Des baskets on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Des baskets" aria-label="Listen: Des baskets">▶</button></span></td><td>Sneakers</td></tr><tr><td lang="fr">Ça me va bien<span class="au"><a class="fv" lang="en" href="https://forvo.com/search/%C3%A7a%20me%20va%20bien/fr/" target="_blank" rel="noopener" aria-label="Hear Ça me va bien on Forvo (opens in a new tab)">Forvo</a><button type="button" class="say" onclick="say(this.dataset.t)" data-t="Ça me va bien" aria-label="Listen: Ça me va bien">▶</button></span></td><td>It suits me</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#workshop" data-goto="workshop"><small>Back</small>Workshop</a><a class="next" href="#troubleshooting" data-goto="troubleshooting"><small>Next</small>Troubleshooting</a></nav></section>
+<section class="panel" role="tabpanel" id="p-troubleshooting" aria-labelledby="tab-troubleshooting" tabindex="-1" hidden>
+<h2>Troubleshooting</h2>
+<div class="box"><h3>Account</h3><ul><li><b>Wrong section code:</b> email the Language Lab right away with your name, CRN and professor's name.</li><li><b>Asked to pay:</b> stop. All four conversations are pre-paid. Check your pre-purchase code.</li></ul></div>
+<div class="box"><h3>Scheduling</h3><ul><li>Schedule at least 36 hours in advance.</li><li><b>No slots before your deadline:</b> email the Language Lab before the deadline, not after.</li></ul></div>
+<div class="box"><h3>During the conversation</h3><ul><li><b>Partner didn't show, or a technical failure:</b> contact TalkAbroad support for a credit or a new time, then tell the Language Lab.</li></ul></div>
+<div class="box"><h3>Recording</h3><ul><li>It usually appears about 20 minutes after the conversation ends.</li><li><b>Not there after an hour:</b> email TalkAbroad support, and tell the Language Lab before the deadline.</li></ul></div><div class="box"><h3>Still stuck?</h3><p>See the <a href="https://support.talkabroad.com/article/6-student-instruction-manual" target="_blank" rel="noopener">TalkAbroad student manual</a>, then email your campus Language Lab well before the due time.</p></div>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#vocabulary" data-goto="vocabulary"><small>Back</small>Vocabulary</a><span></span></nav></section>
+</main>
+</div>
+
+<script>
+(function(){
+  function setup(listSel, tabSel){
+    document.querySelectorAll(listSel).forEach(function(list){
+      var tabs=[].slice.call(list.querySelectorAll(tabSel));
+      function show(t, focus){
+        tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+        var grp=t.getAttribute('data-parent')||t.id.replace('tab-','');
+        tabs.forEach(function(x){var p=x.getAttribute('data-parent'); if(p) x.hidden=(p!==grp);
+          if(x.hasAttribute('data-has-sub')) x.setAttribute('aria-expanded', String(x.id==='tab-'+grp));});
+        if(focus) t.focus();
+      }
+      tabs.forEach(function(t,i){
+        t.addEventListener('click',function(){show(t);
+          if(list.classList.contains('tabs')){try{history.replaceState(null,'','#'+t.id.replace('tab-',''));}catch(e){}}});
+        t.addEventListener('keydown',function(ev){
+          var k=ev.key,j=null,vis=tabs.filter(function(x){return !x.hidden;}),n=vis.indexOf(t);
+          if(k==='ArrowDown'||k==='ArrowRight') j=(n+1)%vis.length;
+          else if(k==='ArrowUp'||k==='ArrowLeft') j=(n-1+vis.length)%vis.length;
+          else if(k==='Home') j=0; else if(k==='End') j=vis.length-1;
+          if(j!==null){ev.preventDefault();show(vis[j],true);}
+        });
+      });
+      if(list.classList.contains('tabs')){
+        var h=(location.hash||'').slice(1), t=h&&document.getElementById('tab-'+h);
+        show(t&&tabs.indexOf(t)>=0 ? t : (tabs.filter(function(x){return x.getAttribute('aria-selected')==='true';})[0]||tabs[0]));
+      }
+      if(list.classList.contains('tabs')) window.addEventListener('hashchange',function(){
+        var t=document.getElementById('tab-'+(location.hash||'').slice(1)); if(t&&tabs.indexOf(t)>=0) show(t);});
+    });
+  }
+  setup('.tabs','.tab'); setup('.subtabs','.subtab');
+  var lay=document.querySelector('.layout'), mb=document.querySelector('.menubtn'), narrow=window.matchMedia('(max-width:820px)');
+  function navOpen(){ return narrow.matches ? lay.classList.contains('nav-on') : !lay.classList.contains('nav-off'); }
+  function setNav(open){ if(!lay) return; if(narrow.matches){ lay.classList.toggle('nav-on',open); lay.classList.remove('nav-off'); } else { lay.classList.toggle('nav-off',!open); lay.classList.remove('nav-on'); }
+    if(mb){ mb.setAttribute('aria-expanded',String(open)); mb.setAttribute('aria-label',open?'Hide menu':'Show menu'); mb.title=open?'Hide menu':'Show menu'; } }
+  function current(){ var t=document.querySelector('.tabs .tab[aria-selected="true"]'), c=document.querySelector('.mcur');
+    if(t&&c){ var p=t.getAttribute('data-parent'), pt=p&&document.getElementById('tab-'+p), nm=function(x){var s=x.cloneNode(true);var k=s.querySelector('small');if(k)k.remove();return s.textContent.trim();};
+      c.textContent=''; if(pt){ var a=document.createElement('a'); a.href='#'+p; a.textContent=nm(pt);
+        a.addEventListener('click',function(ev){ev.preventDefault();pt.click();var pn=document.getElementById(pt.getAttribute('aria-controls'));if(pn)pn.focus();});
+        c.appendChild(a); c.appendChild(document.createTextNode(' › ')); } c.appendChild(document.createTextNode(nm(t))); }
+    var m=document.getElementById('main'); if(m) m.scrollTop=0; }
+  var hdr=document.querySelector('header.top'); if(lay&&mb&&hdr) hdr.insertBefore(mb, hdr.firstChild);
+  if(lay&&mb){
+    setNav(!narrow.matches);
+    mb.addEventListener('click',function(){ setNav(!navOpen()); if(navOpen()){ var s=document.querySelector('.tabs .tab[aria-selected="true"]'); if(s) s.focus(); } });
+    lay.addEventListener('click',function(ev){ if(narrow.matches&&lay.classList.contains('nav-on')&&!ev.target.closest('.side')&&!ev.target.closest('.menubtn')) setNav(false); });
+    document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&narrow.matches&&lay.classList.contains('nav-on')){ setNav(false); mb.focus(); } });
+    (narrow.addEventListener?narrow.addEventListener('change',function(){setNav(!narrow.matches);}):0);
+    document.querySelectorAll('.tabs .tab').forEach(function(t){ t.addEventListener('click',function(){ current(); if(narrow.matches) setNav(false); }); });
+    window.addEventListener('hashchange',current); current();
+  }
+  document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener('click',function(ev){
+    var t=document.getElementById('tab-'+a.getAttribute('data-goto')); if(t){ev.preventDefault();t.click();
+      var pn=document.getElementById(t.getAttribute('aria-controls')); if(navOpen()&&!narrow.matches) t.focus(); else if(pn) pn.focus();
+      var m=document.getElementById('main'); if(m) m.scrollTop=0; window.scrollTo(0,0);}});});
+})();
+(function(){
+  // In a D2L iframe (same site, with a height="" attribute from the setup snippets), grow the frame to fit
+  // this page so there's no inner scrollbar. Pages on GitHub can't do this (different site), and preview
+  // frames in the proposal and guides have no height attribute, so they keep their own size.
+  function fit(){ try{ var f=window.frameElement; if(f&&f.hasAttribute('height')) f.style.height=(document.documentElement.scrollHeight+6)+'px'; }catch(e){} }
+  window.addEventListener('load',fit); document.addEventListener('click',function(){ setTimeout(fit,60); });
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+})();
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+(function(){
+  // The banner flag cycles through French-speaking countries (as on the original lab pages).
+  // Paused while you point at it; no cycling for people who ask for reduced motion.
+  var flags=[["France",["#0055a4","#ffffff","#ef4135"],"#b9d3f0"],["Belgique",["#2d2926","#fdda24","#ef3340"],"#fdda24"],["Côte d'Ivoire",["#f77f00","#ffffff","#009e60"],"#ffc27a"],
+   ["Sénégal",["#00853f","#fdef42","#e31b23"],"#fdef42"],["Luxembourg",["#ed2939","#ffffff","#00a1de"],"#b9d3f0"],["Mali",["#14b53a","#fcd116","#ce1126"],"#fcd116"],
+   ["Guinée",["#ce1126","#fcd116","#009460"],"#fcd116"],["Tchad",["#002664","#fecb00","#c60c30"],"#fecb00"],["Haïti",["#00209f","#ffffff","#d21034"],"#b9d3f0"],["Québec",["#003da5","#ffffff","#003da5"],"#b9d3f0"]];
+  var w=document.querySelector('.top .flag'); if(!w) return;
+  var bars=w.querySelectorAll('i'), tip=w.querySelector('.flagtip'), acc=document.querySelector('.top h1 .c'), i=0, paused=false;
+  for(var k=flags.length-1;k>1;k--){var j=1+Math.floor(Math.random()*k),t=flags[k];flags[k]=flags[j];flags[j]=t;}  // France first, then a random order
+  function show(f){ for(var b=0;b<3;b++) bars[b].style.background=f[1][b]; w.setAttribute('aria-label','Flag of '+f[0]); if(tip) tip.textContent=f[0]; if(acc) acc.style.color=f[2]; }
+  show(flags[0]);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  w.addEventListener('mouseenter',function(){paused=true;}); w.addEventListener('mouseleave',function(){paused=false;});
+  setInterval(function(){ if(paused) return; i=(i+1)%flags.length; show(flags[i]); },6000);
+})();
+</script>
+
+</body>
+</html>

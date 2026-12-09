@@ -1,0 +1,1947 @@
+{
+ "_source": "tophat-vocab.txt (Top Hat Vocabulaire du chapitre lists)",
+ "chapters": {
+  "7": {
+   "Les verbes de la routine quotidienne": [
+    [
+     "Se brosser les dents",
+     "To brush one's teeth"
+    ],
+    [
+     "Se brosser les cheveux",
+     "To brush one's hair"
+    ],
+    [
+     "Se coiffer",
+     "To do one's hair"
+    ],
+    [
+     "Se coucher",
+     "To go to bed"
+    ],
+    [
+     "Se déshabiller",
+     "To get undressed"
+    ],
+    [
+     "Se doucher",
+     "To shower"
+    ],
+    [
+     "S'endormir",
+     "To fall asleep"
+    ],
+    [
+     "S'habiller",
+     "To get dressed"
+    ],
+    [
+     "Se laver",
+     "To wash oneself"
+    ],
+    [
+     "Se lever",
+     "To get up"
+    ],
+    [
+     "Se maquiller",
+     "To put makeup on"
+    ],
+    [
+     "Se peigner",
+     "To comb one's hair"
+    ],
+    [
+     "Se raser",
+     "To shave"
+    ],
+    [
+     "Se reposer",
+     "To rest"
+    ],
+    [
+     "Faire sa toilette",
+     "To get washed"
+    ]
+   ],
+   "Les verbes réciproques": [
+    [
+     "S'adorer",
+     "To really like one another"
+    ],
+    [
+     "S'aider",
+     "To help one another"
+    ],
+    [
+     "S'écrire",
+     "To write to one another"
+    ],
+    [
+     "Se détester",
+     "To hate one another"
+    ],
+    [
+     "Se disputer",
+     "To argue with one another"
+    ],
+    [
+     "Se donner",
+     "To give one another"
+    ],
+    [
+     "Se donner rendez-vous",
+     "To make an appointment"
+    ],
+    [
+     "S'embrasser",
+     "To kiss one another"
+    ],
+    [
+     "S'entendre",
+     "To get along with one another"
+    ],
+    [
+     "S'envoyer",
+     "To send to one another"
+    ],
+    [
+     "Se parler",
+     "To talk to one another"
+    ],
+    [
+     "Se quitter",
+     "To leave one another"
+    ],
+    [
+     "Se téléphoner",
+     "To call one another"
+    ],
+    [
+     "Se rencontrer",
+     "To meet one another"
+    ],
+    [
+     "Se retrouver",
+     "To meet up with one another"
+    ]
+   ],
+   "Les verbes idiomatiques": [
+    [
+     "S'amuser",
+     "To have fun"
+    ],
+    [
+     "Se détendre",
+     "To relax"
+    ],
+    [
+     "S'impatienter",
+     "To get / grow impatient"
+    ],
+    [
+     "S'inquiéter",
+     "To worry"
+    ],
+    [
+     "S'ennuyer",
+     "To be bored"
+    ],
+    [
+     "S'énerver",
+     "To get upset"
+    ],
+    [
+     "Se fâcher",
+     "To get angry"
+    ],
+    [
+     "Se sentir",
+     "To feel"
+    ],
+    [
+     "Se trouver",
+     "To be situated"
+    ],
+    [
+     "Se dépêcher",
+     "To hurry (up)"
+    ],
+    [
+     "S'arrêter",
+     "To stop"
+    ],
+    [
+     "Se promener",
+     "To go for a walk"
+    ],
+    [
+     "S'asseoir",
+     "To sit down"
+    ],
+    [
+     "Se rendre à",
+     "To go to"
+    ],
+    [
+     "S'en aller",
+     "To leave / go away"
+    ],
+    [
+     "S'appeler",
+     "To be named / called"
+    ],
+    [
+     "S'excuser",
+     "To apologize"
+    ],
+    [
+     "Se tromper",
+     "To make a mistake"
+    ],
+    [
+     "Se rendre compte",
+     "To realize"
+    ],
+    [
+     "Se rappeler",
+     "To remember / recall"
+    ],
+    [
+     "Se souvenir (de)",
+     "To remember"
+    ],
+    [
+     "S'intéresser à",
+     "To be interested in"
+    ],
+    [
+     "Se fiancer",
+     "To get engaged"
+    ],
+    [
+     "Se marier",
+     "To get married"
+    ],
+    [
+     "S'installer",
+     "To settle in"
+    ]
+   ],
+   "Les verbes dormir, partir et sortir et leurs déclinaisons": [
+    [
+     "Dormir",
+     "To sleep"
+    ],
+    [
+     "Partir",
+     "To leave"
+    ],
+    [
+     "Sortir",
+     "To go out"
+    ],
+    [
+     "S'endormir",
+     "To fall asleep"
+    ],
+    [
+     "Sentir",
+     "To smell / feel"
+    ],
+    [
+     "Se sentir",
+     "To feel"
+    ],
+    [
+     "Ressortir",
+     "To go out again"
+    ],
+    [
+     "Mentir",
+     "To lie"
+    ]
+   ],
+   "Les verbes ouvrir et venir et leurs déclinaisons": [
+    [
+     "Ouvrir",
+     "To open"
+    ],
+    [
+     "Découvrir",
+     "To discover"
+    ],
+    [
+     "Couvrir",
+     "To cover"
+    ],
+    [
+     "Offrir",
+     "To offer"
+    ],
+    [
+     "Souffrir",
+     "To suffer"
+    ],
+    [
+     "Venir",
+     "To come"
+    ],
+    [
+     "Revenir",
+     "To come back"
+    ],
+    [
+     "Devenir",
+     "To become"
+    ],
+    [
+     "Prévenir",
+     "To prevent / warn"
+    ],
+    [
+     "Tenir",
+     "To hold"
+    ],
+    [
+     "Obtenir",
+     "To obtain / get"
+    ],
+    [
+     "Retenir",
+     "To retain"
+    ],
+    [
+     "Maintenir",
+     "To maintain"
+    ],
+    [
+     "Appartenir (à)",
+     "To belong (to)"
+    ]
+   ],
+   "Autre vocabulaire": [
+    [
+     "Savon",
+     "Soap"
+    ],
+    [
+     "Gel douche",
+     "Shower gel"
+    ],
+    [
+     "Shampooing",
+     "Shampoo"
+    ],
+    [
+     "Dentifrice",
+     "Toothpaste"
+    ],
+    [
+     "Brosse à dents",
+     "Toothbrush"
+    ],
+    [
+     "Rasoir",
+     "Razor"
+    ],
+    [
+     "Mousse à raser",
+     "Shaving cream"
+    ],
+    [
+     "Réveil",
+     "Alarm clock"
+    ],
+    [
+     "Sonner",
+     "To ring / go off"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "Se réveiller",
+     "To wake up"
+    ],
+    [
+     "Se préparer",
+     "To get ready"
+    ],
+    [
+     "Se voir",
+     "To see each other"
+    ]
+   ]
+  },
+  "8": {
+   "Les parties du corps": [
+    [
+     "La bouche",
+     "Mouth"
+    ],
+    [
+     "Le bras",
+     "Arm"
+    ],
+    [
+     "Les cheveux",
+     "Hair"
+    ],
+    [
+     "La cheville",
+     "Ankle"
+    ],
+    [
+     "Le corps",
+     "Body"
+    ],
+    [
+     "Le cou",
+     "Neck"
+    ],
+    [
+     "Les doigts",
+     "Fingers"
+    ],
+    [
+     "Le dos",
+     "Back"
+    ],
+    [
+     "Les épaules",
+     "Shoulders"
+    ],
+    [
+     "L'estomac",
+     "Stomach"
+    ],
+    [
+     "La gorge",
+     "Throat"
+    ],
+    [
+     "Le genou",
+     "Knee"
+    ],
+    [
+     "La jambe",
+     "Leg"
+    ],
+    [
+     "Les lèvres",
+     "Lips"
+    ],
+    [
+     "La main",
+     "Hand"
+    ],
+    [
+     "Le nez",
+     "Nose"
+    ],
+    [
+     "Les oreilles",
+     "Ears"
+    ],
+    [
+     "Les pieds",
+     "Feet"
+    ],
+    [
+     "La tête",
+     "Head"
+    ],
+    [
+     "Le visage",
+     "Face"
+    ],
+    [
+     "Le ventre",
+     "Belly"
+    ],
+    [
+     "Les yeux",
+     "Eyes"
+    ]
+   ],
+   "Vocabulaire de la santé": [
+    [
+     "L'accueil",
+     "The reception desk"
+    ],
+    [
+     "Aide",
+     "Help"
+    ],
+    [
+     "Alors",
+     "So"
+    ],
+    [
+     "Une allergie",
+     "An allergy"
+    ],
+    [
+     "Une aspirine",
+     "An aspirin"
+    ],
+    [
+     "Ausculter",
+     "To examine (a patient)"
+    ],
+    [
+     "Bon, très bien",
+     "Okay, very well"
+    ],
+    [
+     "Ça / cela",
+     "It / this"
+    ],
+    [
+     "Chercher",
+     "To look for"
+    ],
+    [
+     "Une commotion cérébrale",
+     "A concussion"
+    ],
+    [
+     "Déjà",
+     "Already"
+    ],
+    [
+     "Une dépression",
+     "A depression"
+    ],
+    [
+     "Un diplôme",
+     "A diploma"
+    ],
+    [
+     "Un docteur en pharmacie",
+     "A Pharm.D."
+    ],
+    [
+     "Dormir",
+     "To sleep"
+    ],
+    [
+     "Le droit",
+     "The right"
+    ],
+    [
+     "En attendant",
+     "While waiting"
+    ],
+    [
+     "Faire attention",
+     "To pay attention"
+    ],
+    [
+     "Faire une prise de sang",
+     "To draw blood"
+    ],
+    [
+     "Faire une radio",
+     "To do an X-ray"
+    ],
+    [
+     "Fatigué(e)",
+     "Tired"
+    ],
+    [
+     "Une fièvre",
+     "A fever"
+    ],
+    [
+     "La grippe",
+     "The flu"
+    ],
+    [
+     "Il y a une heure",
+     "One hour ago"
+    ],
+    [
+     "Une infection",
+     "An infection"
+    ],
+    [
+     "Je ne comprends pas",
+     "I do not understand"
+    ],
+    [
+     "Là",
+     "Here / there"
+    ],
+    [
+     "Malade",
+     "Sick"
+    ],
+    [
+     "Migraine",
+     "Migraine"
+    ],
+    [
+     "On marche sur la tête",
+     "They are going crazy (French expression)"
+    ],
+    [
+     "Une ordonnance",
+     "A prescription"
+    ],
+    [
+     "Un os",
+     "A bone"
+    ],
+    [
+     "Un(e) patient(e)",
+     "A patient"
+    ],
+    [
+     "Penser",
+     "To think"
+    ],
+    [
+     "Une piqûre",
+     "A shot"
+    ],
+    [
+     "Prendre des médicaments",
+     "To take meds"
+    ],
+    [
+     "Prescrire",
+     "To prescribe"
+    ],
+    [
+     "Qu'est-ce qui vous est arrivé ?",
+     "What happened?"
+    ],
+    [
+     "Une radio",
+     "An X-ray"
+    ],
+    [
+     "Un rhume",
+     "A cold"
+    ],
+    [
+     "La santé",
+     "Health"
+    ],
+    [
+     "La salle d'attente",
+     "The waiting room"
+    ],
+    [
+     "Si…",
+     "If…"
+    ],
+    [
+     "S'il vous plaît",
+     "Please (formal)"
+    ],
+    [
+     "La sortie",
+     "The exit"
+    ],
+    [
+     "Se blesser",
+     "To hurt"
+    ],
+    [
+     "Se casser",
+     "To break"
+    ],
+    [
+     "Se faire mal",
+     "To hurt"
+    ],
+    [
+     "Se reposer",
+     "To rest"
+    ],
+    [
+     "Se soigner",
+     "To take care (of oneself)"
+    ],
+    [
+     "Suivez-moi",
+     "Follow me"
+    ],
+    [
+     "Les symptômes",
+     "The symptoms"
+    ],
+    [
+     "Tout va bien",
+     "All is well"
+    ],
+    [
+     "Les vitamines",
+     "The vitamins"
+    ],
+    [
+     "Vomir",
+     "To vomit"
+    ],
+    [
+     "Je voudrais…",
+     "I would like…"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "Les dents",
+     "Teeth"
+    ],
+    [
+     "Avoir mal à",
+     "To have pain in / to hurt"
+    ],
+    [
+     "Ça fait mal",
+     "It hurts"
+    ],
+    [
+     "Un médicament",
+     "Medication"
+    ],
+    [
+     "Un médecin",
+     "A doctor"
+    ],
+    [
+     "Une infirmière / un infirmier",
+     "A nurse"
+    ],
+    [
+     "Un pharmacien",
+     "A pharmacist"
+    ],
+    [
+     "Entendre",
+     "To hear"
+    ]
+   ]
+  },
+  "9": {
+   "Les vêtements": [
+    [
+     "Un bonnet",
+     "A wool hat"
+    ],
+    [
+     "Des bottes",
+     "Boots"
+    ],
+    [
+     "Un caleçon",
+     "Boxers"
+    ],
+    [
+     "Une casquette",
+     "A ball cap"
+    ],
+    [
+     "Un chapeau",
+     "A hat"
+    ],
+    [
+     "Des chaussettes",
+     "Socks"
+    ],
+    [
+     "Des chaussures",
+     "Shoes"
+    ],
+    [
+     "Une chemise",
+     "A shirt"
+    ],
+    [
+     "Un chemisier",
+     "A blouse"
+    ],
+    [
+     "Un costume",
+     "A suit"
+    ],
+    [
+     "Une cravate",
+     "A tie"
+    ],
+    [
+     "Une culotte",
+     "Panties"
+    ],
+    [
+     "Une écharpe",
+     "A winter scarf"
+    ],
+    [
+     "Un foulard",
+     "A scarf"
+    ],
+    [
+     "Un jean",
+     "Jeans"
+    ],
+    [
+     "Une jupe",
+     "A skirt"
+    ],
+    [
+     "Un manteau",
+     "A coat"
+    ],
+    [
+     "Un pantalon",
+     "Pants"
+    ],
+    [
+     "Un pull",
+     "A sweater"
+    ],
+    [
+     "Un pyjama",
+     "Pajamas"
+    ],
+    [
+     "Une robe",
+     "A dress"
+    ],
+    [
+     "Un sac (à main)",
+     "A (hand)bag"
+    ],
+    [
+     "Des sandales",
+     "Sandals"
+    ],
+    [
+     "Un short",
+     "Shorts"
+    ],
+    [
+     "Un t-shirt",
+     "Tee-shirt"
+    ],
+    [
+     "Une tenue",
+     "An outfit"
+    ],
+    [
+     "Des vêtements",
+     "(some) Clothes"
+    ],
+    [
+     "Une veste",
+     "A jacket"
+    ]
+   ],
+   "Vocabulaire dans les boutiques": [
+    [
+     "À la mode",
+     "In style"
+    ],
+    [
+     "Alors ?",
+     "So?"
+    ],
+    [
+     "Avoir besoin",
+     "To need"
+    ],
+    [
+     "La cabine d'essayage",
+     "The fitting room"
+    ],
+    [
+     "La caisse",
+     "The checkout"
+    ],
+    [
+     "Cela vous convient ?",
+     "Does it suit you?"
+    ],
+    [
+     "Chercher",
+     "To look for"
+    ],
+    [
+     "La collection",
+     "The collection for a new season of clothes"
+    ],
+    [
+     "Coûter",
+     "To cost"
+    ],
+    [
+     "Démodé",
+     "Out of fashion"
+    ],
+    [
+     "En magasin",
+     "In store"
+    ],
+    [
+     "Essayer",
+     "To try"
+    ],
+    [
+     "Faire des courses",
+     "To shop (also for groceries)"
+    ],
+    [
+     "Faire du shopping",
+     "To shop"
+    ],
+    [
+     "Mettre",
+     "To wear / put on"
+    ],
+    [
+     "La mode",
+     "Fashion"
+    ],
+    [
+     "Payer",
+     "To pay"
+    ],
+    [
+     "Le prix",
+     "The price"
+    ],
+    [
+     "La pub / la publicité",
+     "An ad / commercial"
+    ],
+    [
+     "Quelque chose",
+     "Something"
+    ],
+    [
+     "Un rayon",
+     "A department / an aisle (in a grocery store)"
+    ],
+    [
+     "Un régime",
+     "A diet"
+    ],
+    [
+     "Les soldes",
+     "The sales"
+    ],
+    [
+     "Sur internet",
+     "Online"
+    ],
+    [
+     "Une taille",
+     "A size"
+    ],
+    [
+     "Je voudrais…",
+     "I would like…"
+    ]
+   ],
+   "Quelques adjectifs": [
+    [
+     "Beau",
+     "Beautiful"
+    ],
+    [
+     "Joli",
+     "Pretty"
+    ],
+    [
+     "Moche",
+     "Ugly"
+    ],
+    [
+     "Nouveau",
+     "New"
+    ],
+    [
+     "Vieux",
+     "Old"
+    ]
+   ],
+   "Mini vocabulaire": [
+    [
+     "Mais",
+     "But"
+    ],
+    [
+     "Ne… jamais",
+     "Never"
+    ],
+    [
+     "Parfois",
+     "Sometimes"
+    ],
+    [
+     "Rarement",
+     "Rarely"
+    ],
+    [
+     "Souvent",
+     "Often"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "Porter",
+     "To wear / to carry"
+    ],
+    [
+     "Acheter",
+     "To buy"
+    ],
+    [
+     "Des baskets",
+     "Sneakers"
+    ],
+    [
+     "Ça me va bien",
+     "It suits me"
+    ]
+   ]
+  },
+  "10": {
+   "Les expressions qui introduisent l'imparfait": [
+    [
+     "Autrefois",
+     "In the past"
+    ],
+    [
+     "D'habitude",
+     "Usually"
+    ],
+    [
+     "Habituellement",
+     "Usually"
+    ],
+    [
+     "En général",
+     "Generally"
+    ],
+    [
+     "Le lundi, le mardi, etc.",
+     "On Mondays, Tuesdays, etc."
+    ],
+    [
+     "Tous les jours",
+     "Every day"
+    ],
+    [
+     "Pendant que",
+     "While"
+    ]
+   ],
+   "Dire, lire, écrire, rire et les verbes apparentés": [
+    [
+     "Dire",
+     "To say / tell"
+    ],
+    [
+     "Lire",
+     "To read"
+    ],
+    [
+     "Écrire",
+     "To write"
+    ],
+    [
+     "Rire",
+     "To laugh"
+    ],
+    [
+     "Redire",
+     "To say / tell again, to repeat"
+    ],
+    [
+     "Prédire",
+     "To predict"
+    ],
+    [
+     "Relire",
+     "To read again, to proofread"
+    ],
+    [
+     "Élire",
+     "To elect"
+    ],
+    [
+     "Inscrire",
+     "To inscribe / enroll"
+    ],
+    [
+     "Prescrire",
+     "To prescribe"
+    ],
+    [
+     "Décrire",
+     "To describe"
+    ],
+    [
+     "Souscrire",
+     "To subscribe"
+    ],
+    [
+     "Transcrire",
+     "To transcribe"
+    ],
+    [
+     "Sourire",
+     "To smile"
+    ]
+   ],
+   "Les choses que l'on peut dire, lire ou écrire": [
+    [
+     "Un mensonge",
+     "A lie"
+    ],
+    [
+     "Un texto",
+     "A text message"
+    ],
+    [
+     "Un journal",
+     "A newspaper"
+    ],
+    [
+     "Une carte postale",
+     "A postcard"
+    ],
+    [
+     "Un roman",
+     "A novel"
+    ],
+    [
+     "Une blague",
+     "A joke"
+    ],
+    [
+     "Une bande dessinée",
+     "A graphic novel"
+    ]
+   ],
+   "Voir, recevoir et les verbes apparentés": [
+    [
+     "Voir",
+     "To see"
+    ],
+    [
+     "Recevoir",
+     "To receive"
+    ],
+    [
+     "Prévoir",
+     "To plan / foresee / forecast"
+    ],
+    [
+     "Entrevoir",
+     "To glimpse"
+    ],
+    [
+     "Décevoir",
+     "To disappoint"
+    ],
+    [
+     "Apercevoir",
+     "To see / catch a glimpse of"
+    ],
+    [
+     "S'apercevoir (de)",
+     "To realize"
+    ],
+    [
+     "Concevoir",
+     "To conceive"
+    ],
+    [
+     "Percevoir",
+     "To perceive / sense"
+    ]
+   ],
+   "Savoir, connaître et les verbes apparentés": [
+    [
+     "Savoir",
+     "To know"
+    ],
+    [
+     "Connaître",
+     "To know"
+    ],
+    [
+     "Se connaître",
+     "To know one another"
+    ],
+    [
+     "Reconnaître",
+     "To recognize / identify"
+    ],
+    [
+     "Méconnaître",
+     "To be unfamiliar with / unaware of"
+    ],
+    [
+     "Paraître",
+     "To appear / seem"
+    ],
+    [
+     "Disparaître",
+     "To disappear"
+    ]
+   ],
+   "Vocabulaire divers": [
+    [
+     "Fasciner",
+     "To fascinate / captivate"
+    ],
+    [
+     "Rendre visite à + personne",
+     "To visit someone"
+    ],
+    [
+     "Un tableau",
+     "A painting"
+    ],
+    [
+     "Un passant",
+     "A passerby"
+    ],
+    [
+     "Un spectacle",
+     "A (live) show"
+    ],
+    [
+     "Les informations",
+     "The news"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "Quand j'étais petit(e)",
+     "When I was young"
+    ],
+    [
+     "L'enfance",
+     "Childhood"
+    ],
+    [
+     "Jouer à",
+     "To play (a game / sport)"
+    ],
+    [
+     "Jouer de",
+     "To play (an instrument)"
+    ],
+    [
+     "À l'époque",
+     "At that time"
+    ]
+   ]
+  },
+  "11": {
+   "Les voyages": [
+    [
+     "Un endroit",
+     "A place"
+    ],
+    [
+     "Un lieu",
+     "A place"
+    ],
+    [
+     "À l'étranger",
+     "Abroad"
+    ],
+    [
+     "Garder contact",
+     "To keep in touch"
+    ],
+    [
+     "Une famille d'accueil",
+     "A host family"
+    ],
+    [
+     "La montagne",
+     "Mountain"
+    ],
+    [
+     "Le désert",
+     "Desert"
+    ],
+    [
+     "Une valise",
+     "A suitcase"
+    ],
+    [
+     "De la crème solaire",
+     "Sunblock"
+    ],
+    [
+     "Un spray anti-moustiques",
+     "Mosquito repellent spray"
+    ]
+   ],
+   "À l'hôtel": [
+    [
+     "La climatisation",
+     "A/C"
+    ],
+    [
+     "Une cafetière",
+     "A coffee maker"
+    ],
+    [
+     "Une serviette",
+     "A towel"
+    ]
+   ],
+   "Les adverbes communs (non -ENT adverbs)": [
+    [
+     "Bientôt",
+     "Soon"
+    ],
+    [
+     "D'abord",
+     "First"
+    ],
+    [
+     "Déjà",
+     "Already"
+    ],
+    [
+     "Encore",
+     "Again"
+    ],
+    [
+     "Souvent",
+     "Often"
+    ],
+    [
+     "Bien",
+     "Well"
+    ],
+    [
+     "Mal",
+     "Badly / poorly"
+    ],
+    [
+     "Vite",
+     "Quickly"
+    ],
+    [
+     "Peut-être",
+     "Maybe"
+    ],
+    [
+     "Assez",
+     "Enough"
+    ],
+    [
+     "Autant",
+     "So / this much"
+    ],
+    [
+     "Beaucoup",
+     "A lot"
+    ],
+    [
+     "Peu",
+     "Few"
+    ],
+    [
+     "Trop",
+     "Too much"
+    ]
+   ],
+   "Les expressions de négation": [
+    [
+     "Ne… jamais",
+     "Never"
+    ],
+    [
+     "Ne… plus",
+     "No longer, no more, not anymore"
+    ],
+    [
+     "Ne… pas encore",
+     "Not yet"
+    ],
+    [
+     "Ne… toujours pas",
+     "Not yet"
+    ],
+    [
+     "Ne… rien",
+     "Nothing"
+    ],
+    [
+     "Ne… personne",
+     "No one, not anyone"
+    ],
+    [
+     "Ne… que",
+     "Only"
+    ],
+    [
+     "Ne… nulle part",
+     "Nowhere, not anywhere"
+    ],
+    [
+     "Ne… ni… ni",
+     "Neither… nor"
+    ]
+   ],
+   "Les expressions affirmatives": [
+    [
+     "Toujours",
+     "Always"
+    ],
+    [
+     "Toujours, encore",
+     "Still"
+    ],
+    [
+     "Déjà",
+     "Already"
+    ],
+    [
+     "Quelque chose",
+     "Something"
+    ],
+    [
+     "Quelqu'un",
+     "Someone"
+    ],
+    [
+     "Quelque part",
+     "Somewhere"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "à Paris",
+     "In / to a city"
+    ],
+    [
+     "en France, en Europe",
+     "In / to a feminine country or a continent"
+    ],
+    [
+     "au Canada",
+     "In / to a masculine country"
+    ],
+    [
+     "aux États-Unis",
+     "In / to a plural country"
+    ],
+    [
+     "de / du / de la / des",
+     "From"
+    ],
+    [
+     "dans le / dans la",
+     "In the (region)"
+    ],
+    [
+     "Un passeport",
+     "A passport"
+    ],
+    [
+     "Un billet (d'avion)",
+     "A (plane) ticket"
+    ],
+    [
+     "Le train",
+     "The train"
+    ],
+    [
+     "L'avion",
+     "The plane"
+    ],
+    [
+     "La voiture",
+     "The car"
+    ],
+    [
+     "Un hôtel",
+     "A hotel"
+    ],
+    [
+     "Le camping",
+     "Camping"
+    ],
+    [
+     "Visiter (un lieu)",
+     "To visit (a place)"
+    ],
+    [
+     "Voyager",
+     "To travel"
+    ],
+    [
+     "Réserver",
+     "To book / reserve"
+    ],
+    [
+     "Un séjour",
+     "A stay / trip"
+    ]
+   ]
+  },
+  "12": {
+   "Noms et autres expressions": [
+    [
+     "Afin de",
+     "In order to"
+    ],
+    [
+     "À l'aise",
+     "Comfortable"
+    ],
+    [
+     "Un atout",
+     "An asset"
+    ],
+    [
+     "Le Bac",
+     "French high school diploma"
+    ],
+    [
+     "Une boîte",
+     "A company (informal)"
+    ],
+    [
+     "Une candidature",
+     "An application"
+    ],
+    [
+     "Un(e) candidat(e)",
+     "An applicant"
+    ],
+    [
+     "Une carrière",
+     "A career"
+    ],
+    [
+     "Le chômage",
+     "Unemployment"
+    ],
+    [
+     "Un client",
+     "A client / customer"
+    ],
+    [
+     "Le coaching",
+     "Coaching / training"
+    ],
+    [
+     "Un concours",
+     "A competitive exam"
+    ],
+    [
+     "Les congés payés",
+     "Paid time off"
+    ],
+    [
+     "Un C.V. (curriculum vitae)",
+     "A resume"
+    ],
+    [
+     "Un diplôme",
+     "A diploma / degree"
+    ],
+    [
+     "Un domaine",
+     "Domain / area"
+    ],
+    [
+     "En effet",
+     "In fact / indeed"
+    ],
+    [
+     "Une entreprise",
+     "A firm / company"
+    ],
+    [
+     "Un entretien (d'embauche)",
+     "A (job) interview"
+    ],
+    [
+     "L'expérience professionnelle",
+     "Work experience"
+    ],
+    [
+     "Une fonction",
+     "A job / position"
+    ],
+    [
+     "Une formation préalable",
+     "Prior training"
+    ],
+    [
+     "Les frais de santé",
+     "Health costs"
+    ],
+    [
+     "Un job",
+     "A job (informal)"
+    ],
+    [
+     "Un licenciement",
+     "A layoff / firing"
+    ],
+    [
+     "Un métier",
+     "Occupation / job"
+    ],
+    [
+     "La motivation",
+     "Motivation"
+    ],
+    [
+     "Une opportunité",
+     "An opportunity"
+    ],
+    [
+     "Un point fort",
+     "A strength"
+    ],
+    [
+     "Un poste",
+     "A job / position"
+    ],
+    [
+     "Les produits",
+     "Products / goods"
+    ],
+    [
+     "Les ressources humaines",
+     "Human resources"
+    ],
+    [
+     "La retraite",
+     "Retirement"
+    ],
+    [
+     "Un(e) secrétaire",
+     "A secretary"
+    ],
+    [
+     "La Sécurité Sociale",
+     "Social security"
+    ],
+    [
+     "Une société",
+     "A company"
+    ],
+    [
+     "Les tâches",
+     "Tasks"
+    ],
+    [
+     "Temps complet",
+     "Full time"
+    ],
+    [
+     "Temps partiel",
+     "Part time"
+    ],
+    [
+     "Tout de suite",
+     "Immediately"
+    ],
+    [
+     "Le travail",
+     "Work"
+    ],
+    [
+     "La vente",
+     "Sale"
+    ]
+   ],
+   "Les adjectifs": [
+    [
+     "Disponible",
+     "Available / free"
+    ],
+    [
+     "Facultatif",
+     "Optional"
+    ],
+    [
+     "Motivé(e)",
+     "Motivated"
+    ],
+    [
+     "Obligatoire",
+     "Mandatory"
+    ],
+    [
+     "Prêt(e)",
+     "Ready"
+    ]
+   ],
+   "Les verbes": [
+    [
+     "Avoir des remords",
+     "To feel remorse"
+    ],
+    [
+     "Embaucher",
+     "To hire"
+    ],
+    [
+     "Être en retard",
+     "To be late"
+    ],
+    [
+     "Évoluer",
+     "To advance / move up"
+    ],
+    [
+     "Fermer",
+     "To close"
+    ],
+    [
+     "Gagner (de l'argent)",
+     "To make money (to win)"
+    ],
+    [
+     "Vendre",
+     "To sell"
+    ]
+   ],
+   "Les expressions émotionnelles": [
+    [
+     "Marie est contente que…",
+     "Marie is happy that…"
+    ],
+    [
+     "Marie est désolée que…",
+     "Marie is sorry that…"
+    ],
+    [
+     "Je suis étonné(e) / surpris(e) que…",
+     "I am surprised that…"
+    ],
+    [
+     "Elle est fâchée que…",
+     "She is mad that…"
+    ],
+    [
+     "Elle est frustrée que…",
+     "She is frustrated that…"
+    ],
+    [
+     "Je suis heureux(se) que…",
+     "I am happy that…"
+    ],
+    [
+     "Elle a peur que…",
+     "She is afraid that…"
+    ],
+    [
+     "Ils sont ravis que…",
+     "They are delighted that…"
+    ],
+    [
+     "Il est triste que…",
+     "He is sad that…"
+    ]
+   ],
+   "Les expressions d'obligation / conseil": [
+    [
+     "Il faut que…",
+     "It is necessary that…"
+    ],
+    [
+     "Il est nécessaire que…",
+     "It is necessary that…"
+    ],
+    [
+     "J'accepte que…",
+     "I accept / agree that…"
+    ],
+    [
+     "J'ai besoin que…",
+     "I need…"
+    ],
+    [
+     "Il est important que…",
+     "It is important that…"
+    ],
+    [
+     "Il est indispensable que…",
+     "It is indispensable that…"
+    ],
+    [
+     "Il est essentiel que…",
+     "It is essential that…"
+    ],
+    [
+     "Je suis d'accord que…",
+     "I agree that…"
+    ],
+    [
+     "J'ordonne que…",
+     "I order that…"
+    ],
+    [
+     "Il est normal que…",
+     "It is normal that…"
+    ],
+    [
+     "J'exige que…",
+     "I demand that…"
+    ],
+    [
+     "Je tiens à ce que…",
+     "I really insist…"
+    ],
+    [
+     "Je propose que…",
+     "I suggest that…"
+    ],
+    [
+     "Je veux que…",
+     "I want…"
+    ],
+    [
+     "Je voudrais que…",
+     "I would like…"
+    ],
+    [
+     "Je m'oppose à ce que…",
+     "I am against…"
+    ]
+   ],
+   "Les conjonctions suivies du subjonctif": [
+    [
+     "À condition que…",
+     "On condition / provided that…"
+    ],
+    [
+     "Avant que…",
+     "Before…"
+    ],
+    [
+     "À moins que…",
+     "Unless…"
+    ],
+    [
+     "Pour que…",
+     "So that…"
+    ],
+    [
+     "Sans que…",
+     "Without…"
+    ]
+   ],
+   "Les expressions de doute": [
+    [
+     "Il n'est pas certain que…",
+     "It is not certain that…"
+    ],
+    [
+     "Il n'est pas sûr que…",
+     "It is unclear…"
+    ],
+    [
+     "Il n'est pas évident que…",
+     "It is not obvious that…"
+    ],
+    [
+     "Il n'est pas vrai que…",
+     "It is not true that…"
+    ],
+    [
+     "Je ne crois pas que…",
+     "I don't believe that…"
+    ],
+    [
+     "Je ne suis pas convaincu(e) que…",
+     "I am not convinced that…"
+    ],
+    [
+     "Je ne pense pas que…",
+     "I do not think…"
+    ],
+    [
+     "Je ne suis pas certain(e) que…",
+     "I am not certain that…"
+    ],
+    [
+     "Je ne suis pas sûr(e) que…",
+     "I am not sure that…"
+    ]
+   ],
+   "Les expressions de certitude": [
+    [
+     "Il est certain que…",
+     "It is certain that…"
+    ],
+    [
+     "Il est clair que…",
+     "It is clear that…"
+    ],
+    [
+     "Il est évident que…",
+     "It is obvious that…"
+    ],
+    [
+     "Il est vrai que…",
+     "It is true that…"
+    ],
+    [
+     "Je crois que…",
+     "I believe that…"
+    ],
+    [
+     "Je sais que…",
+     "I know that…"
+    ],
+    [
+     "Je suis convaincu(e) que…",
+     "I am convinced that…"
+    ],
+    [
+     "Je pense que…",
+     "I think…"
+    ],
+    [
+     "Je suis certain(e) que…",
+     "I am certain that…"
+    ],
+    [
+     "Je suis sûr(e) que…",
+     "I am sure that…"
+    ]
+   ],
+   "Aussi dans le chapitre et les labs": [
+    [
+     "Un employeur",
+     "An employer"
+    ],
+    [
+     "Une lettre de motivation",
+     "A cover letter"
+    ],
+    [
+     "Une promotion",
+     "A promotion"
+    ],
+    [
+     "Une formation",
+     "Training / education"
+    ]
+   ]
+  }
+ }
+}
