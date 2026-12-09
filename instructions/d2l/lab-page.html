@@ -130,8 +130,11 @@ html,body{margin:0;padding:0;background:#fff;}
       var doc = new DOMParser().parseFromString(html, 'text/html');
       Array.prototype.forEach.call(doc.querySelectorAll('a[data-d2l-topic]'), function (a) {
         var want = a.getAttribute('data-d2l-topic').trim().toLowerCase(), fold = a.getAttribute('data-d2l-folder') || '';
-        var hits = all.filter(function (t) { return String(t.Title || '').trim().toLowerCase() === want; });
-        var t = hits.filter(function (t) { return fold && String(t.Url || '').indexOf('/' + fold + '/') >= 0; })[0] || hits[0];
+        var loose = a.getAttribute('data-d2l-match') === 'contains';
+        var hits = all.filter(function (t) { var x = String(t.Title || '').trim().toLowerCase(); return loose ? x.indexOf(want) >= 0 : x === want; });
+        // the section's own item: by its folder; else the only match. Several matches and no folder (the template, which
+        // has every section type's copy) keep the page's own quicklink, which is right there (2026-12-09)
+        var t = hits.filter(function (t) { return fold && String(t.Url || '').indexOf('/' + fold + '/') >= 0; })[0] || (hits.length === 1 ? hits[0] : null);
         var id = t && (t.TopicId || t.Identifier);
         if (id) a.setAttribute('href', '/d2l/le/content/' + ou + '/viewContent/' + id + '/View');
       });
