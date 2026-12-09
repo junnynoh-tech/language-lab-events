@@ -150,10 +150,28 @@ details.box[open] summary{margin-bottom:6px;}
 .btn.ghost:hover{background:var(--cream);color:var(--navy);}
 footer.foot{margin:0 0 0 248px;padding:0 clamp(16px,3vw,44px) 30px;font-size:.88rem;color:var(--muted);}
 .single{max-width:760px;margin:0 auto;padding:22px 24px 60px;}
+/* pages with a side menu fill their frame (one screen): the menu and the reading pane scroll on their own (2026-12-09) */
+body:has(>.layout){height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+body:has(>.layout) header.top{padding:12px 24px;flex:none;}
+body:has(>.layout) .layout{flex:1 1 auto;min-height:0;position:relative;}
+body:has(>.layout) .side{overflow-y:auto;}
+body:has(>.layout) .layout>main{overflow-y:auto;min-height:0;padding-top:0;}
+.layout.nav-off{grid-template-columns:minmax(0,1fr);} .layout.nav-off .side{display:none;}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 calc(-1*clamp(16px,3vw,44px)) 14px;padding:10px clamp(16px,3vw,44px);background:var(--bg,#f6f7fb);border-bottom:1px solid var(--line);}
+.menubtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;font:inherit;font-weight:700;color:var(--navy);background:var(--white);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;}
+.menubtn:hover{border-color:var(--navy);} .menubtn:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}
+.ham{display:grid;gap:3px;width:18px;} .ham i{display:block;height:2px;border-radius:2px;background:currentColor;}
+.mcur{font-weight:600;color:var(--muted);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .mcur a{color:var(--navy);}
+.crumbs{margin:0 0 6px;font-size:.9rem;color:var(--muted);} .crumbs a{color:var(--navy);font-weight:600;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line);}
+.pager a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;text-decoration:none;}
+.pager a:hover{border-color:var(--navy);} .pager .next{text-align:right;} .pager small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pager .prev small::before{content:"← ";} .pager .next small::after{content:" →";}
 @media (max-width:820px){
  .layout{grid-template-columns:minmax(0,1fr);}
- .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;} .tabs{flex-direction:row;flex-wrap:wrap;gap:4px;position:static;}
- .tab{width:auto;flex:1 1 40%;} .grp{display:none;} .layout>main{padding:16px 16px 48px;} footer.foot{margin:0;padding:0 16px 24px;}
+ .side{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(290px,86%);border-right:1px solid var(--line);box-shadow:8px 0 24px rgba(0,0,0,.18);display:none;}
+ .layout.nav-on .side{display:block;} .layout.nav-on::after{content:"";position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.25);}
+ .layout>main{padding:0 16px 32px;} footer.foot{margin:0;padding:0 16px 24px;} .mbar{margin:0 -16px 12px;padding:8px 16px;}
  header.top{padding:16px;} .top .num{font-size:2.3rem;} .slide-ex{grid-template-columns:1fr;}
  .single{padding:14px 16px 50px;}
 }
@@ -162,7 +180,8 @@ footer.foot{margin:0 0 0 248px;padding:0 clamp(16px,3vw,44px) 30px;font-size:.88
  .side,.skip,.no-print,.accent-tab,.say{display:none!important;}
  body{background:#fff;} header.top{background:#fff;color:#000;border-bottom:2px solid #000;}
  .top h1 .c,.top .num,.top p{color:#000;}
- .layout{grid-template-columns:1fr;} .layout>main{padding:0;} footer.foot{margin:0;} .panel[hidden]{display:block!important;}
+ .layout{grid-template-columns:1fr;} .layout>main{padding:0;overflow:visible!important;} footer.foot{margin:0;} .panel[hidden]{display:block!important;}
+ body:has(>.layout){height:auto!important;display:block!important;overflow:visible!important;} .mbar,.pager,.crumbs{display:none!important;}
  .box,.labrow,.camp{break-inside:avoid;}
 }
 
@@ -210,7 +229,7 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
   
 </header>
 <div class="layout">
-<nav class="side" aria-label="Language Lab Info sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Language Lab Info sections">
+<nav class="side" id="side" aria-label="Language Lab Info sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Language Lab Info sections">
 <button type="button" role="tab" class="tab" data-has-sub="1" aria-expanded="true" id="tab-requirements" aria-controls="p-requirements" aria-selected="true" tabindex="0"><small>Start here</small>Requirements</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-deadlines" aria-controls="p-req-deadlines" aria-selected="false" tabindex="-1" hidden>Deadlines</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-video" aria-controls="p-req-video" aria-selected="false" tabindex="-1" hidden>Video rules</button>
@@ -225,7 +244,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <button type="button" role="tab" class="tab lab" id="tab-inlab" aria-controls="p-inlab" aria-selected="false" tabindex="-1"><small>In person</small>Record in the Lab</button>
 </div></nav>
 <main id="main">
-<section class="panel" role="tabpanel" id="p-requirements" aria-labelledby="tab-requirements" tabindex="0">
+<div class="mbar"><button type="button" class="menubtn" aria-controls="side" aria-expanded="true"><span class="ham" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlab">Menu</span></button><span class="mcur" aria-live="polite"></span></div>
+<section class="panel" role="tabpanel" id="p-requirements" aria-labelledby="tab-requirements" tabindex="-1">
 <h2>Lab Requirement Summary</h2>
 <ul class="facts"><li><b>6</b> labs</li><li><b>20</b> points each</li><li class="due"><b>Due</b> Wednesdays, 11:59 PM</li></ul>
 <p>FREN 1001 is 4 credit hours: 3 in class and 1 in the Language Lab. The lab is 6 short speaking videos you record in Bongo.</p>
@@ -236,30 +256,30 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <p style="margin:8px 0 0">You can record at home or in the Language Lab (see <a href="#inlab" data-goto="inlab">Record in the Lab</a>). Set up French accents before you start: see <a href="#quizzes" data-goto="quizzes">Accents</a>.</p>
 </div>
 <ul class="parts"><li><a href="#req-deadlines" data-goto="req-deadlines"><b>Deadlines</b></a></li><li><a href="#req-video" data-goto="req-video"><b>Video rules</b></a></li><li><a href="#req-honesty" data-goto="req-honesty"><b>Academic honesty</b></a></li><li><a href="#req-absences" data-goto="req-absences"><b>Absences</b></a></li><li><a href="#req-grades" data-goto="req-grades"><b>Grades</b></a></li></ul>
-</section>
-<section class="panel" role="tabpanel" id="p-req-deadlines" aria-labelledby="tab-req-deadlines" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><span></span><a class="next" href="#req-deadlines" data-goto="req-deadlines"><small>Next</small>Deadlines</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-deadlines" aria-labelledby="tab-req-deadlines" tabindex="-1" hidden>
 <h2>Deadlines and technology</h2><div class="box"><h3>Deadlines</h3><ul><li>Labs are due by 11:59 PM on the Wednesday listed in <a href="#tasks" data-goto="tasks">Lab tasks</a>.</li><li><b>Late work is not accepted.</b></li></ul></div><div class="box"><h3>Your technology</h3><ul><li>Making your lab work is your responsibility: your computer, camera, microphone and Bongo, and a video in the required format.</li><li>Complete Lab 0 in the first week, start each lab early, and watch your recording before you submit.</li></ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-req-video" aria-labelledby="tab-req-video" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#requirements" data-goto="requirements"><small>Back</small>Requirements</a><a class="next" href="#req-video" data-goto="req-video"><small>Next</small>Video rules</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-video" aria-labelledby="tab-req-video" tabindex="-1" hidden>
 <h2>Video rules</h2><div class="box"><ul><li>1.5–2 minutes of French.</li><li>Your face is visible and your voice is clear the whole time.</li><li>French only, in complete sentences.</li><li>Don&#x27;t read from a script.</li><li>No translators, AI tools, or outside help.</li></ul><p>Watch your recording before you submit: your face and voice have to come through. The rubric is in the Bongo assignment.</p></div>
 
-</section>
-<section class="panel" role="tabpanel" id="p-req-honesty" aria-labelledby="tab-req-honesty" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-deadlines" data-goto="req-deadlines"><small>Back</small>Deadlines</a><a class="next" href="#req-honesty" data-goto="req-honesty"><small>Next</small>Academic honesty</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-honesty" aria-labelledby="tab-req-honesty" tabindex="-1" hidden>
 <h2>Academic honesty</h2><div class="box honesty"><h3>Academic honesty</h3>
 <p>Every lab must be your own work, in your own words.</p>
 <ul><li><b>Not allowed:</b> online translators, AI tools (for example ChatGPT or Google Translate), help from another person, or reading from a script.</li>
 <li><b>Allowed while you prepare:</b> Class notes, <i lang="fr">Bonjour à Tous</i>, and WordReference.com.</li></ul>
 <p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
 
-</section>
-<section class="panel" role="tabpanel" id="p-req-absences" aria-labelledby="tab-req-absences" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-video" data-goto="req-video"><small>Back</small>Video rules</a><a class="next" href="#req-absences" data-goto="req-absences"><small>Next</small>Absences</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-absences" aria-labelledby="tab-req-absences" tabindex="-1" hidden>
 <h2>Absences and accommodations</h2><div class="box"><h3>Missed a lab because of an excused absence?</h3><p>Contact your professor.</p></div><div class="box"><h3>Accommodations</h3><p>Approved accommodations through Student Accessibility Services (SAS)? Contact your professor and your campus Language Lab coordinator at the start of the semester. The coordinator works with SAS directly.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-req-grades" aria-labelledby="tab-req-grades" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-honesty" data-goto="req-honesty"><small>Back</small>Academic honesty</a><a class="next" href="#req-grades" data-goto="req-grades"><small>Next</small>Grades</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-grades" aria-labelledby="tab-req-grades" tabindex="-1" hidden>
 <h2>Grades</h2><div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
 <p>Changes to dates or instructions are sent to your UNG email.</p>
-</section>
-<section class="panel" role="tabpanel" id="p-tasks" aria-labelledby="tab-tasks" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-absences" data-goto="req-absences"><small>Back</small>Absences</a><a class="next" href="#tasks" data-goto="tasks"><small>Next</small>Lab tasks</a></nav></section>
+<section class="panel" role="tabpanel" id="p-tasks" aria-labelledby="tab-tasks" tabindex="-1" hidden>
 <h2>Lab tasks</h2><p>Spring 2027. All due by 11:59 PM.</p><div class="labrow" data-due="2027-01-20T23:59"><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + Bongo setup check</h3>
 <p class="meta"><b>Due Wed, Jan 20, 11:59 PM</b> · Quiz, then Camera + Screen · 0% of your grade</p>
@@ -288,12 +308,12 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <h3>Lab 6: <span lang="fr">Révision Complète</span></h3>
 <p class="meta"><b>Due Wed, Apr 21</b> · Ch. 1–6 · Question & Answer · 10 prompts</p>
 <p class="quizline"><b>Bongo:</b> Oral final practice: answer 10 recorded questions from the oral final study guides.</p></div></div><div class="note" style="margin-top:16px"><b>Don't see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). Review the <a href="#requirements" data-goto="requirements">Requirements</a> first.</div>
-</section>
-<section class="panel" role="tabpanel" id="p-quizzes" aria-labelledby="tab-quizzes" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-grades" data-goto="req-grades"><small>Back</small>Grades</a><a class="next" href="#quizzes" data-goto="quizzes"><small>Next</small>Accents</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quizzes" aria-labelledby="tab-quizzes" tabindex="-1" hidden>
 <h2>Accents</h2>
 <ul class="parts"><li><a href="#quiz-accents" data-goto="quiz-accents"><b>Accents setup</b></a></li></ul>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-accents" aria-labelledby="tab-quiz-accents" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#tasks" data-goto="tasks"><small>Back</small>Lab tasks</a><a class="next" href="#quiz-accents" data-goto="quiz-accents"><small>Next</small>Accents setup</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-accents" aria-labelledby="tab-quiz-accents" tabindex="-1" hidden>
 <h2>Accents setup</h2><div class="kbwrap" data-kb="fold">
 <div class="os-switch" role="group" aria-label="Your computer">
 <button type="button" data-os="win" aria-pressed="true">Windows</button><button type="button" data-os="mac" aria-pressed="false">Mac</button>
@@ -331,8 +351,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <div class="row"><button type="button" class="linkbtn" id="fold-next">Next sentence</button></div>
 </div>
 </div>
-</section>
-<section class="panel" role="tabpanel" id="p-troubleshooting" aria-labelledby="tab-troubleshooting" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quizzes" data-goto="quizzes"><small>Back</small>Accents</a><a class="next" href="#troubleshooting" data-goto="troubleshooting"><small>Next</small>Troubleshooting</a></nav></section>
+<section class="panel" role="tabpanel" id="p-troubleshooting" aria-labelledby="tab-troubleshooting" tabindex="-1" hidden>
 <h2>Troubleshooting</h2>
 <div class="subtabs" role="tablist" aria-label="Kind of lab"><button type="button" role="tab" class="subtab" id="tk-video" aria-controls="tp-video" aria-selected="true" tabindex="0">Video labs</button><button type="button" role="tab" class="subtab" id="tk-screen" aria-controls="tp-screen" aria-selected="false" tabindex="-1">Slide labs: camera + screen</button></div><div role="tabpanel" id="tp-video" aria-labelledby="tk-video" tabindex="0"><p class="muted">For Labs 1, 2, 3 and 6.</p><div class="box"><h3>Before you record</h3><ul><li>Use Google Chrome on a laptop or desktop. iPads and phones don&#x27;t work well.</li><li>Allow the camera and microphone. If you blocked them, click the camera icon in Chrome&#x27;s address bar.</li><li>Close Zoom, Teams, FaceTime, or anything else using your camera.</li></ul></div>
 <div class="box"><h3>The recorder won't load</h3><ol class="steps"><li>Clear Chrome's cache and cookies, then reload the page.</li><li>Try a Chrome Incognito window.</li><li>If the D2L home page shows up inside Bongo, open it in Chrome on a computer.</li><li><b>Restart your computer</b>, then try again.</li></ol></div>
@@ -346,16 +366,16 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <div class="box"><h3>Redo your recording</h3><p>Open the <b>⋮</b> menu at the top right of the assignment and choose <b>Reset Submission</b>. You can do this until the due time.</p></div></div>
 <div class="box"><h3>Lab 0 and accents</h3><ul><li>Lab 1 is locked? Complete both parts of Lab 0: pass the Guidelines Quiz (75%) and get the Bongo setup check marked Complete.</li><li>Accents won't type? On Windows, check that the taskbar says <b>INTL</b>. Setup steps are in <a href="#quizzes" data-goto="quizzes">Accents</a>.</li></ul></div>
 <div class="box"><h3>Still stuck?</h3><p>Try the <a href="https://bongolearn.zendesk.com/hc/en-us/articles/360009373374" target="_blank" rel="noopener">Bongo Help Center</a>. Then use the backup for your kind of lab, or come to your campus Language Lab <b>well before</b> the due time. The Lab is open Monday to Friday, 8 AM to 5 PM, so don't wait for the evening of the due date.</p><p>Addresses and what to include are in <a href="#contact" data-goto="contact">Contact</a>.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-contact" aria-labelledby="tab-contact" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-accents" data-goto="quiz-accents"><small>Back</small>Accents setup</a><a class="next" href="#contact" data-goto="contact"><small>Next</small>Contact</a></nav></section>
+<section class="panel" role="tabpanel" id="p-contact" aria-labelledby="tab-contact" tabindex="-1" hidden>
 <h2>Contact</h2>
 <div class="grid2"><div class="camp"><h3>Gainesville Language Lab</h3>
 Mr. Daniel Noh, coordinator<br>Martha T. Nesbitt 4201<br>Mon–Fri, 8:00 AM–5:00 PM<br>
 <a href="mailto:languagelab-gvl@ung.edu">languagelab-gvl@ung.edu</a><br>(678) 717-3868</div></div>
 <div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p><ul><li>Your full name as it appears in D2L</li><li>Your course (French 1001) and your professor&#x27;s name</li><li>Your class days and start time, and your CRN if you know it</li></ul></div>
 <p>Need help with a lab? Book a free tutoring session (in person) with a Lab assistant on <a href="https://unglanglab.mywconline.com/schedule/calendar?scheduleid=sc6655efb977156" target="_blank" rel="noopener">WCONLINE</a> with your UNG email.</p>
-</section>
-<section class="panel" role="tabpanel" id="p-inlab" aria-labelledby="tab-inlab" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#troubleshooting" data-goto="troubleshooting"><small>Back</small>Troubleshooting</a><a class="next" href="#inlab" data-goto="inlab"><small>Next</small>Record in the Lab</a></nav></section>
+<section class="panel" role="tabpanel" id="p-inlab" aria-labelledby="tab-inlab" tabindex="-1" hidden>
 <div class="labpanel"><h2>Record in the Lab</h2>
 <p>You can record your labs at home or in the Language Lab. In the Lab:</p>
 <ul>
@@ -367,7 +387,7 @@ Mr. Daniel Noh, coordinator<br>Martha T. Nesbitt 4201<br>Mon–Fri, 8:00 AM–5:
 <p><a class="btn gold" href="https://unglanglab.mywconline.com/schedule/calendar?scheduleid=sc6655efb977156" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></p>
 <p>Sign up with your UNG student email.</p>
 <h3>Where</h3><p>Martha T. Nesbitt 4201 (Gainesville)<br>Mon–Fri, 8:00 AM–5:00 PM</p></div>
-</section>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#contact" data-goto="contact"><small>Back</small>Contact</a><span></span></nav></section>
 </main>
 </div><script>
 window.addEventListener('DOMContentLoaded', function(){
@@ -418,8 +438,29 @@ window.addEventListener('DOMContentLoaded', function(){
     });
   }
   setup('.tabs','.tab'); setup('.subtabs','.subtab');
+  var lay=document.querySelector('.layout'), mb=document.querySelector('.menubtn'), narrow=window.matchMedia('(max-width:820px)');
+  function navOpen(){ return narrow.matches ? lay.classList.contains('nav-on') : !lay.classList.contains('nav-off'); }
+  function setNav(open){ if(!lay) return; if(narrow.matches){ lay.classList.toggle('nav-on',open); lay.classList.remove('nav-off'); } else { lay.classList.toggle('nav-off',!open); lay.classList.remove('nav-on'); }
+    if(mb){ mb.setAttribute('aria-expanded',String(open)); mb.querySelector('.mlab').textContent=open?'Hide menu':'Menu'; } }
+  function current(){ var t=document.querySelector('.tabs .tab[aria-selected="true"]'), c=document.querySelector('.mcur');
+    if(t&&c){ var p=t.getAttribute('data-parent'), pt=p&&document.getElementById('tab-'+p), nm=function(x){var s=x.cloneNode(true);var k=s.querySelector('small');if(k)k.remove();return s.textContent.trim();};
+      c.textContent=''; if(pt){ var a=document.createElement('a'); a.href='#'+p; a.textContent=nm(pt);
+        a.addEventListener('click',function(ev){ev.preventDefault();pt.click();var pn=document.getElementById(pt.getAttribute('aria-controls'));if(pn)pn.focus();});
+        c.appendChild(a); c.appendChild(document.createTextNode(' › ')); } c.appendChild(document.createTextNode(nm(t))); }
+    var m=document.getElementById('main'); if(m) m.scrollTop=0; }
+  if(lay&&mb){
+    setNav(!narrow.matches);
+    mb.addEventListener('click',function(){ setNav(!navOpen()); if(navOpen()){ var s=document.querySelector('.tabs .tab[aria-selected="true"]'); if(s) s.focus(); } });
+    lay.addEventListener('click',function(ev){ if(narrow.matches&&lay.classList.contains('nav-on')&&!ev.target.closest('.side')&&!ev.target.closest('.menubtn')) setNav(false); });
+    document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&narrow.matches&&lay.classList.contains('nav-on')){ setNav(false); mb.focus(); } });
+    (narrow.addEventListener?narrow.addEventListener('change',function(){setNav(!narrow.matches);}):0);
+    document.querySelectorAll('.tabs .tab').forEach(function(t){ t.addEventListener('click',function(){ current(); if(narrow.matches) setNav(false); }); });
+    window.addEventListener('hashchange',current); current();
+  }
   document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener('click',function(ev){
-    var t=document.getElementById('tab-'+a.getAttribute('data-goto')); if(t){ev.preventDefault();t.click();t.focus();window.scrollTo(0,0);}});});
+    var t=document.getElementById('tab-'+a.getAttribute('data-goto')); if(t){ev.preventDefault();t.click();
+      var pn=document.getElementById(t.getAttribute('aria-controls')); if(navOpen()&&!narrow.matches) t.focus(); else if(pn) pn.focus();
+      var m=document.getElementById('main'); if(m) m.scrollTop=0; window.scrollTo(0,0);}});});
 })();
 (function(){
   // In a D2L iframe (same site, with a height="" attribute from the setup snippets), grow the frame to fit

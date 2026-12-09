@@ -150,10 +150,28 @@ details.box[open] summary{margin-bottom:6px;}
 .btn.ghost:hover{background:var(--cream);color:var(--navy);}
 footer.foot{margin:0 0 0 248px;padding:0 clamp(16px,3vw,44px) 30px;font-size:.88rem;color:var(--muted);}
 .single{max-width:760px;margin:0 auto;padding:22px 24px 60px;}
+/* pages with a side menu fill their frame (one screen): the menu and the reading pane scroll on their own (2026-12-09) */
+body:has(>.layout){height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+body:has(>.layout) header.top{padding:12px 24px;flex:none;}
+body:has(>.layout) .layout{flex:1 1 auto;min-height:0;position:relative;}
+body:has(>.layout) .side{overflow-y:auto;}
+body:has(>.layout) .layout>main{overflow-y:auto;min-height:0;padding-top:0;}
+.layout.nav-off{grid-template-columns:minmax(0,1fr);} .layout.nav-off .side{display:none;}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 calc(-1*clamp(16px,3vw,44px)) 14px;padding:10px clamp(16px,3vw,44px);background:var(--bg,#f6f7fb);border-bottom:1px solid var(--line);}
+.menubtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;font:inherit;font-weight:700;color:var(--navy);background:var(--white);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;}
+.menubtn:hover{border-color:var(--navy);} .menubtn:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}
+.ham{display:grid;gap:3px;width:18px;} .ham i{display:block;height:2px;border-radius:2px;background:currentColor;}
+.mcur{font-weight:600;color:var(--muted);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .mcur a{color:var(--navy);}
+.crumbs{margin:0 0 6px;font-size:.9rem;color:var(--muted);} .crumbs a{color:var(--navy);font-weight:600;}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line);}
+.pager a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;text-decoration:none;}
+.pager a:hover{border-color:var(--navy);} .pager .next{text-align:right;} .pager small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.pager .prev small::before{content:"← ";} .pager .next small::after{content:" →";}
 @media (max-width:820px){
  .layout{grid-template-columns:minmax(0,1fr);}
- .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;} .tabs{flex-direction:row;flex-wrap:wrap;gap:4px;position:static;}
- .tab{width:auto;flex:1 1 40%;} .grp{display:none;} .layout>main{padding:16px 16px 48px;} footer.foot{margin:0;padding:0 16px 24px;}
+ .side{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(290px,86%);border-right:1px solid var(--line);box-shadow:8px 0 24px rgba(0,0,0,.18);display:none;}
+ .layout.nav-on .side{display:block;} .layout.nav-on::after{content:"";position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.25);}
+ .layout>main{padding:0 16px 32px;} footer.foot{margin:0;padding:0 16px 24px;} .mbar{margin:0 -16px 12px;padding:8px 16px;}
  header.top{padding:16px;} .top .num{font-size:2.3rem;} .slide-ex{grid-template-columns:1fr;}
  .single{padding:14px 16px 50px;}
 }
@@ -162,7 +180,8 @@ footer.foot{margin:0 0 0 248px;padding:0 clamp(16px,3vw,44px) 30px;font-size:.88
  .side,.skip,.no-print,.accent-tab,.say{display:none!important;}
  body{background:#fff;} header.top{background:#fff;color:#000;border-bottom:2px solid #000;}
  .top h1 .c,.top .num,.top p{color:#000;}
- .layout{grid-template-columns:1fr;} .layout>main{padding:0;} footer.foot{margin:0;} .panel[hidden]{display:block!important;}
+ .layout{grid-template-columns:1fr;} .layout>main{padding:0;overflow:visible!important;} footer.foot{margin:0;} .panel[hidden]{display:block!important;}
+ body:has(>.layout){height:auto!important;display:block!important;overflow:visible!important;} .mbar,.pager,.crumbs{display:none!important;}
  .box,.labrow,.camp{break-inside:avoid;}
 }
 
@@ -203,7 +222,7 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
   
 </header>
 <div class="layout">
-<nav class="side" aria-label="Language Lab Info sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Language Lab Info sections">
+<nav class="side" id="side" aria-label="Language Lab Info sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Language Lab Info sections">
 <button type="button" role="tab" class="tab" data-has-sub="1" aria-expanded="true" id="tab-requirements" aria-controls="p-requirements" aria-selected="true" tabindex="0"><small>Start here</small>Requirements</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-deadlines" aria-controls="p-req-deadlines" aria-selected="false" tabindex="-1" hidden>Deadlines</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-video" aria-controls="p-req-video" aria-selected="false" tabindex="-1" hidden>Video rules</button>
@@ -223,7 +242,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <button type="button" role="tab" class="tab" id="tab-contact" aria-controls="p-contact" aria-selected="false" tabindex="-1"><small>Help</small>Contact</button>
 </div></nav>
 <main id="main">
-<section class="panel" role="tabpanel" id="p-requirements" aria-labelledby="tab-requirements" tabindex="0">
+<div class="mbar"><button type="button" class="menubtn" aria-controls="side" aria-expanded="true"><span class="ham" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlab">Menu</span></button><span class="mcur" aria-live="polite"></span></div>
+<section class="panel" role="tabpanel" id="p-requirements" aria-labelledby="tab-requirements" tabindex="-1">
 <h2>Lab Requirement Summary</h2>
 <ul class="facts"><li><b>6</b> labs</li><li><b>25</b> points each</li><li class="due"><b>Due</b> Fridays, 5:00 PM</li></ul>
 <p>SPAN 1002 is 4 credit hours: 3 in class and 1 in the Language Lab. The lab is 6 short speaking assignments you record in Bongo.</p>
@@ -235,30 +255,30 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <p style="margin:8px 0 0">You record every lab on your own computer (Chrome on a laptop or desktop), somewhere quiet. Set up Spanish accents before your first quiz: see <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</p>
 <p>Need help with a lab? Book a free tutoring session (online) with a Lab assistant on <a href="https://unglanglab.mywconline.com/schedule/calendar?scheduleid=sc6655efb977156" target="_blank" rel="noopener">WCONLINE</a> with your UNG email.</p></div>
 <ul class="parts"><li><a href="#req-deadlines" data-goto="req-deadlines"><b>Deadlines</b></a></li><li><a href="#req-video" data-goto="req-video"><b>Video rules</b></a></li><li><a href="#req-honesty" data-goto="req-honesty"><b>Academic honesty</b></a></li><li><a href="#req-absences" data-goto="req-absences"><b>Absences</b></a></li><li><a href="#req-grades" data-goto="req-grades"><b>Grades</b></a></li></ul>
-</section>
-<section class="panel" role="tabpanel" id="p-req-deadlines" aria-labelledby="tab-req-deadlines" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><span></span><a class="next" href="#req-deadlines" data-goto="req-deadlines"><small>Next</small>Deadlines</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-deadlines" aria-labelledby="tab-req-deadlines" tabindex="-1" hidden>
 <h2>Deadlines and technology</h2><div class="box"><h3>Deadlines</h3><ul><li>Labs are due by 5:00 PM on the Friday listed in <a href="#tasks" data-goto="tasks">Lab tasks</a>.</li><li><b>Late work is not accepted.</b></li><li><b>A technology problem never extends the deadline, even if you report it before the due time.</b></li></ul></div><div class="box"><h3>Your technology</h3><ul><li>Making your lab work is your responsibility: your computer, camera, microphone and Bongo, and a video in the required format (face visible, voice clear, and slides shown in slide labs).</li><li>Complete Lab 0 in the first week, start each lab early, and watch your recording before you submit.</li></ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-req-video" aria-labelledby="tab-req-video" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#requirements" data-goto="requirements"><small>Back</small>Requirements</a><a class="next" href="#req-video" data-goto="req-video"><small>Next</small>Video rules</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-video" aria-labelledby="tab-req-video" tabindex="-1" hidden>
 <h2>Video rules</h2><div class="box"><ul><li>Your face is visible and your voice is clear the whole time.</li><li>Spanish only, in complete sentences.</li><li>Full, specific answers. One-word or one-sentence answers don&#x27;t get full credit.</li><li>The length listed for each lab.</li><li>One notecard with up to 15 words. Don&#x27;t read a script.</li><li>At the start, hold your notecard still in front of the camera for about 5 seconds, close enough to read. Don&#x27;t just flash it.</li><li>No translators, AI tools, or outside help.</li></ul><p>No face or no audio for most of the video: 0 points, and you can&#x27;t resubmit. Watch your recording before you submit. The rubric is in the Bongo assignment.</p></div>
 
-</section>
-<section class="panel" role="tabpanel" id="p-req-honesty" aria-labelledby="tab-req-honesty" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-deadlines" data-goto="req-deadlines"><small>Back</small>Deadlines</a><a class="next" href="#req-honesty" data-goto="req-honesty"><small>Next</small>Academic honesty</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-honesty" aria-labelledby="tab-req-honesty" tabindex="-1" hidden>
 <h2>Academic honesty</h2><div class="box honesty"><h3>Academic honesty</h3>
 <p>Every lab must be your own work, in your own words.</p>
 <ul><li><b>Not allowed:</b> online translators, AI tools (for example ChatGPT or Google Translate), help from another person, or reading from a script.</li>
 <li><b>Allowed while you prepare:</b> Class notes, your Vistas textbook, and WordReference.com.</li></ul>
 <p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
 
-</section>
-<section class="panel" role="tabpanel" id="p-req-absences" aria-labelledby="tab-req-absences" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-video" data-goto="req-video"><small>Back</small>Video rules</a><a class="next" href="#req-absences" data-goto="req-absences"><small>Next</small>Absences</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-absences" aria-labelledby="tab-req-absences" tabindex="-1" hidden>
 <h2>Absences and accommodations</h2><div class="box"><h3>Missed a lab because of an Excused Absence?</h3><p>Contact your professor.</p></div><div class="box"><h3>Accommodations</h3><p>Approved accommodations through Student Accessibility Services (SAS)? Contact your professor and your campus Language Lab coordinator at the start of the semester. The coordinator works with SAS directly.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-req-grades" aria-labelledby="tab-req-grades" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-honesty" data-goto="req-honesty"><small>Back</small>Academic honesty</a><a class="next" href="#req-grades" data-goto="req-grades"><small>Next</small>Grades</a></nav></section>
+<section class="panel" role="tabpanel" id="p-req-grades" aria-labelledby="tab-req-grades" tabindex="-1" hidden>
 <h2>Grades</h2><div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
 <p>Changes to dates or instructions are sent to your UNG email.</p>
-</section>
-<section class="panel" role="tabpanel" id="p-tasks" aria-labelledby="tab-tasks" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-absences" data-goto="req-absences"><small>Back</small>Absences</a><a class="next" href="#tasks" data-goto="tasks"><small>Next</small>Lab tasks</a></nav></section>
+<section class="panel" role="tabpanel" id="p-tasks" aria-labelledby="tab-tasks" tabindex="-1" hidden>
 <h2>Lab tasks</h2><p>Spring 2027. All due by 5:00 PM.</p><div class="labrow" data-due="2027-01-22T17:00"><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + Bongo setup check</h3>
 <p class="meta"><b>Due Fri, Jan 22, 5:00 PM</b> · Quiz, then Camera + Screen · 0% of your grade</p>
@@ -287,8 +307,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <h3>Lab 6: <span lang="es">El repaso</span></h3>
 <p class="meta"><b>Due Fri, Apr 23</b> · Ch. 6–10 · Camera + Screen</p>
 <p class="quizline"><b>Mini-Quiz:</b> The preterite for completed past events; The imperfect for habits, states, and descriptions; Choosing between the two (<a href="#quiz-6" data-goto="quiz-6">details</a>)</p><p class="quizline"><b>Bongo:</b> Childhood memories with your own photos: where you lived (imperfect) and one memorable event (preterite).</p></div></div><div class="note" style="margin-top:16px"><b>Don't see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). Review the <a href="#requirements" data-goto="requirements">Requirements</a> first.</div>
-</section>
-<section class="panel" role="tabpanel" id="p-quizzes" aria-labelledby="tab-quizzes" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#req-grades" data-goto="req-grades"><small>Back</small>Grades</a><a class="next" href="#quizzes" data-goto="quizzes"><small>Next</small>Quizzes &amp; accents</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quizzes" aria-labelledby="tab-quizzes" tabindex="-1" hidden>
 <h2>Quizzes &amp; accents</h2>
 <div class="box"><h3>Mini-quizzes</h3><ul>
 <li>Each lab starts with a mini-quiz. It's part of the lab grade.</li>
@@ -296,26 +316,26 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <li>Spelling and accents count in fill-in answers. When a question says so, write numbers as words.</li>
 <li>Set up accents <b>before</b> your first quiz.</li></ul></div>
 <ul class="parts"><li><a href="#quiz-1" data-goto="quiz-1"><b>Lab 1 Mini-Quiz</b></a></li><li><a href="#quiz-2" data-goto="quiz-2"><b>Lab 2 Mini-Quiz</b></a></li><li><a href="#quiz-3" data-goto="quiz-3"><b>Lab 3 Mini-Quiz</b></a></li><li><a href="#quiz-4" data-goto="quiz-4"><b>Lab 4 Mini-Quiz</b></a></li><li><a href="#quiz-5" data-goto="quiz-5"><b>Lab 5 Mini-Quiz</b></a></li><li><a href="#quiz-6" data-goto="quiz-6"><b>Lab 6 Mini-Quiz</b></a></li><li><a href="#quiz-accents" data-goto="quiz-accents"><b>Accents setup</b></a></li></ul>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-1" aria-labelledby="tab-quiz-1" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#tasks" data-goto="tasks"><small>Back</small>Lab tasks</a><a class="next" href="#quiz-1" data-goto="quiz-1"><small>Next</small>Lab 1 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-1" aria-labelledby="tab-quiz-1" tabindex="-1" hidden>
 <h2>Lab 1 Mini-Quiz</h2><p class="lede"><span lang="es">De compras</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Feb 5, 5:00 PM</li><li>Ch. 6</li><li><b>5</b> questions</li><li><b>25</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>Clothing and shopping vocabulary</li><li><i lang="es">llevar</i> and <i lang="es">comprar</i> in the preterite</li><li>Comparing what you wear now with what you wore before</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-2" aria-labelledby="tab-quiz-2" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quizzes" data-goto="quizzes"><small>Back</small>Quizzes &amp; accents</a><a class="next" href="#quiz-2" data-goto="quiz-2"><small>Next</small>Lab 2 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-2" aria-labelledby="tab-quiz-2" tabindex="-1" hidden>
 <h2>Lab 2 Mini-Quiz</h2><p class="lede"><span lang="es">Rutina para una vida sana</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Feb 19, 5:00 PM</li><li>Ch. 7</li><li><b>8</b> questions</li><li><b>32</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>Daily routine vocabulary and reflexive verbs</li><li>What you like or prefer to do to stay healthy</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>Spelling and accents count. Set up your Spanish keyboard first: <a href="#quiz-accents" data-goto="quiz-accents">Accents setup</a>. Inside the quiz there's also a bar to copy accents.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-3" aria-labelledby="tab-quiz-3" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-1" data-goto="quiz-1"><small>Back</small>Lab 1 Mini-Quiz</a><a class="next" href="#quiz-3" data-goto="quiz-3"><small>Next</small>Lab 3 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-3" aria-labelledby="tab-quiz-3" tabindex="-1" hidden>
 <h2>Lab 3 Mini-Quiz</h2><p class="lede"><span lang="es">A cocinar</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Mar 5, 5:00 PM</li><li>Ch. 8</li><li><b>9</b> questions</li><li><b>18</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>Food vocabulary and meals</li><li>Comparisons (<i lang="es">más… que, menos… que</i>)</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-4" aria-labelledby="tab-quiz-4" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-2" data-goto="quiz-2"><small>Back</small>Lab 2 Mini-Quiz</a><a class="next" href="#quiz-4" data-goto="quiz-4"><small>Next</small>Lab 4 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-4" aria-labelledby="tab-quiz-4" tabindex="-1" hidden>
 <h2>Lab 4 Mini-Quiz</h2><p class="lede"><span lang="es">Días festivos</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Mar 26, 5:00 PM</li><li>Ch. 9</li><li><b>9</b> questions</li><li><b>21</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>Holidays, celebrations, and stages of life</li><li>Irregular verbs in the preterite</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-5" aria-labelledby="tab-quiz-5" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-3" data-goto="quiz-3"><small>Back</small>Lab 3 Mini-Quiz</a><a class="next" href="#quiz-5" data-goto="quiz-5"><small>Next</small>Lab 5 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-5" aria-labelledby="tab-quiz-5" tabindex="-1" hidden>
 <h2>Lab 5 Mini-Quiz</h2><p class="lede"><span lang="es">La salud física y mental</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Apr 9, 5:00 PM</li><li>Ch. 10</li><li><b>7</b> questions</li><li><b>25</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>Health and doctor-visit vocabulary</li><li>The preterite and the imperfect for past habits</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-6" aria-labelledby="tab-quiz-6" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-4" data-goto="quiz-4"><small>Back</small>Lab 4 Mini-Quiz</a><a class="next" href="#quiz-6" data-goto="quiz-6"><small>Next</small>Lab 6 Mini-Quiz</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-6" aria-labelledby="tab-quiz-6" tabindex="-1" hidden>
 <h2>Lab 6 Mini-Quiz</h2><p class="lede"><span lang="es">El repaso</span></p><ul class="facts"><li class="due"><b>Due</b> Fri, Apr 23, 5:00 PM</li><li>Ch. 6–10</li><li><b>9</b> questions</li><li><b>18</b> points</li><li><b>1</b> attempt</li></ul><p>Covers:</p><ul><li>The preterite for completed past events</li><li>The imperfect for habits, states, and descriptions</li><li>Choosing between the two</li></ul><div class="box"><h3>Before you start</h3><ul><li>You get <b>one attempt</b>. Start when you have time to finish.</li><li>Use Chrome on a computer, with headphones or sound on.</li><li>Spelling and accents count. Set up your Spanish keyboard first: <a href="#quiz-accents" data-goto="quiz-accents">Accents setup</a>. Inside the quiz there's also a bar to copy accents.</li></ul></div>
-</section>
-<section class="panel" role="tabpanel" id="p-quiz-accents" aria-labelledby="tab-quiz-accents" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-5" data-goto="quiz-5"><small>Back</small>Lab 5 Mini-Quiz</a><a class="next" href="#quiz-accents" data-goto="quiz-accents"><small>Next</small>Accents setup</a></nav></section>
+<section class="panel" role="tabpanel" id="p-quiz-accents" aria-labelledby="tab-quiz-accents" tabindex="-1" hidden>
 <h2>Accents setup</h2><div class="kbwrap" data-kb="fold">
 <div class="os-switch" role="group" aria-label="Your computer">
 <button type="button" data-os="win" aria-pressed="true">Windows</button><button type="button" data-os="mac" aria-pressed="false">Mac</button>
@@ -354,8 +374,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <div class="row"><button type="button" class="linkbtn" id="fold-next">Next sentence</button></div>
 </div>
 </div>
-</section>
-<section class="panel" role="tabpanel" id="p-troubleshooting" aria-labelledby="tab-troubleshooting" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-6" data-goto="quiz-6"><small>Back</small>Lab 6 Mini-Quiz</a><a class="next" href="#troubleshooting" data-goto="troubleshooting"><small>Next</small>Troubleshooting</a></nav></section>
+<section class="panel" role="tabpanel" id="p-troubleshooting" aria-labelledby="tab-troubleshooting" tabindex="-1" hidden>
 <h2>Troubleshooting</h2>
 <div class="subtabs" role="tablist" aria-label="Kind of lab"><button type="button" role="tab" class="subtab" id="tk-video" aria-controls="tp-video" aria-selected="true" tabindex="0">Video labs</button><button type="button" role="tab" class="subtab" id="tk-screen" aria-controls="tp-screen" aria-selected="false" tabindex="-1">Slide labs: camera + screen</button></div><div role="tabpanel" id="tp-video" aria-labelledby="tk-video" tabindex="0"><p class="muted">For Labs 1, 3, 4 and 5.</p><div class="box"><h3>Before you record</h3><ul><li>Use Google Chrome on a laptop or desktop. iPads and phones don&#x27;t work well.</li><li>Allow the camera and microphone. If you blocked them, click the camera icon in Chrome&#x27;s address bar.</li><li>Close Zoom, Teams, FaceTime, or anything else using your camera.</li></ul></div>
 <div class="box"><h3>The recorder won't load</h3><ol class="steps"><li>Clear Chrome's cache and cookies, then reload the page.</li><li>Try a Chrome Incognito window.</li><li>If the D2L home page shows up inside Bongo, open it in Chrome on a computer.</li><li><b>Restart your computer</b>, then try again.</li></ol></div>
@@ -370,8 +390,8 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <div class="box"><h3>Redo your recording</h3><p>Open the <b>⋮</b> menu at the top right of the assignment and choose <b>Reset Submission</b>. You can do this until the due time.</p></div></div>
 <div class="box"><h3>Quizzes</h3><ul><li>Lab 1 is locked? Complete both parts of Lab 0: pass the Guidelines Quiz (75%) and get the Bongo setup check marked Complete.</li><li>Accents won't type? On Windows, check that the taskbar says <b>ESP</b>. Setup steps are in <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</li><li>A quiz video or audio clip won't play? Reload the page in Chrome, then try Incognito.</li></ul></div>
 <div class="box"><h3>Still stuck?</h3><p>Try the <a href="https://bongolearn.zendesk.com/hc/en-us/articles/360009373374-Common-Troubleshooting-Solutions" target="_blank" rel="noopener">Bongo Help Center</a>. Then use the backup for your kind of lab, or come to your campus Language Lab <b>well before</b> the due time. Contacting the Lab doesn't extend the deadline.</p><p>Addresses and what to include are in <a href="#contact" data-goto="contact">Contact</a>.</p></div>
-</section>
-<section class="panel" role="tabpanel" id="p-contact" aria-labelledby="tab-contact" tabindex="0" hidden>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#quiz-accents" data-goto="quiz-accents"><small>Back</small>Accents setup</a><a class="next" href="#contact" data-goto="contact"><small>Next</small>Contact</a></nav></section>
+<section class="panel" role="tabpanel" id="p-contact" aria-labelledby="tab-contact" tabindex="-1" hidden>
 <h2>Contact</h2>
 <div class="grid2"><div class="camp"><h3>Gainesville Language Lab</h3>
 Mr. Daniel Noh, coordinator<br>Martha T. Nesbitt 4201<br>Mon–Fri, 8:00 AM–5:00 PM<br>
@@ -384,7 +404,7 @@ Mr. Daniel Noh, coordinator<br>Room 1219<br>Mon–Thu, 8:00 AM–5:00 PM (closed
 <a href="mailto:languagelab-cmg@ung.edu">languagelab-cmg@ung.edu</a><br>(470) 239-3111</div></div>
 <div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p><ul><li>Your full name as it appears in D2L</li><li>Your course (Spanish 1002) and your professor&#x27;s name</li><li>Your class days and start time, and your CRN if you know it</li></ul></div>
 <p>Need help with a lab? Book a free tutoring session (online) with a Lab assistant on <a href="https://unglanglab.mywconline.com/schedule/calendar?scheduleid=sc6655efb977156" target="_blank" rel="noopener">WCONLINE</a> with your UNG email.</p>
-</section>
+<nav class="pager" aria-label="Back and next"><a class="prev" href="#troubleshooting" data-goto="troubleshooting"><small>Back</small>Troubleshooting</a><span></span></nav></section>
 </main>
 </div><script>
 window.addEventListener('DOMContentLoaded', function(){
@@ -435,8 +455,29 @@ window.addEventListener('DOMContentLoaded', function(){
     });
   }
   setup('.tabs','.tab'); setup('.subtabs','.subtab');
+  var lay=document.querySelector('.layout'), mb=document.querySelector('.menubtn'), narrow=window.matchMedia('(max-width:820px)');
+  function navOpen(){ return narrow.matches ? lay.classList.contains('nav-on') : !lay.classList.contains('nav-off'); }
+  function setNav(open){ if(!lay) return; if(narrow.matches){ lay.classList.toggle('nav-on',open); lay.classList.remove('nav-off'); } else { lay.classList.toggle('nav-off',!open); lay.classList.remove('nav-on'); }
+    if(mb){ mb.setAttribute('aria-expanded',String(open)); mb.querySelector('.mlab').textContent=open?'Hide menu':'Menu'; } }
+  function current(){ var t=document.querySelector('.tabs .tab[aria-selected="true"]'), c=document.querySelector('.mcur');
+    if(t&&c){ var p=t.getAttribute('data-parent'), pt=p&&document.getElementById('tab-'+p), nm=function(x){var s=x.cloneNode(true);var k=s.querySelector('small');if(k)k.remove();return s.textContent.trim();};
+      c.textContent=''; if(pt){ var a=document.createElement('a'); a.href='#'+p; a.textContent=nm(pt);
+        a.addEventListener('click',function(ev){ev.preventDefault();pt.click();var pn=document.getElementById(pt.getAttribute('aria-controls'));if(pn)pn.focus();});
+        c.appendChild(a); c.appendChild(document.createTextNode(' › ')); } c.appendChild(document.createTextNode(nm(t))); }
+    var m=document.getElementById('main'); if(m) m.scrollTop=0; }
+  if(lay&&mb){
+    setNav(!narrow.matches);
+    mb.addEventListener('click',function(){ setNav(!navOpen()); if(navOpen()){ var s=document.querySelector('.tabs .tab[aria-selected="true"]'); if(s) s.focus(); } });
+    lay.addEventListener('click',function(ev){ if(narrow.matches&&lay.classList.contains('nav-on')&&!ev.target.closest('.side')&&!ev.target.closest('.menubtn')) setNav(false); });
+    document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&narrow.matches&&lay.classList.contains('nav-on')){ setNav(false); mb.focus(); } });
+    (narrow.addEventListener?narrow.addEventListener('change',function(){setNav(!narrow.matches);}):0);
+    document.querySelectorAll('.tabs .tab').forEach(function(t){ t.addEventListener('click',function(){ current(); if(narrow.matches) setNav(false); }); });
+    window.addEventListener('hashchange',current); current();
+  }
   document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener('click',function(ev){
-    var t=document.getElementById('tab-'+a.getAttribute('data-goto')); if(t){ev.preventDefault();t.click();t.focus();window.scrollTo(0,0);}});});
+    var t=document.getElementById('tab-'+a.getAttribute('data-goto')); if(t){ev.preventDefault();t.click();
+      var pn=document.getElementById(t.getAttribute('aria-controls')); if(navOpen()&&!narrow.matches) t.focus(); else if(pn) pn.focus();
+      var m=document.getElementById('main'); if(m) m.scrollTop=0; window.scrollTo(0,0);}});});
 })();
 (function(){
   // In a D2L iframe (same site, with a height="" attribute from the setup snippets), grow the frame to fit

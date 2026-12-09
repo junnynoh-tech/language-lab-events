@@ -83,7 +83,8 @@ html,body{margin:0;padding:0;background:#fff;}
     });
     // the page tells this frame its height (it can't reach D2L itself from the sandbox)
     var s = doc.createElement('script');
-    s.textContent = "(function(){function h(){parent.postMessage({labPageHeight:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},'*');}"
+    // pages with a side menu fill one screen and scroll inside (2026-12-09); the others grow to fit as before
+    s.textContent = "(function(){function h(){if(document.querySelector('.layout')){parent.postMessage({labPageFit:true},'*');return;}parent.postMessage({labPageHeight:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},'*');}"
       + "addEventListener('load',h);addEventListener('resize',h);document.addEventListener('click',function(){setTimeout(h,60);});"
       + "if(window.ResizeObserver)new ResizeObserver(h).observe(document.documentElement);h();})();";
     doc.body.appendChild(s);
@@ -95,8 +96,18 @@ html,body{margin:0;padding:0;background:#fff;}
     document.title = doc.title || document.title;
     msg.remove();
     document.getElementById('m').appendChild(f);
+    // one screen: the D2L window's height less its own bars, so the page needs no scrolling in D2L
+    function fit() {
+      var H = 0; try { H = top.innerHeight; } catch (err) { H = window.innerHeight; }
+      var px = Math.max(460, Math.min((H || 800) - 170, 980)) + 'px';
+      if (f.style.height !== px) f.style.height = px;
+      try { if (window.frameElement) window.frameElement.style.height = (document.documentElement.scrollHeight) + 'px'; } catch (err) {}
+      if (!fit.on) { fit.on = 1; try { top.addEventListener('resize', fit); } catch (err) { window.addEventListener('resize', fit); } }
+    }
     window.addEventListener('message', function (e) {
-      if (e.source !== f.contentWindow || !e.data || typeof e.data.labPageHeight !== 'number') return;
+      if (e.source !== f.contentWindow || !e.data) return;
+      if (e.data.labPageFit) { fit(); return; }
+      if (typeof e.data.labPageHeight !== 'number') return;
       var px = Math.max(200, Math.min(e.data.labPageHeight, 40000)) + 'px';
       if (f.style.height !== px) f.style.height = px;
       try { if (window.frameElement) window.frameElement.style.height = (document.documentElement.scrollHeight) + 'px'; } catch (err) {}
