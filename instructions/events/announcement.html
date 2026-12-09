@@ -21,6 +21,7 @@ li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;backg
 .date small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;} .date b{font:900 1.6rem/1 Fraunces,Georgia,serif;}
 li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{color:var(--muted);font-size:.92rem;}
 .btns{margin:0 0 14px;} .btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;border-radius:999px;background:var(--navy);color:var(--white);font-weight:700;text-decoration:none;} .btn:hover{opacity:.92;} .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;} .chips button{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--line);background:var(--white);color:var(--navy);border-radius:999px;padding:3px 12px;cursor:pointer;min-height:32px;} .chips button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy);} .chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 .note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-lt);border-left:4px solid var(--gold);font-size:.94rem;}
 .empty{background:var(--white);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);}
 </style>
@@ -30,6 +31,7 @@ li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{co
 <h2>Language Lab events</h2>
 <p class="lede">Practice your language outside class: conversation hours, games, food and culture. Everyone is welcome.</p>
 <p class="btns"><a class="btn" data-d2l-ql="events" href="https://junnynoh-tech.github.io/language-lab-events/instructions/events/events.html" target="_blank" rel="noopener">See all events</a></p>
+<div class="chips" id="chips" role="group" aria-label="Campus" hidden></div>
 <div id="list" aria-live="polite"><p class="empty">Loading the next events…</p></div>
 <p class="note">Every event has <b>Add to calendar</b> (Google, Outlook, Apple). Open <b>See all events</b>, or the <b>Events</b> folder in Content.</p>
 </main>
@@ -39,14 +41,23 @@ li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{co
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var at = function (d, t) { return new Date(d + 'T' + (t || '00:00') + ':00'); };
   var fmtT = function (t) { if (!t) return ''; var p = t.split(':'), h = +p[0]; return ((h + 11) % 12 + 1) + ':' + p[1] + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  var MINE = document.documentElement.getAttribute('data-campus') || '', cur = MINE;   // the section's campus first (2026-12-09)
   fetch(SITE + 'current/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (D) {
-    var C = {}; (D.campuses || []).forEach(function (c) { C[c.code] = c.name; });
-    var now = new Date(), L = (D.events || []).filter(function (e) { return e.status !== 'draft' && at(e.date, e.end || e.start) >= now; })
-      .sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; }).slice(0, 3);
-    document.getElementById('list').innerHTML = L.length ? '<ol>' + L.map(function (e) { var d = at(e.date);
-      return '<li><span class="date" aria-hidden="true"><small>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</small><b>' + d.getDate() + '</b></span><span><b class="t">' + esc(e.title) + '</b><span class="m">'
-        + esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ' · ' + esc(fmtT(e.start)) + (e.end ? '–' + esc(fmtT(e.end)) : '') + ' · ' + esc(e.location || C[e.campus] || '') + '</span></span></li>'; }).join('') + '</ol>'
-      : '<p class="empty">New events are on the way. Check the Events folder soon.</p>';
+    var C = {}; (D.campuses || []).forEach(function (c) { C[c.code] = c.name; }); if (cur && !C[cur]) cur = '';
+    var now = new Date(), ALL = (D.events || []).filter(function (e) { return e.status !== 'draft' && at(e.date, e.end || e.start) >= now; })
+      .sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
+    function draw() {
+      var L = ALL.filter(function (e) { return !cur || e.campus === cur; }).slice(0, 3);
+      document.getElementById('list').innerHTML = L.length ? '<ol>' + L.map(function (e) { var d = at(e.date);
+        return '<li><span class="date" aria-hidden="true"><small>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</small><b>' + d.getDate() + '</b></span><span><b class="t">' + esc(e.title) + '</b><span class="m">'
+          + esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ' · ' + esc(fmtT(e.start)) + (e.end ? '–' + esc(fmtT(e.end)) : '') + ' · ' + esc(e.location || '') + (cur ? '' : ' · ' + esc(C[e.campus] || '')) + '</span></span></li>'; }).join('') + '</ol>'
+        : '<p class="empty">No upcoming events' + (cur ? ' at ' + esc(C[cur]) : '') + ' yet.' + (cur ? ' Try another campus above.' : ' Check back soon.') + '</p>';
+    }
+    var ch = document.getElementById('chips'), codes = Object.keys(C);
+    if (codes.length > 1) { ch.hidden = false;
+      ch.innerHTML = codes.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (cur === c) + '">' + esc(C[c]) + (c === MINE ? ' (your campus)' : '') + '</button>'; }).join('') + '<button type="button" data-c="" aria-pressed="' + (!cur) + '">All campuses</button>';
+      ch.onclick = function (ev) { var b = ev.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; [].forEach.call(ch.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }; }
+    draw();
   }).catch(function () { document.getElementById('list').innerHTML = '<p class="empty">The events couldn’t load. Open the Events folder.</p>'; });
 })();
 </script>

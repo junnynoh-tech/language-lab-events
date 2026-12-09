@@ -41,8 +41,16 @@ html,body{margin:0;padding:0;background:#fff;}
     try { t.push(top.location.pathname, top.document.title); var n = top.document.querySelector('.d2l-navigation-s-title-container, .d2l-navigation-s-link'); if (n) t.push(n.textContent); } catch (e) {}
     var out = []; t.join(' ').replace(/(^|[^0-9])(\d{5})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
   }
+  var SECTION_CAMPUS = '';   // the section's campus from its CRN (events pages start on it; 2026-12-09)
   function resolve() {
-    if (!CAMPUS) return Promise.resolve({ url: url, all: url });
+    if (!CAMPUS) {
+      if (!/^events\//.test(p)) return Promise.resolve({ url: url, all: url });
+      var ids0 = crns();
+      return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+        var hit = (d.sections || []).filter(function (x) { return ids0.indexOf(String(x.crn)) >= 0 && x.campus; })[0]; SECTION_CAMPUS = hit ? hit.campus : '';
+        return { url: url, all: url };
+      });
+    }
     var code = CAMPUS[1], ids = crns();
     return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
       var hit = (d.sections || []).filter(function (x) { return ids.indexOf(String(x.crn)) >= 0 && x.campus; })[0];
@@ -69,6 +77,7 @@ html,body{margin:0;padding:0;background:#fff;}
     html = fileLinks(html, ou);
     return topicLinks(html, ou).then(function (html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
+    if (SECTION_CAMPUS) doc.documentElement.setAttribute('data-campus', SECTION_CAMPUS);
     // links: same-page tabs (#…) stay; D2L links (/d2l/…) open D2L itself; everything else opens in a new tab
     Array.prototype.forEach.call(doc.querySelectorAll('[href],[src]'), function (el) {
       ['href', 'src'].forEach(function (a) {

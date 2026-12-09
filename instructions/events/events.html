@@ -16,6 +16,7 @@
 main{max-width:880px;margin:0 auto;padding:14px 14px 28px;}
 h1{font:900 1.5rem/1.2 Fraunces,Georgia,serif;color:var(--navy);margin:0 0 2px;} .lede{margin:0 0 12px;color:var(--muted);}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;} .chips button{font:inherit;font-size:.88rem;font-weight:700;border:1px solid var(--line);background:var(--white);color:var(--navy);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px;}
+.chips .n{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--chip);color:var(--navy);font-size:.75rem;text-align:center;} .chips button[aria-pressed="true"] .n{background:rgba(255,255,255,.25);color:inherit;}
 .chips button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy);}
 .ev{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;}
 .fly{width:120px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--chip);}
@@ -48,8 +49,9 @@ h2{font:700 1.15rem/1.25 Fraunces,Georgia,serif;margin:2px 0 4px;color:var(--ink
   var fmtT = function (t) { if (!t) return ''; var p = t.split(':'), h = +p[0]; return ((h + 11) % 12 + 1) + ':' + p[1] + ' ' + (h < 12 ? 'AM' : 'PM'); };
   var fmtD = function (d) { return at(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   var stamp = function (d, t) { return d.replace(/-/g, '') + 'T' + (t || '00:00').replace(':', '') + '00'; };
-  var CAMP = {}, cur = '';
-  try { cur = localStorage.getItem('evCampus') || ''; } catch (e) {}
+  // start on the section's own campus (the loader reads it from the course's CRN); any campus is a click away (2026-12-09)
+  var CAMP = {}, MINE = document.documentElement.getAttribute('data-campus') || '', cur = MINE;
+  if (!MINE) { try { cur = localStorage.getItem('evCampus') || ''; } catch (e) {} }
   function cal(e) {
     var end = e.end || e.start, text = encodeURIComponent(e.title), loc = encodeURIComponent(e.location || ''), det = encodeURIComponent((e.summary || '') + '\n\n' + SITE + 'visual/event-details.html?ev=' + e.id);
     var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + text + '&dates=' + stamp(e.date, e.start) + '/' + stamp(e.date, end) + '&ctz=America/New_York&location=' + loc + '&details=' + det;
@@ -79,13 +81,15 @@ h2{font:700 1.15rem/1.25 Fraunces,Georgia,serif;margin:2px 0 4px;color:var(--ink
     (D.campuses || []).forEach(function (c) { CAMP[c.code] = c.name; });
     var now = new Date(), all = (D.events || []).filter(function (e) { return e.status !== 'draft' && at(e.date, e.end || e.start) >= now; })
       .sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
-    var camps = Object.keys(CAMP).filter(function (c) { return all.some(function (e) { return e.campus === c; }); });
+    var camps = Object.keys(CAMP);
     if (camps.length > 1) {
       var ch = $('chips'); ch.hidden = false;
-      ch.innerHTML = '<button type="button" data-c="" aria-pressed="' + (!cur) + '">All campuses</button>' + camps.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (cur === c) + '">' + esc(CAMP[c]) + '</button>'; }).join('');
+      ch.innerHTML = camps.map(function (c) { var n = all.filter(function (e) { return e.campus === c; }).length; return '<button type="button" data-c="' + c + '" aria-pressed="' + (cur === c) + '">' + esc(CAMP[c]) + (c === MINE ? ' (your campus)' : '') + ' <span class="n">' + n + '</span></button>'; }).join('')
+        + '<button type="button" data-c="" aria-pressed="' + (!cur) + '">All campuses <span class="n">' + all.length + '</span></button>';
       ch.onclick = function (ev) { var b = ev.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; try { localStorage.setItem('evCampus', cur); } catch (e) {}
         [].forEach.call(ch.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(all); };
     } else cur = '';
+    if (cur && !CAMP[cur]) cur = '';
     draw(all);
   }).catch(function () { $('list').innerHTML = '<p class="empty">The events couldn’t load. Refresh the page in a minute.</p>'; });
 })();
