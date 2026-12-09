@@ -997,15 +997,18 @@
    "media": {
     "inperson": {
      "kind": "kaltura",
-     "rcode": "usgx-45407451"
+     "rcode": "usgx-47306421",
+     "was": "usgx-45407451"
     },
     "online": {
      "kind": "kaltura",
-     "rcode": "usgx-45407596"
+     "rcode": "usgx-47306421",
+     "was": "usgx-45407596"
     },
     "summer": {
      "kind": "kaltura",
-     "rcode": "usgx-45407602"
+     "rcode": "usgx-47306421",
+     "was": "usgx-45407602"
     }
    },
    "media_title": "Mi horario, Ana Martínez (1:40)",
@@ -1022,15 +1025,18 @@
    "media": {
     "inperson": {
      "kind": "kaltura",
-     "rcode": "usgx-45424183"
+     "rcode": "usgx-47307328",
+     "was": "usgx-45424183"
     },
     "online": {
      "kind": "kaltura",
-     "rcode": "usgx-45431227"
+     "rcode": "usgx-47307328",
+     "was": "usgx-45431227"
     },
     "summer": {
      "kind": "kaltura",
-     "rcode": "usgx-45424183"
+     "rcode": "usgx-47307328",
+     "was": "usgx-45424183"
     }
    },
    "media_title": "Lab 2 quiz audio (0:31)",
@@ -1130,7 +1136,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42694931"
+     "rcode": "usgx-47307336",
+     "was": "usgx-42694931"
     }
    },
    "media_title": "Lab 5 question 1 (audio)",
@@ -1149,7 +1156,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42694935"
+     "rcode": "usgx-47307338",
+     "was": "usgx-42694935"
     }
    },
    "media_title": "Lab 5 question 2 (audio)",
@@ -1168,7 +1176,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42695022"
+     "rcode": "usgx-47307344",
+     "was": "usgx-42695022"
     }
    },
    "media_title": "Lab 5 question 3 (audio)",
@@ -1187,7 +1196,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42695024"
+     "rcode": "usgx-47307346",
+     "was": "usgx-42695024"
     }
    },
    "media_title": "Lab 5 question 4 (audio)",
@@ -1206,7 +1216,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42695026"
+     "rcode": "usgx-47307351",
+     "was": "usgx-42695026"
     }
    },
    "media_title": "Lab 5 question 5 (audio)",
@@ -1222,7 +1233,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42663623"
+     "rcode": "usgx-47307370",
+     "was": "usgx-42663623"
     }
    },
    "media_title": "Lab 6 video, part 1",
@@ -1238,7 +1250,8 @@
    "media": {
     "all": {
      "kind": "kaltura",
-     "rcode": "usgx-42663629"
+     "rcode": "usgx-47307376",
+     "was": "usgx-42663629"
     }
    },
    "media_title": "Lab 6 video, part 2",
