@@ -1216,16 +1216,17 @@ LLI_FOLDER = {"span1001": {"inperson": "labs-regular-inperson", "online": "labs-
               "fren1001": {"inperson": "fren1001-regular", "online": "fren1001-regular", "summer": "fren1001-summer", "full": "fren1001-full"}}
 
 
-def announcement_page(v):
+def announcement_page(v, buttons=True):
     first = v.labs[0]
     tut = (f'<div class="labpanel" style="margin-top:14px"><h3 style="margin-top:0">Want to record in the Lab?</h3><p>It\'s optional. Lab computers are set up for Bongo, and a Lab assistant can help you practice.</p>'
            f'<p style="margin:0"><a class="btn gold" href="{CAMPUS["wconline"]}" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></p></div>') if v.get("inlab") else booking_card(v)
     facts = (f'<li class="due"><b>Lab 0 due</b> {lab0_due(v, True)[4:]}</li>' if v.lab0 else '') + (f'<li class="due"><b>Lab 1 due</b> {due_long(first, v)}</li><li><b>All labs</b> {when_text(v)}</li>' if v.has_dates
              else (f'<li class="due"><b>All labs</b> {when_text(v)}</li>' if C.get("due_day_known") and v.due_day else '<li class="due"><b>Due dates</b> listed in D2L</li>')) + "<li><b>Late work</b> not accepted</li>"
+    BTNS = f'''<div class="btnrow"><a class="btn" href="{e(v.get("lli_link") or "/d2l/le/content/{orgUnitId}/Home")}" data-d2l-topic="Language Lab Info" data-d2l-folder="{e(LLI_FOLDER.get(CODE, {}).get(v.key, ""))}">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}" data-d2l-topic="Guidelines Quiz" data-d2l-match="contains">Take the Guidelines Quiz</a></div>'''
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
 <p>{C['course']} includes {len(v.labs)} short speaking labs. Everything you need is in one page, <b>Language Lab Info</b>: requirements, due dates, accents, help, and your campus Lab’s contact information.</p>
-<div class="btnrow"><a class="btn" href="{e(v.get("lli_link") or "/d2l/le/content/{orgUnitId}/Home")}" data-d2l-topic="Language Lab Info" data-d2l-folder="{e(LLI_FOLDER.get(CODE, {}).get(v.key, ""))}">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}" data-d2l-topic="Guidelines Quiz" data-d2l-match="contains">Take the Guidelines Quiz</a></div>
+{BTNS if buttons else ""}
 <div class="box"><h3>Get started</h3><ol class="steps">
 <li>Open <b>Language Lab Info</b> (button above; it’s also the first item in the labs in Content) and read it, starting with <b>Requirements</b>.</li>
 <li>Set up Spanish accents on your computer. Steps are in the <b>Quizzes &amp; accents</b> tab.</li>
@@ -1283,6 +1284,7 @@ def outputs():
         seen = set()
         for v in VARIANTS:
             out.append((D2L / f"{CODE}-announcement-{v.key}.html", announcement_page(v)))
+            out.append((D2L / f"{CODE}-announcement-{v.key}-nb.html", announcement_page(v, False)))   # under the D2L buttons (2026-12-09)
             out.append((D2L / f"{CODE}-lab-folder-{v.key}.html", folder_page(v)))
             out.append((D2L / f"{CODE}-lab-map-{v.key}.html", loc(map_page(v))))
             out.append((GH / f"{CODE}-lab-0-{SLUG}-{v.key}.html", lab0_page(v)))

@@ -197,7 +197,7 @@ def build_course(code, R, themes, warn):
         def vlabs(v):   # the labs in this section type's order, with its own titles
             return [{"n": i, "id": lid, "title": (v.get("overrides", {}).get(lid, {}).get("title") or byid[lid]["title"]), "mode": byid[lid].get("mode", "")}
                     for i, lid in enumerate(v.get("order") or list(byid), 1)]
-        return {"course": reg["course"], "variants": [{"key": k, "label": v["label"], "sub": v.get("sub", ""), "labs": vlabs(v)} for k, v in C["variants"].items()],
+        return {"course": reg["course"], "variants": [{"key": k, "label": v["label"], "gq": v.get("gq_link", ""), "lli": v.get("lli_link", ""), "sub": v.get("sub", ""), "labs": vlabs(v)} for k, v in C["variants"].items()],
                 "campuses": [{"code": c["code"], "name": c["name"]} for c in campuses],
                 "labs": [{"id": L["id"], "title": L["title"], "mode": L.get("mode", ""), "ch": L.get("ch_label", "")} for L in C["labs"]],
                 "slug": C.get("page_slug", "bongo"), "mini_quizzes": C.get("mini_quizzes", True), "has_policy": bool(load(src / "course.json").get("policy_overrides")),
