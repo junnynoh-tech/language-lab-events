@@ -56,7 +56,7 @@ html,body{margin:0;padding:0;background:#fff;}
   // D2L fills in {orgUnitId} only in content it serves itself, so do it here: the course id is in this file's address
   // (/content/enforced/12345-…) or in the D2L page around it.
   function orgUnit() {
-    var m = location.pathname.match(/\/content\/enforced\/(\d+)-/);
+    var m = location.pathname.match(/\/content\/enforced\d*\/(\d+)-/);
     if (m) return m[1];
     try { m = top.location.pathname.match(/\/d2l\/(?:le|lms|home)\/(?:content\/)?(\d+)/) || top.location.pathname.match(/\/(\d{4,})\//); if (m) return m[1]; } catch (e) {}
     return '';
