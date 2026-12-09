@@ -83,8 +83,8 @@ html,body{margin:0;padding:0;background:#fff;}
     });
     // the page tells this frame its height (it can't reach D2L itself from the sandbox)
     var s = doc.createElement('script');
-    // pages with a side menu fill one screen and scroll inside (2026-12-09); the others grow to fit as before
-    s.textContent = "(function(){function h(){if(document.querySelector('.layout')){parent.postMessage({labPageFit:true},'*');return;}parent.postMessage({labPageHeight:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},'*');}"
+    // every page reports its full height and the frame grows to fit it, so only D2L scrolls (2026-12-09: no scroll inside the frame)
+    s.textContent = "(function(){function h(){parent.postMessage({labPageHeight:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},'*');}"
       + "addEventListener('load',h);addEventListener('resize',h);document.addEventListener('click',function(){setTimeout(h,60);});"
       + "if(window.ResizeObserver)new ResizeObserver(h).observe(document.documentElement);h();})();";
     doc.body.appendChild(s);
