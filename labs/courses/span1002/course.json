@@ -1028,20 +1028,24 @@
    "text": "Listen to the recording, then answer the questions below. You can replay it at any time.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420013"
+     "kind": "file",
+     "src": "span1002_lab1_quiz.mp3",
+     "was": "usgx-45420013"
     },
     "stone": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420013"
+     "kind": "file",
+     "src": "span1002_lab1_quiz.mp3",
+     "was": "usgx-45420013"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420033"
+     "kind": "file",
+     "src": "span1002_lab1_quiz.mp3",
+     "was": "usgx-45420033"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420053"
+     "kind": "file",
+     "src": "span1002_lab1_quiz.mp3",
+     "was": "usgx-45420053"
     }
    },
    "media_title": "La ropa en la universidad (audio)",
@@ -1056,20 +1060,24 @@
    "text": "Listen to the recording, then answer the true/false questions below.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420024"
+     "kind": "file",
+     "src": "span1002_lab2_quiz.mp3",
+     "was": "usgx-45420024"
     },
     "stone": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420024"
+     "kind": "file",
+     "src": "span1002_lab2_quiz.mp3",
+     "was": "usgx-45420024"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420038"
+     "kind": "file",
+     "src": "span1002_lab2_quiz.mp3",
+     "was": "usgx-45420038"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420057"
+     "kind": "file",
+     "src": "span1002_lab2_quiz.mp3",
+     "was": "usgx-45420057"
     }
    },
    "media_title": "Mi rutina (audio)",
@@ -1082,7 +1090,8 @@
    "section": "Fill in the blanks",
    "title": "Fill in the blanks",
    "text": "Conjugate each reflexive verb in parentheses. Include the pronoun: *me despierto*.",
-   "accents": true
+   "accents": true,
+   "media": null
   },
   {
    "lab": "cocinar",
@@ -1093,20 +1102,24 @@
    "text": "Listen to the recording, then answer the questions in this section.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420027"
+     "kind": "file",
+     "src": "span1002_lab3_quiz.mp3",
+     "was": "usgx-45420027"
     },
     "stone": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420027"
+     "kind": "file",
+     "src": "span1002_lab3_quiz.mp3",
+     "was": "usgx-45420027"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420042"
+     "kind": "file",
+     "src": "span1002_lab3_quiz.mp3",
+     "was": "usgx-45420042"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420059"
+     "kind": "file",
+     "src": "span1002_lab3_quiz.mp3",
+     "was": "usgx-45420059"
     }
    },
    "media_title": "A comer en familia (audio)",
@@ -1139,16 +1152,19 @@
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420081"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q1.m4a",
+     "was": "usgx-45420081"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420135"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q1.m4a",
+     "was": "usgx-45420135"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420111"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q1.m4a",
+     "was": "usgx-45420111"
     },
     "stone": {
      "kind": "file",
@@ -1170,16 +1186,19 @@
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420087"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q2.m4a",
+     "was": "usgx-45420087"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420137"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q2.m4a",
+     "was": "usgx-45420137"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420115"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q2.m4a",
+     "was": "usgx-45420115"
     },
     "stone": {
      "kind": "file",
@@ -1201,16 +1220,19 @@
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420102"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q3.m4a",
+     "was": "usgx-45420102"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420146"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q3.m4a",
+     "was": "usgx-45420146"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420119"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q3.m4a",
+     "was": "usgx-45420119"
     },
     "stone": {
      "kind": "file",
@@ -1232,16 +1254,19 @@
    "text": "Listen to the question, then choose the best answer.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420107"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q4.m4a",
+     "was": "usgx-45420107"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420148"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q4.m4a",
+     "was": "usgx-45420148"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420121"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q4.m4a",
+     "was": "usgx-45420121"
     },
     "stone": {
      "kind": "file",
@@ -1263,16 +1288,19 @@
    "text": "Listen to the question, then choose the best answer. You may need to select more than one.",
    "media": {
     "inperson": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420109"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q5.m4a",
+     "was": "usgx-45420109"
     },
     "online": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420150"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q5.m4a",
+     "was": "usgx-45420150"
     },
     "summer": {
-     "kind": "kaltura",
-     "rcode": "usgx-45420126"
+     "kind": "file",
+     "src": "span1002-lab5-quiz-q5.m4a",
+     "was": "usgx-45420126"
     },
     "stone": {
      "kind": "file",
@@ -1289,7 +1317,8 @@
    "section": "The preterite and the imperfect",
    "title": "El pretérito y el imperfecto",
    "text": "Complete each sentence with the preterite or the imperfect.",
-   "accents": true
+   "accents": true,
+   "media": null
   }
  ],
  "proposal": {
