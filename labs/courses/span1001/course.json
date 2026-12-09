@@ -942,7 +942,8 @@
    "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-44668675",
    "tutoring": "online",
    "inlab": false,
-   "key": "online"
+   "key": "online",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47293627"
   },
   {
    "label": "Summer",
@@ -958,7 +959,8 @@
    ],
    "tutoring": "",
    "inlab": false,
-   "key": "summer"
+   "key": "summer",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47293624"
   }
  ],
  "quiz_exports": {
