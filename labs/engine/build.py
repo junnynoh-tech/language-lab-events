@@ -988,6 +988,15 @@ def lab0_page(v):
     return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"),
                 f'{e(l0["title"])} · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
+def conflict_note(v):
+    """FREN 1002: no workshop time fits? An opt-in Microsoft Form (UNG sign-in), workshop sections only (2026-12-09)."""
+    w = C.get("workshop_conflict")
+    if not w or v.get("no_workshop"): return ""
+    by = e(w.get("by") or "the end of week 2")
+    act = (f'Fill in the <a href="{e(w["form"])}" target="_blank" rel="noopener">Workshop conflict form</a> (UNG sign-in) by {by}.' if w.get("form")
+           else f'Email the Language Lab your weekly schedule by {by}.')
+    return f'<div class="note" style="margin-top:14px"><b>No workshop time fits your fixed weekly schedule?</b> {act} The Lab tells you what to do instead.</div>'
+
 def quiz_line(L):
     """The lab's Preparation Mini-Quiz in one line, with a link to its part in Quizzes & accents (2026-12-09)."""
     return (f'<p class="quizline"><b>Mini-Quiz:</b> {"; ".join(es(t) for t in L["quiz_topics"])} '
@@ -1061,7 +1070,7 @@ def folder_page(v):
 </ol>
 <p style="margin:8px 0 0">{where_you_record(v)} Set up Spanish accents before your first quiz: see <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</p>
 {"" if v.get("inlab") else tutoring_line(v)}</div>
-<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in req_parts) + "</ul>"
+{conflict_note(v)}<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in req_parts) + "</ul>"
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
 <p class="labstate" aria-hidden="false"></p>
 <h3>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h3>

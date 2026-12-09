@@ -2305,5 +2305,9 @@
   "rubric_title": "TalkAbroad rubric",
   "rubric_lead": "The current rubric stays: five rows at 5 points each. Lab 5 is attendance and participation only."
  },
- "alt_option": "creative"
+ "alt_option": "creative",
+ "workshop_conflict": {
+  "form": "",
+  "by": "the end of week 2"
+ }
 }
