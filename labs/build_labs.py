@@ -149,17 +149,20 @@ def stage(code, R, themes, warn, course=None, policy=None):
     src = LABS / "courses" / code
     C = decode(course if course is not None else load(src / "course.json"))
     dd = load(LABS / "shared" / "lab-due-dates.json")
-    # due day and time come from the registry (faculty-approved); dates from the Semester plan's export when it has them
+    # due day and time: the Semester plan's Lab calendar is the source (2026-12-09, Daniel: "follow the semester plan since it
+    # is the source"); the registry's day and time only fill in for a class the plan hasn't published
+    day, time = reg["due_day"], reg["due_time"]
     for v in C["variants"].values():
         k = v.get("due_key")
         if not k or not k.endswith("_regular"): continue
         cls = next((c for c in dd["classes"] if c["key"] == k), None)
-        if cls and (cls.get("due_day"), cls.get("due_time")) != (reg["due_day"], reg["due_time"]):
-            warn.append(f"{reg['course']}: the Semester plan says {cls.get('due_day')}s at {cls.get('due_time')}, the course is set to {reg['due_day']}s at {reg['due_time']}. "
-                        "Pages use the course setting; fix the Semester plan's Lab calendar so the two agree.")
-        if cls: cls.update(due_day=reg["due_day"], due_time=reg["due_time"])
+        if cls and cls.get("due_day") and cls.get("due_time"):
+            if (cls["due_day"], cls["due_time"]) != (reg["due_day"], reg["due_time"]):
+                warn.append(f"{reg['course']}: pages use the Semester plan ({cls['due_day']}s at {cls['due_time']}); the registry still says {reg['due_day']}s at {reg['due_time']}.")
+            day, time = cls["due_day"], cls["due_time"]
+        elif cls: cls.update(due_day=reg["due_day"], due_time=reg["due_time"])
         else: dd["classes"].append({"key": k, "due_day": reg["due_day"], "due_time": reg["due_time"], "labs": []})
-    C.setdefault("policy_overrides", {})["due_time"] = reg["due_time"]
+    C.setdefault("policy_overrides", {})["due_time"] = time
     C["due_day_known"] = True
     C["theme_css"] = theme_css(reg.get("theme", "ung"), themes, warn)
     work = Path(tempfile.mkdtemp(prefix=f"labs-{code}-"))

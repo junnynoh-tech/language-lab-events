@@ -1,6 +1,6 @@
 {
  "_about": "Written by labs/build_labs.py. The console's Student view reads it.",
- "built": "2026-12-09T17:22:59Z",
+ "built": "2026-12-09T17:33:33Z",
  "semester": "Spring 2027",
  "courses": {
   "span1001": {
@@ -1515,10 +1515,5 @@
    ]
   }
  },
- "warnings": [
-  {
-   "course": "fren1002",
-   "text": "FREN 1002: the Semester plan says Fridays at 11:59 PM, the course is set to Fridays at 5:00 PM. Pages use the course setting; fix the Semester plan's Lab calendar so the two agree."
-  }
- ]
+ "warnings": []
 }

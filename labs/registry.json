@@ -67,8 +67,8 @@
    "status": "approved",
    "theme": "ung",
    "due_day": "Friday",
-   "due_time": "5:00 PM",
-   "note": "Moved to the console 2026-12-09 (Daniel: set up today). Workshop alternative this term: the Creative video. Due Fridays at 5:00 PM.",
+   "due_time": "11:59 PM",
+   "note": "Moved to the console 2026-12-09 (Daniel: set up today). Workshop alternative this term: the Creative video. Due Fridays at 11:59 PM (Semester plan).",
    "proposal": "proposals/french/fren1002.html",
    "local_source": "fren1002/labs-2026/source"
   }
