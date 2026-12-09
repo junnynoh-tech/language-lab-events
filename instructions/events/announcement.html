@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Lab events: announcement</title>
+<!-- The D2L events announcement (2026-12-09, Daniel): the next three upcoming events, live from events.json (published
+     only). Shown under the announcement's own "See all events" button through lab-page.html?p=events/announcement.html.
+     Holds no data. (c) Daniel Noh. All rights reserved. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002147;--ink:#1d2733;--muted:#5a6472;--line:#dcdfe4;--bg:#f6f7fb;--white:#fff;--gold:#b8952a;--gold-lt:#fdf6e3;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9db8ec;--ink:#eef1f6;--muted:#b8c0ce;--line:#2c3340;--bg:#0f1115;--white:#181b22;--gold-lt:#2a2414;}}
+*{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;}
+main{max-width:760px;margin:0 auto;padding:14px 14px 18px;}
+h2{font:900 1.45rem/1.2 Fraunces,Georgia,serif;color:var(--navy);margin:0 0 4px;} .lede{margin:0 0 14px;}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.date{display:grid;place-items:center;align-content:center;border-radius:10px;background:var(--navy);color:var(--white);height:64px;line-height:1;}
+.date small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;} .date b{font:900 1.6rem/1 Fraunces,Georgia,serif;}
+li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{color:var(--muted);font-size:.92rem;}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-lt);border-left:4px solid var(--gold);font-size:.94rem;}
+.empty{background:var(--white);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);}
+</style>
+</head>
+<body>
+<main id="main">
+<h2>Language Lab events</h2>
+<p class="lede">Practice your language outside class: conversation hours, games, food and culture. Everyone is welcome.</p>
+<div id="list" aria-live="polite"><p class="empty">Loading the next events…</p></div>
+<p class="note">Every event has <b>Add to calendar</b> (Google, Outlook, Apple). Open <b>See all events</b> above, or the <b>Events</b> folder in Content.</p>
+</main>
+<script>
+(function () {
+  var SITE = 'https://junnynoh-tech.github.io/language-lab-events/';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var at = function (d, t) { return new Date(d + 'T' + (t || '00:00') + ':00'); };
+  var fmtT = function (t) { if (!t) return ''; var p = t.split(':'), h = +p[0]; return ((h + 11) % 12 + 1) + ':' + p[1] + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  fetch(SITE + 'current/events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (D) {
+    var C = {}; (D.campuses || []).forEach(function (c) { C[c.code] = c.name; });
+    var now = new Date(), L = (D.events || []).filter(function (e) { return e.status !== 'draft' && at(e.date, e.end || e.start) >= now; })
+      .sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; }).slice(0, 3);
+    document.getElementById('list').innerHTML = L.length ? '<ol>' + L.map(function (e) { var d = at(e.date);
+      return '<li><span class="date" aria-hidden="true"><small>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</small><b>' + d.getDate() + '</b></span><span><b class="t">' + esc(e.title) + '</b><span class="m">'
+        + esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ' · ' + esc(fmtT(e.start)) + (e.end ? '–' + esc(fmtT(e.end)) : '') + ' · ' + esc(e.location || C[e.campus] || '') + '</span></span></li>'; }).join('') + '</ol>'
+      : '<p class="empty">New events are on the way. Check the Events folder soon.</p>';
+  }).catch(function () { document.getElementById('list').innerHTML = '<p class="empty">The events couldn’t load. Open the Events folder.</p>'; });
+})();
+</script>
+</body>
+</html>
