@@ -1010,6 +1010,12 @@ def quiz_page(L, v):
     return page(f"{C['course']} · Lab {L['n']} Mini-Quiz", head("", L["n"]),
                 f'<span lang="es">{e(L["title"])}</span> · Mini-quiz', "\n".join(h), num=str(L["n"]))
 
+# the Manage Files folder of each section type (for finding its own Language Lab Info item; 2026-12-08)
+LLI_FOLDER = {"span1001": {"inperson": "labs-regular-inperson", "online": "labs-regular-online", "summer": "labs-summer"},
+              "span1002": {"inperson": "labs-regular-inperson", "online": "labs-regular-online", "summer": "labs-summer", "stone": "labs-regular-inperson-stone"},
+              "fren1001": {"inperson": "fren1001-regular", "online": "fren1001-regular", "summer": "fren1001-summer", "full": "fren1001-full"}}
+
+
 def announcement_page(v):
     first = v.labs[0]
     tut = (f'<div class="labpanel" style="margin-top:14px"><h3 style="margin-top:0">Want to record in the Lab?</h3><p>It\'s optional. Lab computers are set up for Bongo, and a Lab assistant can help you practice.</p>'
@@ -1019,7 +1025,7 @@ def announcement_page(v):
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
 <p>{C['course']} includes {len(v.labs)} short speaking labs. Everything you need is in one page, <b>Language Lab Info</b>: requirements, due dates, accents, help, and your campus Lab’s contact information.</p>
-<div class="btnrow"><a class="btn" href="{e(v.get("lli_link") or "/d2l/le/content/{orgUnitId}/Home")}">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
+<div class="btnrow"><a class="btn" href="{e(v.get("lli_link") or "/d2l/le/content/{orgUnitId}/Home")}" data-d2l-topic="Language Lab Info" data-d2l-folder="{e(LLI_FOLDER.get(CODE, {}).get(v.key, ""))}">Open Language Lab Info</a><a class="btn ghost" href="{e(v["gq_link"])}">Take the Guidelines Quiz</a></div>
 <div class="box"><h3>Get started</h3><ol class="steps">
 <li>Open <b>Language Lab Info</b> (button above; it’s also the first item in the labs in Content) and read it, starting with <b>Requirements</b>.</li>
 <li>Set up Spanish accents on your computer. Steps are in the <b>Quizzes &amp; accents</b> tab.</li>

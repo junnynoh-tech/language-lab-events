@@ -66,6 +66,7 @@ html,body{margin:0;padding:0;background:#fff;}
   }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
     var ou = orgUnit();
     if (ou) html = html.split('{orgUnitId}').join(ou);
+    return topicLinks(html, ou).then(function (html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     // links: same-page tabs (#…) stay; D2L links (/d2l/…) open D2L itself; everything else opens in a new tab
     Array.prototype.forEach.call(doc.querySelectorAll('[href],[src]'), function (el) {
@@ -100,7 +101,32 @@ html,body{margin:0;padding:0;background:#fff;}
       if (f.style.height !== px) f.style.height = px;
       try { if (window.frameElement) window.frameElement.style.height = (document.documentElement.scrollHeight) + 'px'; } catch (err) {}
     });
+    });
   }).catch(fallback);
+  // Links to a D2L item by its title (2026-12-08): <a data-d2l-topic="Language Lab Info" data-d2l-folder="labs-regular-inperson">.
+  // A quicklink's rcode belongs to the template's copy of the item, so after a rollover it may not match the new course;
+  // this asks the course's own table of contents (same D2L session, read only) for the item, so every copy finds its own.
+  // If D2L doesn't answer in 4 seconds, the link keeps the href the page gave it (the course's Content page).
+  function topicLinks(html, ou) {
+    if (!ou || html.indexOf('data-d2l-topic') < 0 || !window.fetch) return Promise.resolve(html);
+    var to = new Promise(function (r) { setTimeout(function () { r(null); }, 4000); });
+    var get = fetch('/d2l/api/le/1.50/' + ou + '/content/toc', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.race([get, to]).then(function (toc) {
+      if (!toc) return html;
+      var all = [];
+      (function walk(mods) { (mods || []).forEach(function (m) { (m.Topics || []).forEach(function (t) { all.push(t); }); walk(m.Modules); }); })(toc.Modules);
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      Array.prototype.forEach.call(doc.querySelectorAll('a[data-d2l-topic]'), function (a) {
+        var want = a.getAttribute('data-d2l-topic').trim().toLowerCase(), fold = a.getAttribute('data-d2l-folder') || '';
+        var hits = all.filter(function (t) { return String(t.Title || '').trim().toLowerCase() === want; });
+        var t = hits.filter(function (t) { return fold && String(t.Url || '').indexOf('/' + fold + '/') >= 0; })[0] || hits[0];
+        var id = t && (t.TopicId || t.Identifier);
+        if (id) a.setAttribute('href', '/d2l/le/content/' + ou + '/viewContent/' + id + '/View');
+      });
+      return '<!doctype html>' + doc.documentElement.outerHTML;
+    });
+  }
 })();
 </script>
 </body>
