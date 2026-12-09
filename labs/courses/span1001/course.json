@@ -932,7 +932,8 @@
    "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-44661866",
    "tutoring": "in person",
    "inlab": true,
-   "key": "inperson"
+   "key": "inperson",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47293410"
   },
   {
    "label": "Online",
