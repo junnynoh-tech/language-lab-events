@@ -179,6 +179,14 @@ header.top{background:var(--navy);color:#fff;padding:20px 28px;display:flex;alig
 .tab[aria-selected="true"]{background:var(--navy);color:#fff;}
 .tab[aria-selected="true"] small{color:#e8d080;}
 .tab.lab{background:var(--gold-lt);box-shadow:inset 3px 0 0 var(--gold);}
+.tab.sub{font-size:.9rem;font-weight:500;min-height:32px;padding:5px 10px 5px 14px;margin-left:12px;width:calc(100% - 12px);border-left:2px solid var(--line);border-radius:0 8px 8px 0;}
+.tab.sub[hidden]{display:none;}
+.tab[data-has-sub]::after{content:"";float:right;margin-top:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.6;}
+.tab[data-has-sub][aria-expanded="true"]::after{transform:rotate(45deg);}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0;padding:0;list-style:none;}
+.parts a{display:block;height:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-decoration:none;}
+.parts a:hover{border-color:var(--navy);} .parts b{display:block;margin-bottom:3px;} .parts span{font-size:.9rem;color:var(--muted);}
+.labrow .quizline{margin:6px 0 0;font-size:.95rem;} .labrow .quizline b{color:var(--navy);}
 .tab.lab:hover{background:#f8ecc8;}
 .tab.lab[aria-selected="true"]{background:var(--gold-dk);color:#fff;box-shadow:none;}
 .tab.lab[aria-selected="true"] small{color:#fff3cf;}
@@ -303,23 +311,28 @@ TABS_JS = """
       function show(t, focus){
         tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
           document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+        var grp=t.getAttribute('data-parent')||t.id.replace('tab-','');
+        tabs.forEach(function(x){var p=x.getAttribute('data-parent'); if(p) x.hidden=(p!==grp);
+          if(x.hasAttribute('data-has-sub')) x.setAttribute('aria-expanded', String(x.id==='tab-'+grp));});
         if(focus) t.focus();
       }
       tabs.forEach(function(t,i){
         t.addEventListener('click',function(){show(t);
           if(list.classList.contains('tabs')){try{history.replaceState(null,'','#'+t.id.replace('tab-',''));}catch(e){}}});
         t.addEventListener('keydown',function(ev){
-          var k=ev.key,j=null;
-          if(k==='ArrowDown'||k==='ArrowRight') j=(i+1)%tabs.length;
-          else if(k==='ArrowUp'||k==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
-          else if(k==='Home') j=0; else if(k==='End') j=tabs.length-1;
-          if(j!==null){ev.preventDefault();show(tabs[j],true);}
+          var k=ev.key,j=null,vis=tabs.filter(function(x){return !x.hidden;}),n=vis.indexOf(t);
+          if(k==='ArrowDown'||k==='ArrowRight') j=(n+1)%vis.length;
+          else if(k==='ArrowUp'||k==='ArrowLeft') j=(n-1+vis.length)%vis.length;
+          else if(k==='Home') j=0; else if(k==='End') j=vis.length-1;
+          if(j!==null){ev.preventDefault();show(vis[j],true);}
         });
       });
       if(list.classList.contains('tabs')){
         var h=(location.hash||'').slice(1), t=h&&document.getElementById('tab-'+h);
-        if(t&&tabs.indexOf(t)>=0) show(t);
+        show(t&&tabs.indexOf(t)>=0 ? t : (tabs.filter(function(x){return x.getAttribute('aria-selected')==='true';})[0]||tabs[0]));
       }
+      if(list.classList.contains('tabs')) window.addEventListener('hashchange',function(){
+        var t=document.getElementById('tab-'+(location.hash||'').slice(1)); if(t&&tabs.indexOf(t)>=0) show(t);});
     });
   }
   setup('.tabs','.tab'); setup('.subtabs','.subtab');
@@ -435,8 +448,15 @@ def console(tabs, label, groups=None):
         g = (groups or {}).get(t[0])
         if not g or g == last[0]: return ""
         last[0] = g; return f'<div class="grp" aria-hidden="true">{e(g)}</div>'
-    nav = "\n".join(grp(t) +
-        f'<button type="button" role="tab" class="tab{(" " + t[4]) if t[4] else ""}" id="tab-{t[0]}" aria-controls="p-{t[0]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><small>{t[1]}</small>{t[2]}</button>'
+    kids = {t[5] for t in tabs if len(t) > 5 and t[5]}
+    def btn(i, t):
+        par = t[5] if len(t) > 5 else ""
+        if par:   # a sub-section: shown under its section while that section or one of its parts is open (2026-12-09)
+            return (f'<button type="button" role="tab" class="tab sub" data-parent="{par}" id="tab-{t[0]}" aria-controls="p-{t[0]}" aria-selected="false" tabindex="-1" hidden>{t[2]}</button>')
+        x = f' data-has-sub="1" aria-expanded="{"true" if i == 0 else "false"}"' if t[0] in kids else ""
+        return None, x
+    nav = "\n".join(grp(t) + (btn(i, t) if len(t) > 5 and t[5] else
+        f'<button type="button" role="tab" class="tab{(" " + t[4]) if t[4] else ""}"{btn(i, t)[1]} id="tab-{t[0]}" aria-controls="p-{t[0]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><small>{t[1]}</small>{t[2]}</button>')
         for i, t in enumerate(tabs))
     panels = "\n".join(
         f'<section class="panel" role="tabpanel" id="p-{t[0]}" aria-labelledby="tab-{t[0]}" tabindex="0"{"" if i == 0 else " hidden"}>\n{t[3]}\n</section>'
@@ -908,6 +928,35 @@ def lab0_page(v):
     return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"),
                 f'{e(l0["title"])} · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
+def quiz_line(L):
+    """The lab's Preparation Mini-Quiz in one line, with a link to its part in Quizzes & accents (2026-12-09)."""
+    return (f'<p class="quizline"><b>Mini-Quiz:</b> {"; ".join(es(t) for t in L["quiz_topics"])} '
+            f'(<a href="#quiz-{L["n"]}" data-goto="quiz-{L["n"]}">details</a>)</p>')
+
+def quiz_info(L, v, h="h3", inside=False):
+    """What a lab's Mini-Quiz covers and how it works: the quiz start page (D2L shows it only once the quiz is open) and its
+    part in Language Lab Info, so students can read it ahead of time."""
+    q = QUIZZES.get(L["id"], {})
+    items = [b for b in q.get("blocks", []) if b["kind"] == "item"]
+    facts = [due_chip(L, v), f'<li>{e(L["ch_label"])}</li>']
+    if items:
+        facts += [f'<li><b>{len(items)}</b> questions</li>', f'<li><b>{sum(i["points"] for i in items):g}</b> points</li>']
+    facts.append('<li><b>1</b> attempt</li>')
+    types = {i["type"] for i in items}
+    media = L.get("quiz_media", True)
+    out = ['<ul class="facts">' + "".join(facts) + "</ul>", "<p>Covers:</p>" + ul(L["quiz_topics"])]
+    if "quiz_rules" in L:
+        out.append(f'<div class="box"><{h}>Rules</{h}>' + ul(L["quiz_rules"]) + "</div>")
+    before = ["You get <b>one attempt</b>. Start when you have time to finish.",
+              "Use Chrome on a computer, with headphones or sound on." if media else "Use Chrome on a computer."]
+    if items and "Fill in the Blanks" not in types:
+        before.append("No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.")
+    else:
+        before.append(("Spelling and accents count. Set up your Spanish keyboard first: <a href=\"#quiz-accents\" data-goto=\"quiz-accents\">Accents setup</a>." if inside else
+                       "Spelling and accents count. Set up your Spanish keyboard first: <b>Language Lab Info</b> › <b>Quizzes &amp; accents</b>.") + " Inside the quiz there's also a bar to copy accents.")
+    out.append(f'<div class="box"><{h}>Before you start</{h}><ul>' + "".join(f"<li>{x}</li>" for x in before) + "</ul></div>")
+    return "".join(out)
+
 def deadline_boxes(dl):
     """Deadlines in short, labeled pieces (2026-12-08, Daniel: "too dense"). Layout only: the policy sentences are
     unchanged, split one per line (rule 7)."""
@@ -918,9 +967,9 @@ def deadline_boxes(dl):
     nv = "".join("<li><b>" + es(y) + "</b></li>" for y in never)
     if len(x) > 2: ex = '<div class="box"><h3>' + es(x[0]) + '</h3><ol class="steps">' + li(x[1:]) + '</ol></div>'
     else: ex = '<div class="box"><h3>' + es(x[0]) + '</h3><p>' + es(" ".join(x[1:])) + '</p></div>'
-    return ('<div class="box"><h3>Deadlines</h3><ul><li>' + dl + '</li><li><b>Late work is not accepted.</b></li>' + nv + '</ul></div>'
-            '<div class="box"><h3>Your technology</h3><ul>' + li(tech) + '</ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>'
-            + ex + '<div class="box"><h3>Accommodations</h3><p>' + es(POLICY["accommodations"]) + '</p></div>')
+    return ['<div class="box"><h3>Deadlines</h3><ul><li>' + dl + '</li><li><b>Late work is not accepted.</b></li>' + nv + '</ul></div>',
+            '<div class="box"><h3>Your technology</h3><ul>' + li(tech) + '</ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>',
+            ex, '<div class="box"><h3>Accommodations</h3><p>' + es(POLICY["accommodations"]) + '</p></div>']
 
 # ---------------- LAB folder description ----------------
 
@@ -928,6 +977,20 @@ def folder_page(v):
     n_labs = len(v.labs)
     dl = (f"Labs are due by {v.due_time} on the {v.due_day} listed in <a href=\"#tasks\" data-goto=\"tasks\">Lab tasks</a>."
           if v.has_dates else (f"Labs are due {v.due_day}s by {v.due_time}. Each lab's date is in D2L." if C.get("due_day_known") and v.due_day else "Each lab's due date and time are in D2L."))
+    # Requirements as an overview plus short parts (2026-12-09, Daniel: "select what I need for the moment in a smaller window")
+    DB = deadline_boxes(dl)
+    req_parts = [("req-deadlines", "Deadlines and technology", "Due times, late work, what you need to record", "<h2>Deadlines and technology</h2>" + DB[0] + DB[1]),
+                 ("req-video", "Every video", "What every recording must show", f"""<h2>Every video</h2><div class="box">{video_rules_html()}</div>
+"""),
+                 ("req-honesty", "Academic honesty", "What's allowed while you prepare", f"""<h2>Academic honesty</h2><div class="box honesty"><h3>Academic honesty</h3>
+<p>Every lab must be your own work, in your own words.</p>
+<ul><li><b>Not allowed:</b> online translators, AI tools (for example ChatGPT or Google Translate), help from another person, or reading from a script.</li>
+<li><b>Allowed while you prepare:</b> {es(v.get("allowed", C["allowed"]))}</li></ul>
+<p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
+"""),
+                 ("req-absences", "Absences and accommodations", "Excused absences, SAS accommodations", "<h2>Absences and accommodations</h2>" + DB[2] + DB[3]),
+                 ("req-grades", "Grades", "Who grades the labs, and when", f"""<h2>Grades</h2><div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
+<p>Changes to dates or instructions are sent to your UNG email.</p>""")]
     req = f"""<h2>Lab Requirement Summary</h2>
 <ul class="facts"><li><b>{n_labs}</b> labs</li><li><b>{C["points"]}</b> points each</li><li class="due"><b>Due</b> {when_text(v)}</li></ul>
 <p>{es(v.get("credit_line", C["credit_line"]).replace("{N_LABS}", str(n_labs)))}</p>
@@ -938,20 +1001,12 @@ def folder_page(v):
 </ol>
 <p style="margin:8px 0 0">{where_you_record(v)} Set up Spanish accents before your first quiz: see <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</p>
 {"" if v.get("inlab") else tutoring_line(v)}</div>
-<div class="box"><h3>Every video</h3>{video_rules_html()}</div>
-<div class="box honesty"><h3>Academic honesty</h3>
-<p>Every lab must be your own work, in your own words.</p>
-<ul><li><b>Not allowed:</b> online translators, AI tools (for example ChatGPT or Google Translate), help from another person, or reading from a script.</li>
-<li><b>Allowed while you prepare:</b> {es(v.get("allowed", C["allowed"]))}</li></ul>
-<p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
-{deadline_boxes(dl)}
-<div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
-<p>Changes to dates or instructions are sent to your UNG email.</p>"""
+<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in req_parts) + "</ul>"
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
 <p class="labstate" aria-hidden="false"></p>
 <h3>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h3>
 <p class="meta"><b>{"Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
-<p style="margin:0">{es(L["summary"])}</p></div></div>""" for L in v.labs)
+{quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>Bongo:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
     rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + {e(l0["title"])}</h3>
@@ -961,13 +1016,16 @@ def folder_page(v):
              '<div class="note" style="margin-top:16px"><b>Don\'t see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). '
              'Review the <a href="#requirements" data-goto="requirements">Requirements</a> first.</div>')
     wc = tutoring_line(v)
+    quiz_parts = ([(f"quiz-{L['n']}", f"Lab {L['n']} Mini-Quiz", "; ".join(re.sub(r"[*_]", "", t) for t in L["quiz_topics"]), f'<h2>Lab {L["n"]} Mini-Quiz</h2><p class="lede"><span lang="es">{e(L["title"])}</span></p>' + quiz_info(L, v, inside=True))
+                   for L in v.labs if MINI_QUIZZES and L.get("quiz_topics")]
+                  + ([] if C.get("no_accents") else [("quiz-accents", "Accents setup", "Type accents on Windows, Mac or Chromebook", "<h2>Accents setup</h2>" + K.section("fold", 3))]))
     quizzes = f"""<h2>Quizzes &amp; accents</h2>
 <div class="box"><h3>Mini-quizzes</h3><ul>
 <li>Each lab starts with a mini-quiz. It's part of the lab grade.</li>
 <li>Some quizzes have a video or audio clip. It plays inside the quiz.</li>
 <li>Spelling and accents count in fill-in answers. When a question says so, write numbers as words.</li>
 <li>Set up accents <b>before</b> your first quiz.</li></ul></div>
-{K.section("fold", 3)}"""
+<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in quiz_parts) + "</ul>"
     camp_card = lambda c: f"""<div class="camp"><h3>{e(c["name"])} Language Lab</h3>
 {e(c["coordinator"])}, coordinator<br>{e(c["room"])}<br>{e(c["hours"])}<br>
 <a href="mailto:{c["email"]}">{c["email"]}</a><br>{e(c["phone"])}</div>"""
@@ -976,14 +1034,14 @@ def folder_page(v):
 <div class="grid2">{camps}</div>
 <div class="box" style="margin-top:14px"><h3>When you email the Lab</h3><p>Send it from your UNG email and include:</p>{ul(C["email_include"])}</div>
 {wc}"""
-    tabs = [("requirements", "Start here", "Requirements", req, ""),
-            ("tasks", f"Labs 1–{n_labs}", "Lab tasks", tasks, ""),
-            ("quizzes", "Before quizzes", "Quizzes &amp; accents", quizzes, ""),
+    tabs = ([("requirements", "Start here", "Requirements", req, "")] + [(k, "", t, x, "", "requirements") for k, t, _, x in req_parts]
+            + [("tasks", f"Labs 1–{n_labs}", "Lab tasks", tasks, ""),
+               ("quizzes", "Before quizzes", "Quizzes &amp; accents", quizzes, "")] + [(k, "", t, x, "", "quizzes") for k, t, _, x in quiz_parts] + [
             ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v), ""),
-            ("contact", "Help", "Contact", contact, "")]
+            ("contact", "Help", "Contact", contact, "")])
     if v.get("inlab"):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("folder"), "lab"))
-    if C.get("no_accents"): tabs = [x for x in tabs if x[0] != "quizzes"]
+    if C.get("no_accents") and not any(len(x) > 5 and x[5] == "quizzes" for x in tabs): tabs = [x for x in tabs if x[0] != "quizzes"]
     return page(f"{C['course']} · Language Lab Info", head(""),
                 f"{e(C['course_name'])} · {e(v['sub'])}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Language Lab Info sections") + FOLDER_JS, kb=True)
 
@@ -1008,25 +1066,7 @@ window.addEventListener('DOMContentLoaded', function(){
 def quiz_page(L, v):
     """Shown on the quiz's start page only, before the attempt. What students need while
     answering (videos, audio, new words, accent bar) is inside the quiz (build_quiz_pages.py)."""
-    q = QUIZZES.get(L["id"], {})
-    items = [b for b in q.get("blocks", []) if b["kind"] == "item"]
-    facts = [due_chip(L, v), f'<li>{e(L["ch_label"])}</li>']
-    if items:
-        facts += [f'<li><b>{len(items)}</b> questions</li>', f'<li><b>{sum(i["points"] for i in items):g}</b> points</li>']
-    facts.append('<li><b>1</b> attempt</li>')
-    types = {i["type"] for i in items}
-    media = L.get("quiz_media", True)
-    h = [f'<main id="main" class="single"><h2>Lab {L["n"]} Mini-Quiz</h2>', '<ul class="facts">' + "".join(facts) + "</ul>",
-         f"<p>This quiz is part of your Lab {L['n']} grade. It reviews:</p>" + ul(L["quiz_topics"])]
-    if "quiz_rules" in L:
-        h.append('<div class="box"><h3>Rules</h3>' + ul(L["quiz_rules"]) + "</div>")
-    before = ["You get <b>one attempt</b>. Start when you have time to finish.",
-              "Use Chrome on a computer, with headphones or sound on." if media else "Use Chrome on a computer."]
-    if items and "Fill in the Blanks" not in types:
-        before.append("No typing in this quiz: every question is multiple choice, true/false, select-all, or matching.")
-    else:
-        before.append("Spelling and accents count. Set up your Spanish keyboard first: <b>Language Lab Info</b> › <b>Quizzes &amp; accents</b>. Inside the quiz there's also a bar to copy accents.")
-    h.append('<div class="box"><h3>Before you start</h3><ul>' + "".join(f"<li>{x}</li>" for x in before) + "</ul></div></main>")
+    h = [f'<main id="main" class="single"><h2>Lab {L["n"]} Mini-Quiz</h2>', quiz_info(L, v), "</main>"]
     return page(f"{C['course']} · Lab {L['n']} Mini-Quiz", head("", L["n"]),
                 f'<span lang="es">{e(L["title"])}</span> · Mini-quiz', "\n".join(h), num=str(L["n"]))
 
