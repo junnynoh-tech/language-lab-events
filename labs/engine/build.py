@@ -183,9 +183,13 @@ header.top{background:var(--navy);color:#fff;padding:20px 28px;display:flex;alig
 .tab.sub[hidden]{display:none;}
 .tab[data-has-sub]::after{content:"";float:right;margin-top:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.6;}
 .tab[data-has-sub][aria-expanded="true"]::after{transform:rotate(45deg);}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0;padding:0;list-style:none;}
-.parts a{display:block;height:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-decoration:none;}
-.parts a:hover{border-color:var(--navy);} .parts b{display:block;margin-bottom:3px;} .parts span{font-size:.9rem;color:var(--muted);}
+.parts{list-style:none;margin:16px 0 0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.parts li+li{border-top:1px solid var(--line);}
+.parts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 18px;color:var(--navy);font-weight:600;text-decoration:none;}
+.parts a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.55;}
+.parts a:hover{background:#eef2f7;} .parts a:hover::after{opacity:1;}
+.parts a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px;}
+.parts b{font-weight:600;}
 .labrow .quizline{margin:6px 0 0;font-size:.95rem;} .labrow .quizline b{color:var(--navy);}
 .tab.lab:hover{background:#f8ecc8;}
 .tab.lab[aria-selected="true"]{background:var(--gold-dk);color:#fff;box-shadow:none;}
@@ -979,8 +983,8 @@ def folder_page(v):
           if v.has_dates else (f"Labs are due {v.due_day}s by {v.due_time}. Each lab's date is in D2L." if C.get("due_day_known") and v.due_day else "Each lab's due date and time are in D2L."))
     # Requirements as an overview plus short parts (2026-12-09, Daniel: "select what I need for the moment in a smaller window")
     DB = deadline_boxes(dl)
-    req_parts = [("req-deadlines", "Deadlines and technology", "Due times, late work, what you need to record", "<h2>Deadlines and technology</h2>" + DB[0] + DB[1]),
-                 ("req-video", "Every video", "What every recording must show", f"""<h2>Every video</h2><div class="box">{video_rules_html()}</div>
+    req_parts = [("req-deadlines", "Deadlines", "Due times, late work, what you need to record", "<h2>Deadlines and technology</h2>" + DB[0] + DB[1]),
+                 ("req-video", "Video rules", "What every recording must show", f"""<h2>Video rules</h2><div class="box">{video_rules_html()}</div>
 """),
                  ("req-honesty", "Academic honesty", "What's allowed while you prepare", f"""<h2>Academic honesty</h2><div class="box honesty"><h3>Academic honesty</h3>
 <p>Every lab must be your own work, in your own words.</p>
@@ -988,7 +992,7 @@ def folder_page(v):
 <li><b>Allowed while you prepare:</b> {es(v.get("allowed", C["allowed"]))}</li></ul>
 <p>Breaking these rules is academic misconduct. It can mean a 0 on the lab and other consequences from the Office of Student Conduct. You agree to this in the Guidelines Quiz.</p></div>
 """),
-                 ("req-absences", "Absences and accommodations", "Excused absences, SAS accommodations", "<h2>Absences and accommodations</h2>" + DB[2] + DB[3]),
+                 ("req-absences", "Absences", "Excused absences, SAS accommodations", "<h2>Absences and accommodations</h2>" + DB[2] + DB[3]),
                  ("req-grades", "Grades", "Who grades the labs, and when", f"""<h2>Grades</h2><div class="box"><h3>Grades</h3><p>Language Lab staff grade the labs, not your professor, usually within a week. Send grade questions to the Language Lab.</p></div>
 <p>Changes to dates or instructions are sent to your UNG email.</p>""")]
     req = f"""<h2>Lab Requirement Summary</h2>

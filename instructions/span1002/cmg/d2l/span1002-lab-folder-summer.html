@@ -43,9 +43,13 @@ header.top{background:var(--navy);color:#fff;padding:20px 28px;display:flex;alig
 .tab.sub[hidden]{display:none;}
 .tab[data-has-sub]::after{content:"";float:right;margin-top:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.6;}
 .tab[data-has-sub][aria-expanded="true"]::after{transform:rotate(45deg);}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0;padding:0;list-style:none;}
-.parts a{display:block;height:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-decoration:none;}
-.parts a:hover{border-color:var(--navy);} .parts b{display:block;margin-bottom:3px;} .parts span{font-size:.9rem;color:var(--muted);}
+.parts{list-style:none;margin:16px 0 0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.parts li+li{border-top:1px solid var(--line);}
+.parts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 18px;color:var(--navy);font-weight:600;text-decoration:none;}
+.parts a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.55;}
+.parts a:hover{background:#eef2f7;} .parts a:hover::after{opacity:1;}
+.parts a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px;}
+.parts b{font-weight:600;}
 .labrow .quizline{margin:6px 0 0;font-size:.95rem;} .labrow .quizline b{color:var(--navy);}
 .tab.lab:hover{background:#f8ecc8;}
 .tab.lab[aria-selected="true"]{background:var(--gold-dk);color:#fff;box-shadow:none;}
@@ -201,10 +205,10 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 <div class="layout">
 <nav class="side" aria-label="Language Lab Info sections"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Language Lab Info sections">
 <button type="button" role="tab" class="tab" data-has-sub="1" aria-expanded="true" id="tab-requirements" aria-controls="p-requirements" aria-selected="true" tabindex="0"><small>Start here</small>Requirements</button>
-<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-deadlines" aria-controls="p-req-deadlines" aria-selected="false" tabindex="-1" hidden>Deadlines and technology</button>
-<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-video" aria-controls="p-req-video" aria-selected="false" tabindex="-1" hidden>Every video</button>
+<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-deadlines" aria-controls="p-req-deadlines" aria-selected="false" tabindex="-1" hidden>Deadlines</button>
+<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-video" aria-controls="p-req-video" aria-selected="false" tabindex="-1" hidden>Video rules</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-honesty" aria-controls="p-req-honesty" aria-selected="false" tabindex="-1" hidden>Academic honesty</button>
-<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-absences" aria-controls="p-req-absences" aria-selected="false" tabindex="-1" hidden>Absences and accommodations</button>
+<button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-absences" aria-controls="p-req-absences" aria-selected="false" tabindex="-1" hidden>Absences</button>
 <button type="button" role="tab" class="tab sub" data-parent="requirements" id="tab-req-grades" aria-controls="p-req-grades" aria-selected="false" tabindex="-1" hidden>Grades</button>
 <button type="button" role="tab" class="tab" id="tab-tasks" aria-controls="p-tasks" aria-selected="false" tabindex="-1"><small>Labs 1–4</small>Lab tasks</button>
 <button type="button" role="tab" class="tab" data-has-sub="1" aria-expanded="false" id="tab-quizzes" aria-controls="p-quizzes" aria-selected="false" tabindex="-1"><small>Before quizzes</small>Quizzes &amp; accents</button>
@@ -228,13 +232,13 @@ kbd{font:600 .9em 'DM Sans',Arial,sans-serif;background:var(--white);border:1px 
 </ol>
 <p style="margin:8px 0 0">You record every lab on your own computer (Chrome on a laptop or desktop), somewhere quiet. Set up Spanish accents before your first quiz: see <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</p>
 </div>
-<ul class="parts"><li><a href="#req-deadlines" data-goto="req-deadlines"><b>Deadlines and technology</b></a></li><li><a href="#req-video" data-goto="req-video"><b>Every video</b></a></li><li><a href="#req-honesty" data-goto="req-honesty"><b>Academic honesty</b></a></li><li><a href="#req-absences" data-goto="req-absences"><b>Absences and accommodations</b></a></li><li><a href="#req-grades" data-goto="req-grades"><b>Grades</b></a></li></ul>
+<ul class="parts"><li><a href="#req-deadlines" data-goto="req-deadlines"><b>Deadlines</b></a></li><li><a href="#req-video" data-goto="req-video"><b>Video rules</b></a></li><li><a href="#req-honesty" data-goto="req-honesty"><b>Academic honesty</b></a></li><li><a href="#req-absences" data-goto="req-absences"><b>Absences</b></a></li><li><a href="#req-grades" data-goto="req-grades"><b>Grades</b></a></li></ul>
 </section>
 <section class="panel" role="tabpanel" id="p-req-deadlines" aria-labelledby="tab-req-deadlines" tabindex="0" hidden>
 <h2>Deadlines and technology</h2><div class="box"><h3>Deadlines</h3><ul><li>Each lab's due date and time are in D2L.</li><li><b>Late work is not accepted.</b></li><li><b>A technology problem never extends the deadline, even if you report it before the due time.</b></li></ul></div><div class="box"><h3>Your technology</h3><ul><li>Making your lab work is your responsibility: your computer, camera, microphone and Bongo, and a video in the required format (face visible, voice clear, and slides shown in slide labs).</li><li>Complete Lab 0 in the first week, start each lab early, and watch your recording before you submit.</li></ul><p style="margin:8px 0 0">If Bongo fails, follow <a href="#troubleshooting" data-goto="troubleshooting">Troubleshooting</a>.</p></div>
 </section>
 <section class="panel" role="tabpanel" id="p-req-video" aria-labelledby="tab-req-video" tabindex="0" hidden>
-<h2>Every video</h2><div class="box"><ul><li>Your face is visible and your voice is clear the whole time.</li><li>Spanish only, in complete sentences.</li><li>Full, specific answers. One-word or one-sentence answers don&#x27;t get full credit.</li><li>The length listed for each lab.</li><li>One notecard with up to 15 words. Don&#x27;t read a script.</li><li>At the start, hold your notecard still in front of the camera for about 5 seconds, close enough to read. Don&#x27;t just flash it.</li><li>No translators, AI tools, or outside help.</li></ul><p>No face or no audio for most of the video: 0 points, and you can&#x27;t resubmit. Watch your recording before you submit. The rubric is in the Bongo assignment.</p></div>
+<h2>Video rules</h2><div class="box"><ul><li>Your face is visible and your voice is clear the whole time.</li><li>Spanish only, in complete sentences.</li><li>Full, specific answers. One-word or one-sentence answers don&#x27;t get full credit.</li><li>The length listed for each lab.</li><li>One notecard with up to 15 words. Don&#x27;t read a script.</li><li>At the start, hold your notecard still in front of the camera for about 5 seconds, close enough to read. Don&#x27;t just flash it.</li><li>No translators, AI tools, or outside help.</li></ul><p>No face or no audio for most of the video: 0 points, and you can&#x27;t resubmit. Watch your recording before you submit. The rubric is in the Bongo assignment.</p></div>
 
 </section>
 <section class="panel" role="tabpanel" id="p-req-honesty" aria-labelledby="tab-req-honesty" tabindex="0" hidden>
