@@ -1,10 +1,11 @@
 {
  "_about": "Written by labs/build_labs.py. The console's Student view reads it.",
- "built": "2026-12-09T23:49:48Z",
+ "built": "2026-12-09T23:56:40Z",
  "semester": "Spring 2027",
  "courses": {
   "span1001": {
    "course": "SPAN 1001",
+   "events_link": "",
    "variants": [
     {
      "key": "inperson",
@@ -430,6 +431,7 @@
   },
   "span1002": {
    "course": "SPAN 1002",
+   "events_link": "",
    "variants": [
     {
      "key": "inperson",
@@ -990,6 +992,7 @@
   },
   "fren1001": {
    "course": "FREN 1001",
+   "events_link": "",
    "variants": [
     {
      "key": "inperson",
@@ -1355,6 +1358,7 @@
   },
   "fren1002": {
    "course": "FREN 1002",
+   "events_link": "",
    "variants": [
     {
      "key": "inperson",
