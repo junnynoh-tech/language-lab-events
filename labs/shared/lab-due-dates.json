@@ -2,7 +2,7 @@
   "_about": "Published from the Lab console › Semester plan › Lab calendar › Publish to the lab pages. Republish there after any change.",
   "semester": "spring-2027",
   "semester_label": "Spring 2027",
-  "generated": "2026-12-08T13:37:45.932Z",
+  "generated": "2026-12-09T11:21:01.891Z",
   "classes": [
     {
       "key": "SPAN1001_regular",
@@ -13,6 +13,10 @@
       "due_day": "Friday",
       "due_time": "5:00 PM",
       "labs": [
+        {
+          "label": "Lab 0",
+          "date": "2027-01-22"
+        },
         {
           "label": "Lab 1",
           "date": "2027-02-05"
@@ -49,6 +53,10 @@
       "due_time": "5:00 PM",
       "labs": [
         {
+          "label": "Lab 0",
+          "date": "2027-01-22"
+        },
+        {
           "label": "Lab 1",
           "date": "2027-02-05"
         },
@@ -84,6 +92,10 @@
       "due_time": "11:59 PM",
       "labs": [
         {
+          "label": "Lab 0",
+          "date": "2027-01-20"
+        },
+        {
           "label": "Lab 1",
           "date": "2027-02-03"
         },
@@ -116,8 +128,12 @@
       "level": "1002",
       "session": "regular",
       "due_day": "Friday",
-      "due_time": "5:00 PM",
+      "due_time": "11:59 PM",
       "labs": [
+        {
+          "label": "Lab 0",
+          "date": "2027-01-22"
+        },
         {
           "label": "Workshop 1",
           "date": "2027-02-05"
@@ -362,5 +378,6 @@
         }
       ]
     }
-  ]
+  ],
+  "sections": []
 }
