@@ -50,6 +50,10 @@ QUIZZES = json.loads((HERE / "quizzes.json").read_text(encoding="utf8")) if (HER
 LAB_BY_ID = {L["id"]: L for L in C["labs"]}
 # One copy of the pages per campus: students see (and email) only their own Language Lab.
 CAMPUSES = json.loads((HERE / C["campuses_json"]).resolve().read_text(encoding="utf8"))["campuses"]
+# the campus details set in the console (Semester plan › Lab calendar › Campus Labs, published with the dates; 2026-12-08)
+# win over campuses.json, field by field, so a room, hours or coordinator change reaches every page on the next Publish
+_CC = {c.get("code"): c for c in _DD.get("campuses", []) if isinstance(c, dict)}
+CAMPUSES = [{**c, **{k: v for k, v in _CC.get(c["code"], {}).items() if v not in (None, "") and k in ("coordinator", "room", "hours", "email", "phone", "wconline")}} for c in CAMPUSES]
 if C.get("campus_codes"): CAMPUSES = [c for c in CAMPUSES if c["code"] in C["campus_codes"]]
 CAMPUS = CAMPUSES[0]          # the campus being built; set_campus() switches it
 def set_campus(code):
@@ -81,7 +85,10 @@ class Variant(dict):
         cls = next((c for c in _DD["classes"] if c["key"] == cfg.get("due_key")), None)
         self.due_day = cls["due_day"] if cls else None
         self.due_time = POLICY["due_time"] if cls else None   # the policy's due time; dates still come from the hub
-        dates = {int(l["label"].split()[-1]): date.fromisoformat(l["date"]) for l in (cls or {}).get("labs", []) if l["label"].startswith("Lab ")}
+        dates = {int(l["label"].split()[-1]): date.fromisoformat(l["date"]) for l in (cls or {}).get("labs", []) if re.fullmatch(r"Lab \d+", l["label"])}
+        # Lab 0 = the Guidelines Quiz + the Bongo setup check, one due date (and its own time if the console set one)
+        l0 = next((l for l in (cls or {}).get("labs", []) if l["label"] == "Lab 0"), None)
+        self.lab0 = {"date": date.fromisoformat(l0["date"]), "time": l0.get("time") or self.due_time} if l0 and l0.get("date") and (l0.get("time") or self.due_time) else None
         wk = {int(l["label"].split()[-1]): date.fromisoformat(l["date"]) for l in (cls or {}).get("labs", []) if l["label"].startswith("Workshop ")} if C.get("last_lab_workshop") else {}
         order = cfg.get("order") or [L["id"] for L in C["labs"]]
         self.labs = []
@@ -109,6 +116,19 @@ def due(L, v):
 def due_long(L, v):
     d = L["date"]
     return f"{d.strftime('%A, %B')} {d.day}, {v.due_time}" if d else "see D2L"
+def lab0_due(v, long=False):
+    """Lab 0's due line: its date from the Lab calendar, else "Complete in the first week"."""
+    x = v.lab0
+    if not x: return "Complete in the first week"
+    d = x["date"]
+    return f"Due {d.strftime('%A, %B' if long else '%a, %b')} {d.day}, {x['time']}"
+def lab0_attr(v):
+    x = v.lab0
+    if not x: return ""
+    m = re.match(r"(\d+):(\d+)\s*([AP]M)", x["time"].upper())
+    if not m: return ""
+    h = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
+    return f' data-due="{x["date"].isoformat()}T{h:02d}:{m.group(2)}"'
 def due_chip(L, v):
     return f'<li class="due"><b>Due</b> {due(L, v)}</li>' if L["date"] else '<li class="due"><b>Due</b> date in D2L</li>'
 def due_iso(L, v):
@@ -552,7 +572,7 @@ def workshop_tab(L, v):
 def talk_lab0(v):
     l0 = POLICY["lab0"]
     task = f"""<h2>Lab 0: {e(l0["title"])}</h2>
-<ul class="facts"><li class="due"><b>Due</b> in the first week</li><li><b>Length</b> {e(l0["length"])}</li><li><b>Grade</b> 0%</li></ul>
+<ul class="facts"><li class="due"><b>Due</b> {lab0_due(v)[4:] if v.lab0 else "in the first week"}</li><li><b>Length</b> {e(l0["length"])}</li><li><b>Grade</b> 0%</li></ul>
 <p>{es(l0["context"])}</p><p>Do this first. There is nothing to turn in: the Guidelines Quiz asks you to confirm it's done.</p>
 <div class="box"><h3>Set up your account (one time)</h3>{steps(l0["steps"])}</div>
 <div class="note"><b>Your labs unlock</b> when you pass the Guidelines Quiz.</div>"""
@@ -864,7 +884,7 @@ def lab0_page(v):
     if C.get("platform") == "talkabroad": return talk_lab0(v)
     l0 = POLICY["lab0"]
     L = {"n": 0, "mode": l0["mode"]}
-    facts = ['<li class="due"><b>Due</b> in the first week</li>', f'<li><b>Mode</b> {l0["mode"]}</li>', f'<li><b>Length</b> {e(l0["length"])}</li>',
+    facts = [f'<li class="due"><b>Due</b> {lab0_due(v)[4:] if v.lab0 else "in the first week"}</li>', f'<li><b>Mode</b> {l0["mode"]}</li>', f'<li><b>Length</b> {e(l0["length"])}</li>',
              '<li><b>Tries</b> unlimited</li>', '<li><b>Grade</b> 0%</li>']
     task = f"""<h2>Lab 0: {e(l0["title"])}</h2>
 <ul class="facts">{"".join(facts)}</ul>
@@ -912,7 +932,7 @@ def folder_page(v):
 <ul class="facts"><li><b>{n_labs}</b> labs</li><li><b>{C["points"]}</b> points each</li><li class="due"><b>Due</b> {when_text(v)}</li></ul>
 <p>{es(v.get("credit_line", C["credit_line"]).replace("{N_LABS}", str(n_labs)))}</p>
 <div class="box"><h3>How the labs work</h3><ol class="steps">
-<li>Complete <b>Lab 0</b> in the first week: pass the <b>Guidelines Quiz</b> (75% or higher; unlimited tries), then record the one-minute <b>Bongo setup check</b>. Together they unlock the labs.</li>
+<li>Complete <b>Lab 0</b> {('by ' + lab0_due(v, True)[4:]) if v.lab0 else 'in the first week'}: pass the <b>Guidelines Quiz</b> (75% or higher; unlimited tries), then record the one-minute <b>Bongo setup check</b>. Together they unlock the labs.</li>
 <li>For each lab, take the <b>Lab Mini-Quiz</b>. It's part of the lab grade.</li>
 <li>Then record the <b>Lab Bongo</b> assignment. Its instructions are inside Bongo.</li>
 </ol>
@@ -933,9 +953,9 @@ def folder_page(v):
 <p class="meta"><b>{"Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
 <p style="margin:0">{es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
-    rows = f"""<div class="labrow"><span class="n" aria-hidden="true">0</span><div>
+    rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + {e(l0["title"])}</h3>
-<p class="meta"><b>Complete in the first week</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
+<p class="meta"><b>{lab0_due(v)}</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
 <p style="margin:0">Pass the Guidelines Quiz, then record a one-minute test with your camera and PowerPoint slides. Together they unlock the labs.</p></div></div>""" + rows
     tasks = (f'<h2>Lab tasks</h2><p>{e(v.get("term", SEMESTER))}. ' + (f"All due by {v.due_time}." if v.has_dates else "Due dates are in D2L.") + f"</p>{rows}"
              '<div class="note" style="margin-top:16px"><b>Don\'t see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). '
@@ -1020,7 +1040,7 @@ def announcement_page(v):
     first = v.labs[0]
     tut = (f'<div class="labpanel" style="margin-top:14px"><h3 style="margin-top:0">Want to record in the Lab?</h3><p>It\'s optional. Lab computers are set up for Bongo, and a Lab assistant can help you practice.</p>'
            f'<p style="margin:0"><a class="btn gold" href="{CAMPUS["wconline"]}" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></p></div>') if v.get("inlab") else booking_card(v)
-    facts = (f'<li class="due"><b>Lab 1 due</b> {due_long(first, v)}</li><li><b>All labs</b> {when_text(v)}</li>' if v.has_dates
+    facts = (f'<li class="due"><b>Lab 0 due</b> {lab0_due(v, True)[4:]}</li>' if v.lab0 else '') + (f'<li class="due"><b>Lab 1 due</b> {due_long(first, v)}</li><li><b>All labs</b> {when_text(v)}</li>' if v.has_dates
              else (f'<li class="due"><b>All labs</b> {when_text(v)}</li>' if C.get("due_day_known") and v.due_day else '<li class="due"><b>Due dates</b> listed in D2L</li>')) + "<li><b>Late work</b> not accepted</li>"
     body = f"""<main id="main" class="single">
 <h2 lang="es">¡Bienvenidos al Language Lab!</h2>
