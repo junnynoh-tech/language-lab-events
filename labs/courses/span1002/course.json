@@ -908,13 +908,14 @@
    "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-22034863",
    "tutoring": "in person",
    "inlab": true,
-   "key": "inperson"
+   "key": "inperson",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47304579"
   },
   {
    "label": "Stone",
    "sub": "Stone sections",
    "due_key": "SPAN1002_regular",
-   "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-22034863",
+   "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-46310515",
    "vocab_label": "topic",
    "order": [
     "rutina",
@@ -986,7 +987,8 @@
    "tutoring": "in person",
    "inlab": false,
    "allowed": "Class notes and WordReference.com.",
-   "key": "stone"
+   "key": "stone",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47304584"
   },
   {
    "label": "Online",
@@ -995,7 +997,8 @@
    "gq_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=quiz&rcode=usgx-45035537",
    "tutoring": "online",
    "inlab": false,
-   "key": "online"
+   "key": "online",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47304299"
   },
   {
    "label": "Summer",
@@ -1011,7 +1014,8 @@
    ],
    "tutoring": "",
    "inlab": false,
-   "key": "summer"
+   "key": "summer",
+   "lli_link": "/d2l/common/dialogs/quickLink/quickLink.d2l?ou={orgUnitId}&type=content&rcode=usgx-47304284"
   }
  ],
  "quiz_pages": [
