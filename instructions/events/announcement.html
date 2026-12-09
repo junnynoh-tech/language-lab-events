@@ -20,6 +20,7 @@ li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;backg
 .date{display:grid;place-items:center;align-content:center;border-radius:10px;background:var(--navy);color:var(--white);height:64px;line-height:1;}
 .date small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;} .date b{font:900 1.6rem/1 Fraunces,Georgia,serif;}
 li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{color:var(--muted);font-size:.92rem;}
+.btns{margin:0 0 14px;} .btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;border-radius:999px;background:var(--navy);color:var(--white);font-weight:700;text-decoration:none;} .btn:hover{opacity:.92;} .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 .note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-lt);border-left:4px solid var(--gold);font-size:.94rem;}
 .empty{background:var(--white);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);}
 </style>
@@ -28,8 +29,9 @@ li b.t{display:block;font:700 1.05rem/1.25 Fraunces,Georgia,serif;} li span.m{co
 <main id="main">
 <h2>Language Lab events</h2>
 <p class="lede">Practice your language outside class: conversation hours, games, food and culture. Everyone is welcome.</p>
+<p class="btns"><a class="btn" data-d2l-ql="events" href="https://junnynoh-tech.github.io/language-lab-events/instructions/events/events.html" target="_blank" rel="noopener">See all events</a></p>
 <div id="list" aria-live="polite"><p class="empty">Loading the next events…</p></div>
-<p class="note">Every event has <b>Add to calendar</b> (Google, Outlook, Apple). Open <b>See all events</b> above, or the <b>Events</b> folder in Content.</p>
+<p class="note">Every event has <b>Add to calendar</b> (Google, Outlook, Apple). Open <b>See all events</b>, or the <b>Events</b> folder in Content.</p>
 </main>
 <script>
 (function () {

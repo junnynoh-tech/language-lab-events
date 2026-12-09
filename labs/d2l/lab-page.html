@@ -66,6 +66,7 @@ html,body{margin:0;padding:0;background:#fff;}
   }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
     var ou = orgUnit();
     if (ou) html = html.split('{orgUnitId}').join(ou);
+    html = fileLinks(html, ou);
     return topicLinks(html, ou).then(function (html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     // links: same-page tabs (#…) stay; D2L links (/d2l/…) open D2L itself; everything else opens in a new tab
@@ -118,6 +119,18 @@ html,body{margin:0;padding:0;background:#fff;}
   // A quicklink's rcode belongs to the template's copy of the item, so after a rollover it may not match the new course;
   // this asks the course's own table of contents (same D2L session, read only) for the item, so every copy finds its own.
   // If D2L doesn't answer in 4 seconds, the link keeps the href the page gave it (the course's Content page).
+  // Links handed down by the course file that shows this page (2026-12-09, Daniel): announcement-<type>.html in Manage
+  // Files holds the template's quicklinks (<a id="ql-lli">, <a id="ql-gq">, <a id="ql-events">), which D2L re-points at
+  // each copy on rollover. They fill the page's own buttons (data-d2l-ql), so the buttons look and sit as designed.
+  function fileLinks(html, ou) {
+    var P = null; try { if (window.parent !== window) P = window.parent.document; } catch (e) { P = null; }
+    if (!P || html.indexOf('data-d2l-ql') < 0) return html;
+    var Q = {}; Array.prototype.forEach.call(P.querySelectorAll('a[id^="ql-"]'), function (a) { var h = a.getAttribute('href'); if (h) Q[a.id.slice(3)] = a.href.indexOf('{orgUnitId}') >= 0 || h.indexOf('{orgUnitId}') >= 0 ? a.href.split('{orgUnitId}').join(ou).split('%7BorgUnitId%7D').join(ou) : a.href; });
+    if (!Object.keys(Q).length) return html;
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-d2l-ql]'), function (a) { var k = a.getAttribute('data-d2l-ql'); if (Q[k]) { a.setAttribute('href', Q[k].indexOf(location.origin + '/d2l/') === 0 ? Q[k].slice(location.origin.length) : Q[k]); a.removeAttribute('data-d2l-topic'); } });
+    return '<!doctype html>' + doc.documentElement.outerHTML;
+  }
   var TEMPLATES = ['830130', '3654635', '3443910', '962248'];   // lab template course ids (console › d2l-paths.json)
   function topicLinks(html, ou) {
     if (!ou || html.indexOf('data-d2l-topic') < 0 || !window.fetch) return Promise.resolve(html);
