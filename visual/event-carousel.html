@@ -296,7 +296,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 28px; color: var(--m
 .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); } .peek .pf { border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 4; } .peek .pf img, .peek .pf canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .peek b { font-size: 1.02rem; } .peek span { color: var(--muted); font-size: .88rem; } .peek small { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .peek { transition: none; } }
-:root.embed footer, :root.embed .page-toolbar button[onclick^="printAll"] { display: none; } :root.compact .mast, :root.compact #rail-wrap { display: none; }
+:root.embed footer, :root.embed .page-toolbar #pdf-btn { display: none; } :root.compact .mast, :root.compact #rail-wrap { display: none; }
 .alllink { text-align: center; margin: 12px 0 0; }
 
 /* campus themes + curtain */
@@ -350,7 +350,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 28px; color: var(--m
 @container (max-width: 360px) { .desc-row { grid-template-columns: 1fr; } }
 footer { padding-top: 0; font-size: .8rem; }
 @media (max-width: 820px) {
-  .mast-in { gap: 8px; } .page-toolbar button[onclick^="printAll"] { display: none; }
+  .mast-in { gap: 8px; } .page-toolbar #pdf-btn { display: none; }
   .stage { position: relative; }
   .flyer { padding: 10px; } .flyer img, .flyer canvas { max-height: 46vh; } .ph { max-width: 220px; } .ph .t { font-size: 1.3rem; }
   .info { padding: 12px 14px 14px; gap: 8px; } .slide { width: 100%; }
@@ -418,7 +418,7 @@ footer { padding-top: 0; font-size: .8rem; }
     </div>
     <div class="page-toolbar no-print">
       <button type="button" id="mode-btn" onclick="toggleMode()">Dark mode</button>
-      <button type="button" onclick="printAll()">🖨 Print / Save as PDF</button>
+      <button type="button" id="pdf-btn" onclick="downloadPDF()">⬇ Download events (PDF)</button>
       <button type="button" id="fs-btn" onclick="toggleFS()">⛶ Full Screen</button>
     </div>
   </div>
@@ -515,10 +515,51 @@ document.addEventListener('fullscreenchange', () => { requestAnimationFrame(sync
 (() => { const fe = hostFrame(); if (fe) fe.ownerDocument.addEventListener('fullscreenchange', () => requestAnimationFrame(syncFS)); })();
 /* print: every slide prints, so load every flyer first (hidden slides' flyers are lazy and would print blank) */
 function loadAllFlyers() { document.querySelectorAll('.flyer img[loading="lazy"]').forEach(i => i.loading = 'eager'); }
-async function printAll() {
-  loadAllFlyers();
-  await Promise.race([Promise.all([...document.querySelectorAll('.flyer img')].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
-  window.print();
+/* Download events (PDF) (2026-12-09, Daniel; rule 16: a real PDF, not a printout): the events shown (the chosen campus or
+   all), one block each, made in the browser with pdf-lib. Nothing is sent anywhere. */
+async function downloadPDF() {
+  const b = $('pdf-btn'); if (b) { b.disabled = true; b.textContent = 'Making the PDF…'; }
+  try {
+    if (!window.PDFLib) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'; sc.integrity = 'sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=='; sc.crossOrigin = 'anonymous'; sc.onload = ok; sc.onerror = () => no(new Error('The PDF maker didn’t load. Check the connection.')); document.head.appendChild(sc); });
+    const { PDFDocument, StandardFonts, rgb } = PDFLib, doc = await PDFDocument.create();
+    const R = await doc.embedFont(StandardFonts.Helvetica), B = await doc.embedFont(StandardFonts.HelveticaBold), I = await doc.embedFont(StandardFonts.HelveticaOblique);
+    const safe = t => String(t || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '').trim();
+    const NAVY = rgb(.102, .227, .42), INK = rgb(.12, .16, .22), MUTED = rgb(.35, .39, .45), LINE = rgb(.86, .87, .85), GOLD = rgb(.85, .73, .41);
+    const W = 612, H = 792, M = 54; let page, y, n = 0;
+    const camp = campusFilter === 'all' ? 'All campuses' : campusName(campusFilter) + ' campus';
+    const wrap = (t, f, sz, w) => { const out = []; safe(t).split('\n').forEach(par => { let line = ''; par.split(/\s+/).forEach(wd => { const tryL = line ? line + ' ' + wd : wd; if (f.widthOfTextAtSize(tryL, sz) > w && line) { out.push(line); line = wd; } else line = tryL; }); if (line) out.push(line); }); return out; };
+    const newPage = () => { page = doc.addPage([W, H]); n++;
+      if (n === 1) { page.drawRectangle({ x: 0, y: H - 96, width: W, height: 96, color: NAVY });
+        page.drawText('Language Lab Events', { x: M, y: H - 50, size: 24, font: B, color: rgb(1, 1, 1) });
+        page.drawText(safe(camp + '  ·  upcoming as of ' + NOW.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })).replace('·', '-'), { x: M, y: H - 74, size: 11, font: R, color: GOLD });
+        y = H - 130; } else y = H - M;
+      page.drawText(`UNG Language Lab  -  events  -  page ${n}`, { x: M, y: 30, size: 8, font: R, color: MUTED }); };
+    newPage();
+    if (!LIST.length) page.drawText('No upcoming events right now. Check back soon.', { x: M, y, size: 12, font: I, color: MUTED });
+    for (const e of LIST) {
+      const d = at(e.date), tx = M + 62, tw = W - M - tx;
+      const title = wrap(e.title, B, 14, tw), when = safe(`${fmtDate(e.date)}  ·  ${fmtTime(e.start)}${e.end ? ' - ' + fmtTime(e.end) : ''}`).replace(/·/g, '-');
+      const where = safe([e.location, campusName(e.campus)].filter(Boolean).join('  -  '));
+      const sum = e.summary ? wrap(e.summary, R, 10, tw) : [];
+      const tags = [e.extra_credit?.offered ? 'Extra credit' : '', e.mini_project?.title ? 'Mini-project: ' + e.mini_project.title : '', e.prizes?.length || e.prizes_note ? 'Prizes' : '', (e.languages || []).length ? 'Languages: ' + e.languages.join(', ') : '', (e.partners || []).length ? 'With: ' + e.partners.join(', ') : ''].filter(Boolean);
+      const tagL = tags.length ? wrap(tags.join('   |   '), I, 9, tw) : [];
+      const h = title.length * 17 + 15 + 14 + sum.length * 13 + tagL.length * 12 + 26;
+      if (y - h < 50) newPage();
+      page.drawRectangle({ x: M, y: y - 46, width: 48, height: 48, color: NAVY });
+      page.drawText(d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(), { x: M + 24 - B.widthOfTextAtSize(d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(), 8) / 2, y: y - 14, size: 8, font: B, color: GOLD });
+      const dd = String(d.getDate()); page.drawText(dd, { x: M + 24 - B.widthOfTextAtSize(dd, 20) / 2, y: y - 38, size: 20, font: B, color: rgb(1, 1, 1) });
+      let yy = y - 12; title.forEach(l => { page.drawText(l, { x: tx, y: yy, size: 14, font: B, color: INK }); yy -= 17; });
+      page.drawText(when, { x: tx, y: yy, size: 10, font: B, color: NAVY }); yy -= 14;
+      page.drawText(where, { x: tx, y: yy, size: 10, font: R, color: MUTED }); yy -= 15;
+      sum.forEach(l => { page.drawText(l, { x: tx, y: yy, size: 10, font: R, color: INK }); yy -= 13; });
+      tagL.forEach(l => { page.drawText(l, { x: tx, y: yy, size: 9, font: I, color: MUTED }); yy -= 12; });
+      y = Math.min(yy, y - 52) - 10; page.drawLine({ start: { x: M, y: y + 4 }, end: { x: W - M, y: y + 4 }, thickness: .6, color: LINE }); y -= 12;
+    }
+    const bytes = await doc.save(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    a.download = `language-lab-events-${campusFilter === 'all' ? 'all-campuses' : campusFilter}.pdf`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $('live').textContent = 'The events PDF downloaded.';
+  } catch (err) { alert(err.message || 'The PDF couldn’t be made.'); }
+  if (b) { b.disabled = false; b.textContent = '⬇ Download events (PDF)'; }
 }
 window.addEventListener('beforeprint', loadAllFlyers);
 
