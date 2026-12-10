@@ -1055,24 +1055,59 @@ body{background:transparent;margin:0;}
 .mi input{width:18px;height:18px;accent-color:var(--navy);cursor:pointer;}
 .mi.done{border-color:#9cc9a8;background:#f3faf5;} .mi.done .ic{background:#d9efe0;color:#1e6b45;}
 .cap{margin:10px 2px 6px;font-weight:700;color:var(--navy);font-size:.9rem;}
-.vault{position:relative;border-radius:12px;overflow:hidden;border:1.5px dashed #9aa3ad;background:#e9ecef;}
-.vault ol{padding:8px;filter:blur(3px) grayscale(1);opacity:.45;transition:filter .5s,opacity .5s;user-select:none;}
-.vault .lockwrap{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 10px,transparent 10px 20px);transition:opacity .6s;}
-.vault svg{width:130px;max-width:50%;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15));}
-.vault .shackle{transition:transform .6s;transform-origin:62% 70%;} .vault .chain{transition:transform .7s,opacity .7s;}
+.vault{position:relative;border-radius:12px;overflow:hidden;border:1.5px dashed var(--line-2);background:var(--line);}
+.vault ol{padding:8px;filter:blur(3px) grayscale(1);opacity:.45;user-select:none;}
+.vault .lockwrap{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 10px,transparent 10px 20px);}
+.vault svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.vault .lf{fill:none;stroke:var(--muted);stroke-width:3.4;} .vault .le{fill:var(--muted);}
+.vault .lk{filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));}
+.vault .shackle{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;}
+.vault .lbody{fill:var(--navy);transform-box:fill-box;transform-origin:50% 100%;} .vault .kh{fill:var(--white);transform-box:fill-box;transform-origin:50% 30%;}
+.vault .ch{transform-box:fill-box;} .vault .ch.a{transform-origin:0 50%;} .vault .ch.b{transform-origin:100% 50%;}
 .vault.open{border-style:solid;border-color:var(--line);background:transparent;}
 .vault.open ol{filter:none;opacity:1;user-select:auto;}
 .vault.open .lockwrap{opacity:0;pointer-events:none;}
-.vault.open .shackle{transform:translateY(-10px) rotate(-28deg);} .vault.open .chain{transform:translateY(40px);opacity:0;}
+.vault.open .shackle{transform:translateY(-14px) scaleX(-1);} .vault.open .kh{transform:rotate(90deg);} .vault.open .ch{opacity:0;}
+/* unlock (2026-12-10): key turns, shackle pops and swings open, the chain X snaps at the lock and falls away */
+.vault.anim.open .kh{animation:lkKey .25s ease-in-out both;}
+.vault.anim.open .shackle{animation:lkShackle .6s .2s cubic-bezier(.3,1.4,.5,1) both;}
+.vault.anim.open .lbody{animation:lkJolt .35s .22s ease-out both;}
+.vault.anim.open .ch.a{animation:lkBreakA .7s .4s cubic-bezier(.5,0,.8,.4) both;}
+.vault.anim.open .ch.b{animation:lkBreakB .7s .4s cubic-bezier(.5,0,.8,.4) both;}
+.vault.anim.open{transition:background-color .45s 1.05s,border-color .45s 1.05s;} .vault.anim.open .lockwrap{transition:opacity .45s 1.05s;} .vault.anim.open ol{transition:filter .5s 1s,opacity .5s 1s;}
+/* lock again (unticked): the same moves played backward */
+.vault.anim:not(.open) .ch.a{animation:lkBreakA .5s .15s cubic-bezier(.2,.6,.5,1) reverse both;}
+.vault.anim:not(.open) .ch.b{animation:lkBreakB .5s .15s cubic-bezier(.2,.6,.5,1) reverse both;}
+.vault.anim:not(.open) .shackle{animation:lkShackle .5s .5s ease-in reverse both;}
+.vault.anim:not(.open) .lbody{animation:lkJolt .35s .95s ease-out both;}
+.vault.anim:not(.open) .kh{animation:lkKey .25s 1.05s ease-in-out reverse both;}
+.vault.anim:not(.open) .lockwrap{transition:opacity .2s;} .vault.anim:not(.open) ol{transition:filter .3s,opacity .3s;}
+@keyframes lkKey{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+@keyframes lkShackle{0%{transform:translateY(0) scaleX(1)}40%{transform:translateY(-16px) scaleX(1)}55%{transform:translateY(-14px) scaleX(1)}100%{transform:translateY(-14px) scaleX(-1)}}
+@keyframes lkJolt{0%{transform:none}35%{transform:translateY(2px) scale(1.05,.94)}70%{transform:translateY(-1px) scale(.98,1.02)}100%{transform:none}}
+@keyframes lkBreakA{0%{transform:none;opacity:1}15%{transform:translateX(5px);opacity:1}60%{opacity:1}100%{transform:translateX(-14px) rotate(16deg);opacity:0}}
+@keyframes lkBreakB{0%{transform:none;opacity:1}15%{transform:translateX(-5px);opacity:1}60%{opacity:1}100%{transform:translateX(14px) rotate(-16deg);opacity:0}}
 .mi.lab .ic{background:var(--gold-lt);color:var(--gold-dk);}
 .note2{margin:6px 2px 0;font-size:.78rem;color:var(--muted);}
-@media (prefers-reduced-motion:reduce){.vault *, .vault ol{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){.vault *,.vault ol{transition:none!important;animation:none!important;}}
 """
 
-LOCK_SVG = """<svg viewBox="0 0 160 110" role="img" aria-label="Locked"><g class="chain" fill="none" stroke="#6b7480" stroke-width="5" stroke-linecap="round">
-<path d="M4 40 C30 30 50 50 80 44 C110 38 130 58 156 48"/><path d="M4 70 C30 80 52 60 80 66 C108 72 130 52 156 62"/></g>
-<g><path class="shackle" d="M66 52 V36 a14 14 0 0 1 28 0 V52" fill="none" stroke="#3d4650" stroke-width="7" stroke-linecap="round"/>
-<rect x="56" y="50" width="48" height="38" rx="7" fill="#3d4650"/><circle cx="80" cy="66" r="5" fill="#e9ecef"/><rect x="78" y="68" width="4" height="10" rx="2" fill="#e9ecef"/></g></svg>"""
+def _chain_half(sign):
+    """One half of a chain along the x axis, from the lock outward (face and edge links alternate)."""
+    out = []
+    for i in range(22):
+        x = sign * (10 + 17 * i)
+        out.append(f'<rect class="lf" x="{x - 12}" y="-6.5" width="24" height="13" rx="6.5"/>' if i % 2 == 0
+                   else f'<rect class="le" x="{x - 11}" y="-2" width="22" height="4" rx="2"/>')
+    return "".join(out)
+
+# A padlock on a chain X (2026-12-10, Daniel): on unlock the key turns, the shackle pops and swings open on its long leg,
+# and both chains snap at the lock and fall away. Ticking off again locks it (same moves, backward).
+LOCK_SVG = ('<svg viewBox="-200 -90 400 180" role="img" aria-label="Locked labs">'
+            + "".join(f'<g transform="rotate({r})"><g class="ch a">{_chain_half(-1)}</g><g class="ch b">{_chain_half(1)}</g></g>' for r in (24, -24))
+            + '<g class="lk"><path class="shackle" d="M-14 6 V-26 a14 14 0 0 1 28 0 V-10"/>'
+              '<rect class="lbody" x="-27" y="-14" width="54" height="44" rx="9"/>'
+              '<g class="kh"><circle cx="0" cy="5" r="5.5"/><rect x="-2.2" y="7" width="4.4" height="11" rx="2.2"/></g></g></svg>')
 
 def map_page(v):
     """The LAB folder's description (2026-12-09, Daniel): a compact map of the folder in order. The labs sit in a grey,
@@ -1103,7 +1138,7 @@ def map_page(v):
 <script>(function(){{var K='{key}',st={{}};try{{st=JSON.parse(localStorage.getItem(K)||'{{}}')||{{}};}}catch(e){{}}
 var bx=[].slice.call(document.querySelectorAll('input[data-k]')),v=document.getElementById('vault'),ol=v.querySelector('ol'),cap=document.getElementById('cap'),said=document.getElementById('said');
 function draw(say){{var all=bx.every(function(b){{return b.checked;}});bx.forEach(function(b){{b.closest('.mi').classList.toggle('done',b.checked);}});
-v.classList.toggle('open',all);ol.setAttribute('aria-hidden',String(!all));cap.textContent=all?'Unlocked: here are your labs.':{json.dumps(cap)};if(say)said.textContent=all?'Your labs are shown below.':'';}}
+if(say&&v.classList.contains('open')!==all){{v.classList.remove('anim');void v.offsetWidth;v.classList.add('anim');}}v.classList.toggle('open',all);ol.setAttribute('aria-hidden',String(!all));cap.textContent=all?'Unlocked: here are your labs.':{json.dumps(cap)};if(say)said.textContent=all?'Your labs are shown below.':'';}}
 bx.forEach(function(b){{b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){{st[b.dataset.k]=b.checked;try{{localStorage.setItem(K,JSON.stringify(st));}}catch(e){{}}draw(true);}});}});draw(false);}})();</script>"""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
