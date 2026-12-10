@@ -80,7 +80,7 @@
       "title": "Día de Muertos",
       "title_alt": "",
       "title_alt_lang": "",
-      "date": "2026-11-04",
+      "date": "2026-12-10",
       "start": "11:00",
       "end": "13:00",
       "location": "Language Lab, Martha T. Nesbitt Building, Room 4201",
@@ -96,7 +96,7 @@
         "LSA"
       ],
       "theme": "dia-de-muertos",
-      "key": "gvl-2",
+      "key": "gvl-7",
       "flyer_pick": "dia-de-muertos.json",
       "music_pick": [
         "las-chiapanecas-marimba.json"
@@ -145,7 +145,7 @@
         "Gracias"
       ],
       "theme": "karaoke",
-      "key": "gvl-5",
+      "key": "gvl-4",
       "flyer_pick": "lingo-cafe-karaoke.json",
       "music_pick": [
         "casa-bossa-nova.json"
@@ -182,7 +182,7 @@
       ],
       "partners": [],
       "theme": "winter-holidays",
-      "key": "gvl-6",
+      "key": "gvl-5",
       "flyer_pick": "languages-around-the-world-let-s-learn-and-celebrate-holiday-style.json",
       "music_pick": [
         "jingle-bells-calm.json"
@@ -221,7 +221,7 @@
         "German Club"
       ],
       "theme": "lingo-cafe",
-      "key": "gvl-7",
+      "key": "gvl-6",
       "flyer_pick": "lingo-cafe-holiday-chill.json",
       "music_pick": [
         "silent-night.json"
@@ -264,7 +264,7 @@
         "on": false
       },
       "flyer_pick": "taste-of-korean-coffee-and-well-being-tea-event.json",
-      "key": "gvl-4",
+      "key": "gvl-3",
       "id": "2026-11-12-taste-of-korean-coffee-and-well-being-tea-event",
       "theme": "korean-tea-house"
     },
@@ -313,7 +313,7 @@
         "pick": ""
       },
       "flyer_pick": "matcha-more.json",
-      "key": "gvl-3",
+      "key": "gvl-2",
       "id": "2027-11-10-matcha-more"
     }
   ],
