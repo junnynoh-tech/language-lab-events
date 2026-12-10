@@ -269,6 +269,54 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 28px; color: var(--m
   details.mp { display: block; } details.mp .body { display: block; }
   h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
 }
+
+/* 2026-12-09: view toggle, list by month, spin, peek, D2L embed */
+.viewseg { display: inline-flex; margin-left: auto; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.viewseg button { border: 0; background: var(--surface); color: var(--ink); font: 700 .85rem var(--sans); padding: 6px 14px; display: inline-flex; gap: 7px; align-items: center; cursor: pointer; min-height: 36px; }
+.viewseg button + button { border-left: 1px solid var(--border); } .viewseg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.ico-lines { width: 14px; height: 12px; background: linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 5px/100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 10px/100% 2px no-repeat; }
+.ico-cards { width: 16px; height: 12px; background: linear-gradient(currentColor 0 0) 5px 0/6px 12px no-repeat, linear-gradient(currentColor 0 0) 0 2px/3px 8px no-repeat, linear-gradient(currentColor 0 0) 13px 2px/3px 8px no-repeat; }
+#months .mon { margin: 0 0 18px; } #months h2 { font: 700 1.2rem var(--serif, Georgia, serif); margin: 0 0 8px; color: var(--ink); }
+#months ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#months li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+#months .rd { display: grid; place-items: center; align-content: center; height: 56px; border-radius: 10px; background: var(--ink); color: var(--surface); font: 800 1.3rem/1 var(--sans); }
+#months .rd small { font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+#months .mt b { display: block; font-size: 1.02rem; } #months .mt > span { color: var(--muted); font-size: .9rem; } #months .ma { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+@media (max-width: 640px) { #months li { grid-template-columns: 48px 1fr; } #months .ma { grid-column: 1 / -1; justify-content: flex-start; } }
+.slide .flyer { cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.slide .flyer:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.stage { position: relative; } .stage.spinning > :not(.spin) { visibility: hidden; }
+.spin { position: absolute; inset: 0; z-index: 30; perspective: 1100px; overflow: hidden; touch-action: none; cursor: grab; border-radius: 16px; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ink) 10%, transparent), transparent 70%); outline: none; min-height: 420px; }
+.spin:active { cursor: grabbing; } .spin:focus-visible { box-shadow: inset 0 0 0 3px var(--ink); }
+.spin .card { position: absolute; left: 50%; top: 48%; width: min(260px, 42vw); aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 18px 40px rgba(0,0,0,.28); transform-style: preserve-3d; will-change: transform; }
+.spin .card img, .spin .card canvas { width: 100%; height: 100%; object-fit: cover; display: block; } .spin .card .ph { height: 100%; }
+.spin .card[aria-selected="true"] { box-shadow: 0 0 0 3px var(--ink), 0 22px 48px rgba(0,0,0,.35); }
+.spinhint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font: 700 .8rem var(--sans); color: var(--muted); pointer-events: none; }
+.peek { position: fixed; left: 50%; top: 50%; z-index: 999; transform: translate(-50%, -46%) scale(.94); opacity: 0; pointer-events: none; width: min(300px, 80vw); background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.35); display: grid; gap: 4px; text-align: center; transition: opacity .15s, transform .15s; }
+.peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); } .peek .pf { border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 4; } .peek .pf img, .peek .pf canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.peek b { font-size: 1.02rem; } .peek span { color: var(--muted); font-size: .88rem; } .peek small { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .peek { transition: none; } }
+:root.embed footer, :root.embed .page-toolbar button[onclick^="printAll"] { display: none; } :root.compact .mast, :root.compact #rail-wrap { display: none; }
+.alllink { text-align: center; margin: 12px 0 0; }
+
+/* campus themes + curtain */
+:root[data-campus="gvl"] { --band-bg: #1A3A6B; } :root[data-campus="dah"] { --band-bg: #166534; } :root[data-campus="ocn"] { --band-bg: #5B21B6; } :root[data-campus="cmg"] { --band-bg: #155E75; }
+.mast { transition: background-color .4s; }
+.filters .chip[aria-pressed="true"] { background: var(--band-bg); border-color: var(--band-bg); color: #fff; }
+.curtain { position: fixed; inset: 0; z-index: 1000; pointer-events: none; display: grid; place-items: center; }
+.curtain i { position: absolute; top: 0; bottom: 0; width: 51%; background: var(--cc); transform: translateX(-100%); box-shadow: 0 0 40px rgba(0,0,0,.25); }
+.curtain i.r { right: 0; transform: translateX(100%); } .curtain i.l { left: 0; }
+.curtain i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 14px, rgba(0,0,0,.08) 14px 28px); }
+.curtain b { position: relative; z-index: 1; color: #fff; font: 800 clamp(1.6rem, 5vw, 2.6rem) var(--serif, Georgia, serif); opacity: 0; letter-spacing: .02em; text-shadow: 0 2px 12px rgba(0,0,0,.3); }
+.curtain.close i { transition: transform .5s cubic-bezier(.7,0,.3,1); transform: translateX(0); }
+.curtain.close b { transition: opacity .25s .3s; opacity: 1; }
+.curtain.close.open i.l { transition: transform .6s cubic-bezier(.7,0,.3,1) .15s; transform: translateX(-100%); }
+.curtain.close.open i.r { transition: transform .6s cubic-bezier(.7,0,.3,1) .15s; transform: translateX(100%); }
+.curtain.close.open b { transition: opacity .2s; opacity: 0; }
+.spin .card img, .spin .card canvas, .peek .pf img, .peek .pf canvas { object-fit: contain !important; background: #111; }
+
+.spot { position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle var(--r, 60px) at var(--x, 50%) var(--y, 50%), transparent 0, transparent calc(100% - 18px), rgba(8,12,20,.78) 100%); }
 </style>
 </head>
 <body>
@@ -734,16 +782,150 @@ document.addEventListener('click', ev => {
   else if (t.id === 'next' || t.id === 'next-m') go(idx + 1);
   else if (t.dataset.go) { go(+t.dataset.go); if (t.closest('#rail')) { const s = $('carousel'); if (s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
   else if (t.dataset.ics) ics(LIST[+t.dataset.ics]);
-  else if (t.dataset.c) { campusFilter = t.dataset.c; idx = 0; render(); }
+  else if (t.dataset.c) { if (t.dataset.c !== campusFilter) curtain(t.dataset.c); }
 });
 $('carousel').addEventListener('keydown', ev => {
   if (ev.target.closest('input, textarea, summary')) return;
   if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(idx - 1); }
   if (ev.key === 'ArrowRight') { ev.preventDefault(); go(idx + 1); }
 });
-let tx = null;
-$('slides').addEventListener('touchstart', ev => { tx = ev.touches[0].clientX; }, { passive: true });
-$('slides').addEventListener('touchend', ev => { if (tx == null) return; const dx = ev.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1)); tx = null; });
+
+/* ---------- 2026-12-09 (Daniel): list by month, spin mode, hold to peek, D2L embed ----------
+   Carousel is the default (arrows). Tap the flyer to unlock SPIN: a 3D fan of every flyer you drag or swipe through;
+   tap the centered flyer again to lock it back to the arrows on that event. Press and hold any flyer for a preview of
+   which event it is. "List" shows the events by month. In D2L (?embed=1) the page tells its frame how tall it is;
+   ?compact=1 (the D2L announcement) shows the carousel only, with a See all events link (?all=). */
+const EMBED = params.get('embed') === '1', COMPACT = params.get('compact') === '1', ALL_LINK = params.get('all') || '';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let VIEW = (() => { try { return localStorage.getItem('evView') || 'carousel'; } catch (e) { return 'carousel'; } })();
+if (COMPACT) VIEW = 'carousel';
+const flyerHTML = i => { const b = document.querySelector(`[data-flyer="${i}"]`); if (!b) return LIST[i] ? placeholder(LIST[i]) : '';
+  const c = b.querySelector('canvas'); if (c) { try { return `<img src="${c.toDataURL('image/jpeg', .85)}" alt="">`; } catch (e) {} } return b.innerHTML; };
+function monthsHTML() {
+  if (!LIST.length) return '';
+  const groups = []; LIST.forEach((e, i) => { const k = e.date.slice(0, 7); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k, items: [] }); g.items.push([e, i]); });
+  return groups.map(g => `<section class="mon"><h2>${esc(at(g.k + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))}</h2><ol>${g.items.map(([e, i]) => { const d = at(e.date);
+    return `<li><span class="rd"><small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small>${d.getDate()}</span><span class="mt"><b>${esc(e.title)}</b><span>${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')} <span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span></span></span>
+      <span class="ma"><button type="button" class="btn secondary" data-goview="${i}">See it</button><a class="btn secondary" href="event-details.html?ev=${encodeURIComponent(e.id)}" data-details="${esc(e.id)}">Details</a><button type="button" class="btn secondary" data-ics="${i}">Add to calendar</button></span></li>`; }).join('')}</ol></section>`).join('');
+}
+function applyView() {
+  const f = $('filters');
+  if (!COMPACT && LIST.length) f.insertAdjacentHTML('beforeend', `<span class="viewseg" role="group" aria-label="View"><button type="button" data-view="carousel" aria-pressed="${VIEW === 'carousel'}"><span class="ico-cards" aria-hidden="true"></span>Carousel</button><button type="button" data-view="list" aria-pressed="${VIEW === 'list'}"><span class="ico-lines" aria-hidden="true"></span>List by month</button></span>`);
+  let m = $('months'); if (!m) { $('carousel').insertAdjacentHTML('afterend', '<section id="months" aria-label="Events by month" hidden></section>'); m = $('months'); }
+  const list = VIEW === 'list' && LIST.length;
+  m.hidden = !list; if (list) m.innerHTML = monthsHTML();
+  $('carousel').hidden = !!list; $('rail-wrap').hidden = !!list || COMPACT || LIST.length < 2;
+  if (COMPACT && ALL_LINK && !$('alllink')) $('carousel').insertAdjacentHTML('afterend', `<p class="alllink" id="alllink"><a class="btn" href="${esc(ALL_LINK)}" target="_blank" rel="noopener">See all events</a></p>`);
+  document.querySelectorAll('.slide .flyer').forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.title = 'Tap to spin through the flyers · hold to preview'; });
+  postHeight();
+}
+const _render = render; render = function () { _render(); applyView(); };
+/* campus themes + curtain (2026-12-09, Daniel: "different color themes with a curtain ... so that they know there is a shift"):
+   the masthead and accents take the campus's color; changing campus closes a curtain in the new color with its name,
+   then opens on that campus's events. Reduced motion: a quick fade. */
+const CAMPUS_COLOR = { gvl: '#1A3A6B', dah: '#166534', ocn: '#5B21B6', cmg: '#155E75', all: '#1A3A6B' };
+function campusTheme() { const c = campusFilter || 'all'; document.documentElement.dataset.campus = c;
+  const sub = $('sub'); if (sub) sub.textContent = c === 'all' ? 'Upcoming events across UNG campuses' : `Upcoming events · ${campusName(c)} campus`; }
+function curtain(c) {
+  let cu = $('curtain'); if (!cu) { document.body.insertAdjacentHTML('beforeend', '<div class="curtain" id="curtain" aria-hidden="true"><i class="l"></i><i class="r"></i><b></b></div>'); cu = $('curtain'); }
+  cu.style.setProperty('--cc', CAMPUS_COLOR[c] || CAMPUS_COLOR.all); cu.querySelector('b').textContent = c === 'all' ? 'All campuses' : campusName(c);
+  const swap = () => { campusFilter = c; idx = 0; render(); $('live').textContent = `Showing ${c === 'all' ? 'all campuses' : campusName(c)}: ${LIST.length} event${LIST.length === 1 ? '' : 's'}.`; };
+  if (RM) { swap(); return; }
+  cu.className = 'curtain'; void cu.offsetWidth; cu.classList.add('close');
+  setTimeout(() => { swap(); cu.classList.add('open'); }, 520);
+  setTimeout(() => { cu.className = 'curtain'; }, 1250);
+}
+const _render2 = render; render = function () { _render2(); campusTheme(); };
+
+document.addEventListener('click', ev => { const v = ev.target.closest('[data-view]'); if (v) { VIEW = v.dataset.view; try { localStorage.setItem('evView', VIEW); } catch (e) {} render(); return; }
+  const g = ev.target.closest('[data-goview]'); if (g) { VIEW = 'carousel'; try { localStorage.setItem('evView', VIEW); } catch (e) {} idx = +g.dataset.goview; render(); $('carousel').scrollIntoView({ block: 'start' }); } });
+
+/* spin */
+let SP = null;
+function openSpin() {
+  if (SP || LIST.length < 2) return;
+  const st = document.querySelector('#carousel .stage');
+  st.insertAdjacentHTML('beforeend', `<div class="spin" id="spin" role="listbox" aria-label="Spin through the flyers. Arrow keys move; Enter picks." tabindex="0">${LIST.map((e, i) => `<div class="card" role="option" data-card="${i}" aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}">${flyerHTML(i)}</div>`).join('')}<p class="spinhint">Drag or swipe · tap the middle flyer to choose</p></div>`);
+  SP = { el: $('spin'), pos: idx, v: 0, raf: 0, drag: null };
+  st.classList.add('spinning'); place(); SP.el.focus();
+}
+function place() {
+  if (!SP) return; const W = SP.el.clientWidth || 600, step = Math.min(W * 0.34, 260);
+  SP.el.querySelectorAll('.card').forEach((c, i) => { const d = i - SP.pos, a = Math.abs(d);
+    c.style.transform = `translate(-50%,-50%) translateX(${d * step}px) translateZ(${-a * 120}px) rotateY(${Math.max(-60, Math.min(60, -d * 38))}deg) scale(${Math.max(.55, 1 - a * .12)})`;
+    c.style.zIndex = String(100 - Math.round(a * 10)); c.style.opacity = a > 3.5 ? '0' : String(1 - a * .18); c.setAttribute('aria-selected', String(Math.round(SP.pos) === i)); });
+}
+function settle(to) {
+  if (!SP) return; cancelAnimationFrame(SP.raf);
+  const target = Math.max(0, Math.min(LIST.length - 1, to == null ? Math.round(SP.pos + SP.v * 8) : to));
+  if (RM) { SP.pos = target; place(); return; }
+  const step = () => { SP.pos += (target - SP.pos) * .18; if (Math.abs(target - SP.pos) < .002) SP.pos = target; place(); if (SP.pos !== target) SP.raf = requestAnimationFrame(step); };
+  SP.raf = requestAnimationFrame(step);
+}
+function closeSpin(pick) {
+  if (!SP) return; cancelAnimationFrame(SP.raf); const i = pick == null ? Math.round(SP.pos) : pick;
+  const from = SP.el.querySelector(`[data-card="${i}"]`)?.getBoundingClientRect();
+  SP.el.remove(); document.querySelector('#carousel .stage').classList.remove('spinning'); SP = null; go(i); const b = document.querySelector(`.slide:not(.is-hidden) .flyer`); if (b) b.focus();
+  if (b) spotlight(from, b.querySelector('.fbox img, .fbox canvas, .fbox .ph') || b);
+}
+/* spotlight (2026-12-09, Daniel): the page dims, a light finds the chosen flyer, locks on, then opens up to normal */
+function spotlight(from, target) {
+  if (RM || !target) return;
+  const t = target.getBoundingClientRect(); if (!t.width) return;
+  let el = $('spot'); if (!el) { document.body.insertAdjacentHTML('beforeend', '<div class="spot" id="spot" aria-hidden="true"></div>'); el = $('spot'); }
+  const tx = t.left + t.width / 2, ty = t.top + t.height / 2, tr = Math.hypot(t.width, t.height) / 2 + 14;
+  const fx = from ? from.left + from.width / 2 : innerWidth / 2, fy = from ? from.top + from.height / 2 : innerHeight / 2, fr = 50;
+  const big = Math.hypot(innerWidth, innerHeight), ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, t0 = performance.now();
+  el.style.opacity = '1';
+  const frame = now => { const ms = now - t0; let x, y, r, o = 1;
+    if (ms < 420) { const k = ease(ms / 420); x = fx + (tx - fx) * k; y = fy + (ty - fy) * k; r = fr + (tr - fr) * k + Math.sin(k * Math.PI) * 18; }       // finds it
+    else if (ms < 720) { x = tx; y = ty; r = tr + Math.sin((ms - 420) / 300 * Math.PI) * 6; }                                                          // locks on
+    else if (ms < 1220) { const k = ease((ms - 720) / 500); x = tx; y = ty; r = tr + (big - tr) * k; o = 1 - k; }                                         // lights up
+    else { el.style.opacity = '0'; return; }
+    el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); el.style.setProperty('--r', r + 'px'); el.style.opacity = String(o);
+    requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+}
+/* pointer: tap / drag / hold, on the flyer and on the spin cards */
+let PT = null;
+const peek = (i, x, y) => { const e = LIST[i]; if (!e) return; let p = $('peek'); if (!p) { document.body.insertAdjacentHTML('beforeend', '<div id="peek" class="peek" role="status" aria-live="polite"></div>'); p = $('peek'); }
+  p.innerHTML = `<div class="pf">${flyerHTML(i)}</div><b>${esc(e.title)}</b><span>${esc(fmtDate(e.date))} · ${esc(fmtTime(e.start))}</span><span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span><small>${i + 1} of ${LIST.length}</small>`;
+  p.classList.add('on'); };
+const unpeek = () => { const p = $('peek'); if (p) p.classList.remove('on'); };
+document.addEventListener('pointerdown', ev => {
+  const fb = ev.target.closest('.slide .flyer'), card = ev.target.closest('#spin .card'), sp = ev.target.closest('#spin');
+  if (!fb && !sp) return;
+  PT = { x: ev.clientX, y: ev.clientY, t: Date.now(), moved: false, held: false, i: card ? +card.dataset.card : fb ? idx : null, sp: !!sp, last: ev.clientX, lt: Date.now() };
+  PT.timer = setTimeout(() => { if (PT && !PT.moved && PT.i != null) { PT.held = true; peek(PT.i); if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {} } }, 480);
+  if (sp) { cancelAnimationFrame(SP.raf); SP.v = 0; sp.setPointerCapture(ev.pointerId); }
+});
+document.addEventListener('pointermove', ev => {
+  if (!PT) return; const dx = ev.clientX - PT.x;
+  if (Math.abs(dx) > 8 || Math.abs(ev.clientY - PT.y) > 8) { PT.moved = true; clearTimeout(PT.timer); }
+  if (PT.sp && SP && PT.moved && !PT.held) { const W = SP.el.clientWidth || 600, step = Math.min(W * 0.34, 260), d = (ev.clientX - PT.last) / step, dt = Math.max(1, Date.now() - PT.lt);
+    SP.pos = Math.max(-0.4, Math.min(LIST.length - 0.6, SP.pos - d)); SP.v = -d / dt * 16; PT.last = ev.clientX; PT.lt = Date.now(); place(); }
+});
+const endPt = ev => {
+  if (!PT) return; clearTimeout(PT.timer); const p = PT; PT = null;
+  if (p.held) { unpeek(); return; }
+  if (p.sp && SP) { if (p.moved) { settle(); return; } if (p.i != null) { if (p.i === Math.round(SP.pos)) closeSpin(p.i); else settle(p.i); } return; }
+  if (!p.moved && p.i != null && !ev.target.closest('a, button')) openSpin();
+  else if (p.moved && !p.sp) { const dx = ev.clientX - p.x; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1)); }
+};
+document.addEventListener('pointerup', endPt); document.addEventListener('pointercancel', ev => { if (PT) { clearTimeout(PT.timer); if (PT.held) unpeek(); if (PT.sp) settle(); PT = null; } });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.slide .flyer, #spin')) ev.preventDefault(); });
+document.addEventListener('keydown', ev => {
+  if (SP && document.activeElement && SP.el.contains(document.activeElement)) {
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); settle(Math.round(SP.pos) - 1); } else if (ev.key === 'ArrowRight') { ev.preventDefault(); settle(Math.round(SP.pos) + 1); }
+    else if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Escape') { ev.preventDefault(); closeSpin(Math.round(SP.pos)); } return; }
+  const fb = ev.target.closest && ev.target.closest('.slide .flyer'); if (fb && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openSpin(); }
+});
+/* the old touch swipe on slides: pointer events above do it now */
+/* D2L: tell the frame how tall the page is */
+function postHeight() { if (!EMBED) return; try { parent.postMessage({ labPageHeight: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch (e) {} }
+if (EMBED) { document.documentElement.classList.add('embed'); if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body); addEventListener('load', postHeight); setInterval(postHeight, 1500); }
+if (COMPACT) document.documentElement.classList.add('compact');
+
 
 /* ---------- event library (2026-11-07) ----------
    In the website editor an event PICKS things made in their own tabs: a flyer, music, a sign-up form, extra credit,
