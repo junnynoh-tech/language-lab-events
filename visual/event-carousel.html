@@ -434,6 +434,13 @@ footer { padding-top: 0; font-size: .8rem; }
 .flipcard.lifting .peel { transition: width .17s ease-out, height .17s ease-out; }
 .flipcard.lifting .peel::before { box-shadow: -10px -10px 22px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .flipcard .faces.turn-f, .flipcard .faces.turn-b, .flipcard.turning .face::after, .flipcard.turning::before { animation: none; } }
+
+/* peel turn (replaces the 3D page turn) */
+.flipcard.peeling .faces { transform: none !important; animation: none !important; }
+.flipcard.peeling .face { transform: none !important; backface-visibility: visible; -webkit-backface-visibility: visible; }
+.flipcard.peeling .pl-top { z-index: 2; } .flipcard.peeling .pl-under { z-index: 1; }
+.flipcard .peelfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.flipcard.peeling .peel { opacity: 0; transition: opacity .15s; }
 </style>
 </head>
 <body>
@@ -1022,17 +1029,55 @@ function pillsHTML(e) {
 function backLabel(e) {
   return [trackOf(e) ? 'music' : '', e.extra_credit?.offered ? 'extra credit' : '', e.mini_project?.title ? 'mini-project' : '', e.entry?.url ? 'how to enter' : '', 'flyer'].filter(Boolean).join(' · ');
 }
+/* page peel (2026-12-10, Daniel: "curl more", "same direction as the curl"): the bottom-right corner rolls up and back
+   toward the top left along a moving crease; the rolled part is shaded like a curled sheet and casts a shadow;
+   the other side is revealed underneath. */
+function peelTurn(c, f) {
+  const top = c.querySelector(f ? '.front' : '.back'), under = c.querySelector(f ? '.back' : '.front');
+  const r = c.getBoundingClientRect(), W = r.width, H = r.height, L = Math.hypot(W, H), u = [W / L, H / L];
+  const tr = top.getBoundingClientRect(), ox = tr.left - r.left, oy = tr.top - r.top;
+  const cv = document.createElement('canvas'), dpr = window.devicePixelRatio || 1;
+  cv.className = 'peelfx'; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  c.appendChild(cv); const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  c.classList.add('peeling'); top.classList.add('pl-top'); under.classList.add('pl-under');
+  const paper = getComputedStyle(top).backgroundColor || '#fff', dark = document.documentElement.dataset.mode === 'dark' || document.documentElement.classList.contains('dark');
+  const rect = [[0, 0], [W, 0], [W, H], [0, H]], dot = q => q[0] * u[0] + q[1] * u[1];
+  const clip = (poly, keep) => { const out = []; for (let k = 0; k < poly.length; k++) { const a = poly[k], b = poly[(k + 1) % poly.length], ia = keep(a), ib = keep(b);
+      if (ia) out.push(a); if (ia !== ib) { const da = ia ? ia : 0; const fa = keep.v(a), fb = keep.v(b), t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return out; };
+  const T = 820, t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function frame(now) {
+    const p = Math.min(1, (now - t0) / T), d = 30 + (L * 1.08 - 30) * ease(p), fl = L - d;   // crease position along the diagonal
+    const kept = Object.assign(q => dot(q) <= fl, { v: q => fl - dot(q) }), gone = Object.assign(q => dot(q) >= fl, { v: q => dot(q) - fl });
+    const k = clip(rect, kept);
+    top.style.clipPath = k.length > 2 ? 'polygon(' + k.map(q => (q[0] - ox).toFixed(1) + 'px ' + (q[1] - oy).toFixed(1) + 'px').join(',') + ')' : 'polygon(0 0,0 0,0 0)';
+    g.clearRect(0, 0, W, H);
+    const rem = clip(rect, gone); if (rem.length > 2) {
+      const lift = .5 + .25 * Math.sin(Math.PI * p);   // how far the rolled part lies back over the page
+      const flap = rem.map(q => { const sd = dot(q) - fl, m = sd * (1 + lift); return [q[0] - u[0] * m, q[1] - u[1] * m]; });
+      const fx = u[0] * fl, fy = u[1] * fl, w = Math.max(...rem.map(q => dot(q) - fl)) * lift;
+      // shadow on the revealed side, along the crease
+      const sh = g.createLinearGradient(fx, fy, fx + u[0] * 46, fy + u[1] * 46); sh.addColorStop(0, 'rgba(0,0,0,.32)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = sh; g.beginPath(); rem.forEach((q, n) => n ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill();
+      // the rolled sheet: shaded like a curl (dark in the crease, bright on the roll, soft toward the edge)
+      g.save(); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 22; g.shadowOffsetX = -u[0] * 8; g.shadowOffsetY = -u[1] * 8;
+      const cg = g.createLinearGradient(fx, fy, fx - u[0] * Math.max(w, 1), fy - u[1] * Math.max(w, 1));
+      if (dark) { cg.addColorStop(0, '#1c2028'); cg.addColorStop(.18, '#3a414d'); cg.addColorStop(.45, '#4a5260'); cg.addColorStop(1, '#2c323c'); }
+      else { cg.addColorStop(0, '#c9ced6'); cg.addColorStop(.18, '#eef0f3'); cg.addColorStop(.45, '#ffffff'); cg.addColorStop(.8, '#eceef2'); cg.addColorStop(1, '#dfe3e8'); }
+      g.fillStyle = cg; g.beginPath(); flap.forEach((q, n) => n ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.restore();
+      // the crease itself
+      const kk = clip(flap, kept); g.strokeStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(0,0,0,.12)'; g.lineWidth = 1;
+    }
+    if (p < 1) requestAnimationFrame(frame);
+    else { c.classList.toggle('flipped', f); top.style.clipPath = ''; cv.remove(); c.classList.remove('peeling'); top.classList.remove('pl-top'); under.classList.remove('pl-under'); }
+  }
+  requestAnimationFrame(frame);
+}
 function flip(i, on, quiet) {
   const c = document.querySelector(`.slide [data-flip="${i}"]`); if (!c) return;
   const f = on == null ? !c.classList.contains('flipped') : on; if (f === c.classList.contains('flipped')) return;
   /* a page turn, not a card flip (2026-12-10, Daniel: "look like the page flipped"): the corner lifts, the sheet turns with a
      bend and moving light and shadow, then lies flat on its other side */
-  const fv = c.querySelector('.faces');
-  if (!RM && !quiet && fv) {
-    c.classList.add('lifting'); c.style.setProperty('--curl', '120px');
-    setTimeout(() => { c.classList.remove('lifting'); c.style.removeProperty('--curl'); fv.classList.remove('turn-f', 'turn-b'); void fv.offsetWidth; fv.classList.add(f ? 'turn-f' : 'turn-b'); c.classList.add('turning');
-      setTimeout(() => { c.classList.remove('turning'); fv.classList.remove('turn-f', 'turn-b'); }, 900); c.classList.toggle('flipped', f); }, 170);
-  } else c.classList.toggle('flipped', f);
+  if (!RM && !quiet) peelTurn(c, f); else c.classList.toggle('flipped', f);
   c.querySelector('.front').setAttribute('aria-hidden', String(f)); c.querySelector('.back').setAttribute('aria-hidden', String(!f));
   const pe = c.querySelector('.peel'); if (pe) { pe.setAttribute('aria-expanded', String(f)); pe.setAttribute('aria-label', f ? 'Back to the overview' : pe.dataset.more); pe.querySelector('span').textContent = f ? 'Back' : 'More'; }
 }
