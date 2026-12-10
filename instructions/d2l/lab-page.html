@@ -39,12 +39,26 @@ html,body{margin:0;padding:0;background:#fff;}
   function crns() {
     var t = [location.pathname, document.referrer];
     try { t.push(top.location.pathname, top.document.title); var n = top.document.querySelector('.d2l-navigation-s-title-container, .d2l-navigation-s-link'); if (n) t.push(n.textContent); } catch (e) {}
+    RAW += ' ' + t.join(' ');
     var out = []; t.join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
   }
   /* 2026-12-10 (Daniel: the CRN isn't in the URL or anywhere visible in the new D2L): also ask D2L for this course's
      offering code and name (read only, the student's own session), which carry the CRN. */
   /* the section that matches (2026-12-10, Daniel: 2930 showed Dahlonega): course numbers (1001, 1002…) are never CRNs;
      the offering code's numbers come first; on a course page only that course's sections count */
+  var RAW = '';
+  /* exact: UNG's course key, e.g. CO.530.SPAN1001.2930.20274 = course SPAN1001, CRN 2930, term 20274 (2026-12-10, Daniel).
+     The term picks that term's sections (published per term); without a key, the term in session today (or the next). */
+  function keyOf() { var m = /([A-Za-z]{3,4})[-_ ]?(\d{4})\.(\d{3,6})\.(\d{4}[124])(?![0-9])/.exec(RAW); return m ? { course: (m[1] + m[2]).toLowerCase(), crn: m[3], term: m[4] } : null; }
+  function termNow(terms) { var today = new Date().toISOString().slice(0, 10), ks = Object.keys(terms || {});
+    var cur = ks.filter(function (k) { return terms[k].start <= today && today <= terms[k].end; })[0]; if (cur) return cur;
+    var next = ks.filter(function (k) { return terms[k].start > today; }).sort(function (a, b) { return terms[a].start < terms[b].start ? -1 : 1; })[0]; return next || ks.sort().pop() || ''; }
+  function findHit(d, ids, course) {
+    var k = keyOf(), T = d.terms || {};
+    if (k) { var L = (T[k.term] && T[k.term].sections) || (!Object.keys(T).length ? d.sections : null) || [];
+      var h = L.filter(function (x) { return String(x.crn) === k.crn && x.campus && (!course || x.course === course || x.course === k.course); })[0]; if (h) return h; }
+    var tn = termNow(T); return pick((tn && T[tn] && T[tn].sections) || d.sections || [], ids, course);
+  }
   function pick(sections, ids, course) {
     var nums = {}, LANGS = /^(span|fren|ital|grmn|port|chin|japn|kren|arab|russ)/;   // only language course numbers (MUSC 2930 is a course, CRN 2930 a SPAN section)
     if (course) nums[course.replace(/\D/g, '')] = 1; else sections.forEach(function (x) { if (LANGS.test(x.course || '')) nums[String(x.course).replace(/\D/g, '')] = 1; });
@@ -57,6 +71,7 @@ html,body{margin:0;padding:0;background:#fff;}
     var to = new Promise(function (r) { setTimeout(function () { r(null); }, 3000); });
     var get = fetch('/d2l/api/lp/1.30/courses/' + ou, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return Promise.race([get, to]).then(function (c) {
+      if (c) RAW += ' ' + [c.Code, c.Name, c.Path].join(' ');
       var first = []; if (c) [c.Code, c.Name, c.Path].join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (first.indexOf(d) < 0) first.push(d); return m; });
       return first.concat(ids.filter(function (d) { return first.indexOf(d) < 0; })); });
   }
@@ -65,13 +80,13 @@ html,body{margin:0;padding:0;background:#fff;}
     if (!CAMPUS) {
       if (!/^events\//.test(p)) return Promise.resolve({ url: url, all: url });
       return crnsAll().then(function (ids0) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
-        var hit = pick(d.sections || [], ids0, ''); SECTION_CAMPUS = hit ? hit.campus : '';
+        var hit = findHit(d, ids0, ''); SECTION_CAMPUS = hit ? hit.campus : '';
         return { url: url, all: url };
       }); });
     }
     var code = CAMPUS[1];
     return crnsAll().then(function (ids) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
-      var hit = pick(d.sections || [], ids, code);
+      var hit = findHit(d, ids, code);
       return { url: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/'), all: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/all/') };
     }); });
   }
