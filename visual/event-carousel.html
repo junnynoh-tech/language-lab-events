@@ -323,6 +323,8 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 28px; color: var(--m
   conic-gradient(from var(--hue, 0deg) at var(--x, 50%) var(--y, 50%), rgba(255,60,60,.55), rgba(255,200,40,.55), rgba(60,220,90,.55), rgba(40,160,255,.55), rgba(170,80,255,.55), rgba(255,60,60,.55));
   -webkit-mask: radial-gradient(circle calc(var(--r, 60px) + 30px) at var(--x, 50%) var(--y, 50%), #000 0, #000 calc(100% - 4px), transparent 100%); mask: radial-gradient(circle calc(var(--r, 60px) + 30px) at var(--x, 50%) var(--y, 50%), #000 0, #000 calc(100% - 4px), transparent 100%); }
 .shaky { animation: shaky .12s linear infinite; } @keyframes shaky { 0% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-3px,1px) rotate(-.6deg); } 50% { transform: translate(2px,-2px) rotate(.5deg); } 75% { transform: translate(-1px,2px) rotate(-.3deg); } 100% { transform: translate(0,0) rotate(0); } }
+
+.demo-tag { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--band-gold, #D9B968); color: #1F2937; font: 700 .75rem var(--sans); letter-spacing: .04em; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -825,6 +827,23 @@ function applyView() {
   document.querySelectorAll('.slide .flyer').forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.title = 'Tap to spin through the flyers · hold to preview'; });
   postHeight();
 }
+
+/* demo (2026-12-09, Daniel: "a test events selection with random current dates ... and some from other campuses"):
+   ?demo=1 takes the published events (past ones too), gives each a random upcoming weekday in the next ~9 weeks, and adds
+   copies at the other campuses (their own Lab room). Seeded by today's date, so a reload shows the same set all day.
+   Changes nothing on the site; a "Demo" tag shows in the header. */
+function demoEvents(D) {
+  let seed = +NOW.toISOString().slice(0, 10).replace(/-/g, ''); const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const base = (D.events || []).filter(e => e.status !== 'draft'), camps = (D.campuses || []).map(c => c.code), room = c => (D.campuses || []).find(x => x.code === c)?.room || '';
+  const day = n => { const d = new Date(NOW); d.setDate(d.getDate() + n); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); };
+  const out = base.map(e => ({ ...e, date: day(2 + Math.floor(rnd() * 60)) }));
+  const others = camps.filter(c => c !== 'gvl');
+  others.forEach((c, k) => { const n = c === 'dah' ? 3 : 2;
+    for (let j = 0; j < n && base.length; j++) { const e = base[(k * 3 + j * 2) % base.length];
+      out.push({ ...e, id: e.id + '-demo-' + c, campus: c, location: room(c) || e.location, date: day(2 + Math.floor(rnd() * 60)) }); } });
+  setTimeout(() => { const h = document.querySelector('.mast h1'); if (h && !h.querySelector('.demo-tag')) h.insertAdjacentHTML('beforeend', ' <span class="demo-tag">Demo · sample dates</span>'); }, 0);
+  return out;
+}
 const _render = render; render = function () { _render(); applyView(); };
 /* campus themes + curtain (2026-12-09, Daniel: "different color themes with a curtain ... so that they know there is a shift"):
    the masthead and accents take the campus's color; changing campus closes a curtain in the new color with its name,
@@ -1009,6 +1028,7 @@ function tidyEvents(doc) {
   await resolveLibrary(DATA, BASE);
   tidyEvents(DATA);
   if (!DATA) { $('slides').innerHTML = `<div class="empty"><h2>Events could not be loaded</h2><p>The events list is missing. Please let the Language Lab know.</p></div>`; $('rail-wrap').hidden = true; return; }
+  if (params.get('demo') === '1') DATA.events = demoEvents(DATA);   // a presentation set: nothing saved, students never see it
   ALL = (DATA.events || []).filter(e => e.status !== 'draft' && endOf(e) >= NOW)
     .sort((a, b) => at(a.date, a.start) - at(b.date, b.start));
   if (DATA.title) $('sub').textContent = DATA.title;
