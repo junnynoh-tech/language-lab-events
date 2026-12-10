@@ -440,7 +440,7 @@ footer { padding-top: 0; font-size: .8rem; }
 .flipcard.peeling .face { transform: none !important; backface-visibility: visible; -webkit-backface-visibility: visible; }
 .flipcard.peeling .pl-top { z-index: 2; } .flipcard.peeling .pl-under { z-index: 1; }
 .flipcard .peelfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.flipcard.peeling .peel { opacity: 0; transition: opacity .15s; }
+.flipcard.peel-hide .peel { opacity: 0; visibility: hidden; transition: none; } .flipcard .peel { transition: width .18s, height .18s, opacity .35s; }
 </style>
 </head>
 <body>
@@ -1034,25 +1034,25 @@ function backLabel(e) {
    the other side is revealed underneath. */
 function peelTurn(c, f) {
   const top = c.querySelector(f ? '.front' : '.back'), under = c.querySelector(f ? '.back' : '.front');
-  const r = c.getBoundingClientRect(), W = r.width, H = r.height, L = Math.hypot(W, H), u = [W / L, H / L];
+  const r = c.getBoundingClientRect(), W = r.width, H = r.height, n0 = Math.hypot(1, .12), u = [1 / n0, .12 / n0], L = W * u[0] + H * u[1];   // crease runs top to bottom, sweeps right to left (bottom leads a little, like a curl)
   const tr = top.getBoundingClientRect(), ox = tr.left - r.left, oy = tr.top - r.top;
   const cv = document.createElement('canvas'), dpr = window.devicePixelRatio || 1;
   cv.className = 'peelfx'; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   c.appendChild(cv); const g = cv.getContext('2d'); g.scale(dpr, dpr);
-  c.classList.add('peeling'); top.classList.add('pl-top'); under.classList.add('pl-under');
+  c.classList.remove('near'); c.style.removeProperty('--curl'); c.classList.add('peeling', 'peel-hide'); top.classList.add('pl-top'); under.classList.add('pl-under');
   const paper = getComputedStyle(top).backgroundColor || '#fff', dark = document.documentElement.dataset.mode === 'dark' || document.documentElement.classList.contains('dark');
   const rect = [[0, 0], [W, 0], [W, H], [0, H]], dot = q => q[0] * u[0] + q[1] * u[1];
   const clip = (poly, keep) => { const out = []; for (let k = 0; k < poly.length; k++) { const a = poly[k], b = poly[(k + 1) % poly.length], ia = keep(a), ib = keep(b);
       if (ia) out.push(a); if (ia !== ib) { const da = ia ? ia : 0; const fa = keep.v(a), fb = keep.v(b), t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return out; };
-  const T = 820, t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const T = 900, t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function frame(now) {
-    const p = Math.min(1, (now - t0) / T), d = 30 + (L * 1.08 - 30) * ease(p), fl = L - d;   // crease position along the diagonal
+    const p = Math.min(1, (now - t0) / T), d = 20 + (L * 1.02 - 20) * ease(p), fl = L - d;   // crease position along the diagonal
     const kept = Object.assign(q => dot(q) <= fl, { v: q => fl - dot(q) }), gone = Object.assign(q => dot(q) >= fl, { v: q => dot(q) - fl });
     const k = clip(rect, kept);
     top.style.clipPath = k.length > 2 ? 'polygon(' + k.map(q => (q[0] - ox).toFixed(1) + 'px ' + (q[1] - oy).toFixed(1) + 'px').join(',') + ')' : 'polygon(0 0,0 0,0 0)';
     g.clearRect(0, 0, W, H);
     const rem = clip(rect, gone); if (rem.length > 2) {
-      const lift = .5 + .25 * Math.sin(Math.PI * p);   // how far the rolled part lies back over the page
+      const lift = .92;   // the page folds over on itself (bent in half)   // how far the rolled part lies back over the page
       const flap = rem.map(q => { const sd = dot(q) - fl, m = sd * (1 + lift); return [q[0] - u[0] * m, q[1] - u[1] * m]; });
       const fx = u[0] * fl, fy = u[1] * fl, w = Math.max(...rem.map(q => dot(q) - fl)) * lift;
       // shadow on the revealed side, along the crease
@@ -1068,7 +1068,7 @@ function peelTurn(c, f) {
       const kk = clip(flap, kept); g.strokeStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(0,0,0,.12)'; g.lineWidth = 1;
     }
     if (p < 1) requestAnimationFrame(frame);
-    else { c.classList.toggle('flipped', f); top.style.clipPath = ''; cv.remove(); c.classList.remove('peeling'); top.classList.remove('pl-top'); under.classList.remove('pl-under'); }
+    else { c.classList.toggle('flipped', f); top.style.clipPath = ''; cv.remove(); c.classList.remove('peeling'); setTimeout(() => c.classList.remove('peel-hide'), 120); top.classList.remove('pl-top'); under.classList.remove('pl-under'); }
   }
   requestAnimationFrame(frame);
 }
