@@ -39,23 +39,32 @@ html,body{margin:0;padding:0;background:#fff;}
   function crns() {
     var t = [location.pathname, document.referrer];
     try { t.push(top.location.pathname, top.document.title); var n = top.document.querySelector('.d2l-navigation-s-title-container, .d2l-navigation-s-link'); if (n) t.push(n.textContent); } catch (e) {}
-    var out = []; t.join(' ').replace(/(^|[^0-9])(\d{5})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
+    var out = []; t.join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (out.indexOf(d) < 0) out.push(d); return m; }); return out;
+  }
+  /* 2026-12-10 (Daniel: the CRN isn't in the URL or anywhere visible in the new D2L): also ask D2L for this course's
+     offering code and name (read only, the student's own session), which carry the CRN. */
+  function crnsAll() {
+    var ids = crns(), ou = orgUnit(); if (!ou || !window.fetch) return Promise.resolve(ids);
+    var to = new Promise(function (r) { setTimeout(function () { r(null); }, 3000); });
+    var get = fetch('/d2l/api/lp/1.30/courses/' + ou, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.race([get, to]).then(function (c) {
+      if (c) [c.Code, c.Name, c.Path].join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (ids.indexOf(d) < 0) ids.push(d); return m; });
+      return ids; });
   }
   var SECTION_CAMPUS = '';   // the section's campus from its CRN (events pages start on it; 2026-12-09)
   function resolve() {
     if (!CAMPUS) {
       if (!/^events\//.test(p)) return Promise.resolve({ url: url, all: url });
-      var ids0 = crns();
-      return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+      return crnsAll().then(function (ids0) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
         var hit = (d.sections || []).filter(function (x) { return ids0.indexOf(String(x.crn)) >= 0 && x.campus; })[0]; SECTION_CAMPUS = hit ? hit.campus : '';
         return { url: url, all: url };
-      });
+      }); });
     }
-    var code = CAMPUS[1], ids = crns();
-    return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+    var code = CAMPUS[1];
+    return crnsAll().then(function (ids) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
       var hit = (d.sections || []).filter(function (x) { return ids.indexOf(String(x.crn)) >= 0 && x.campus; })[0];
       return { url: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/'), all: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/all/') };
-    });
+    }); });
   }
   function fallback() {
     msg.innerHTML = 'This page didn’t load here. <br><a target="_blank" rel="noopener">Open it in a new tab</a>';
