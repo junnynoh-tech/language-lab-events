@@ -815,7 +815,7 @@ function applyView() {
   const list = VIEW === 'list' && LIST.length;
   m.hidden = !list; if (list) m.innerHTML = monthsHTML();
   $('carousel').hidden = !!list; $('rail-wrap').hidden = !!list || COMPACT || LIST.length < 2;
-  if (COMPACT && ALL_LINK && !$('alllink')) $('carousel').insertAdjacentHTML('afterend', `<p class="alllink" id="alllink"><a class="btn" href="${esc(ALL_LINK)}" target="_blank" rel="noopener">See all events</a></p>`);
+  if (COMPACT && ALL_LINK && !$('alllink')) $('carousel').insertAdjacentHTML('afterend', `<p class="alllink" id="alllink"><a class="btn secondary" href="${esc(ALL_LINK)}" target="_blank" rel="noopener">See all events</a></p>`);
   document.querySelectorAll('.slide .flyer').forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.title = 'Tap to spin through the flyers · hold to preview'; });
   postHeight();
 }
