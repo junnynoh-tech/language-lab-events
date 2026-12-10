@@ -387,6 +387,24 @@ footer { padding-top: 0; font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) { .flipcard .faces { transition: none; } .peel { transition: none; } }
 @media print { .flipcard .faces { transform: none !important; } .flipcard .back { position: static; transform: none; } .flipcard .face { backface-visibility: visible; } }
 .slide .info.flipcard { overflow: hidden !important; }
+
+/* back of the card, compact (2026-12-09, Daniel: no scrolling; attribution beside the record) */
+.flipcard .back { gap: 8px; padding: 14px 18px 16px; }
+.flipcard .back .backhead b { font-size: 1rem; } .flipcard .back .backhead span { font-size: .74rem; }
+.flipcard .back .tt-slot { justify-self: stretch; width: 100%; }
+.flipcard .back .tt { width: 100% !important; display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 6px; align-items: center; justify-items: start; }
+.flipcard .back .tt svg { width: 104px !important; grid-row: 1 / span 2; grid-column: 1; }
+.flipcard .back .tt-play { grid-column: 2; align-self: end; min-height: 34px; padding: 0 12px; }
+.flipcard .back .tt-play .lbl { font-size: .8rem; }
+.flipcard .back .tt-credit { grid-column: 2; align-self: start; max-width: none !important; text-align: left; font-size: .68rem; line-height: 1.35; }
+.flipcard .back .ec { padding: 7px 10px; font-size: .84rem; gap: 8px; line-height: 1.4; }
+.flipcard .back details.mp summary { padding: 7px 10px; min-height: 0; font-size: .9rem; line-height: 1.35; }
+.flipcard .back details.mp .body { padding: 0 10px 8px; font-size: .85rem; } .flipcard .back details.mp .body ol { margin: 4px 0; padding-left: 18px; }
+.flipcard .back .summary { font-size: .88rem; line-height: 1.45; }
+.flipcard .back .actions { margin-top: auto; gap: 6px; padding-right: 56px; } .flipcard .back .actions .btn { min-height: 34px; padding: 0 12px; font-size: .84rem; }
+
+/* both sides share one grid cell: the card is as tall as its taller side, so neither side scrolls */
+.flipcard .faces { display: grid; } .flipcard .face { grid-area: 1 / 1; } .flipcard .back { position: relative; inset: auto; overflow: visible; }
 </style>
 </head>
 <body>
