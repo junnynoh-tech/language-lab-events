@@ -43,26 +43,35 @@ html,body{margin:0;padding:0;background:#fff;}
   }
   /* 2026-12-10 (Daniel: the CRN isn't in the URL or anywhere visible in the new D2L): also ask D2L for this course's
      offering code and name (read only, the student's own session), which carry the CRN. */
+  /* the section that matches (2026-12-10, Daniel: 2930 showed Dahlonega): course numbers (1001, 1002…) are never CRNs;
+     the offering code's numbers come first; on a course page only that course's sections count */
+  function pick(sections, ids, course) {
+    var nums = {}, LANGS = /^(span|fren|ital|grmn|port|chin|japn|kren|arab|russ)/;   // only language course numbers (MUSC 2930 is a course, CRN 2930 a SPAN section)
+    if (course) nums[course.replace(/\D/g, '')] = 1; else sections.forEach(function (x) { if (LANGS.test(x.course || '')) nums[String(x.course).replace(/\D/g, '')] = 1; });
+    for (var i = 0; i < ids.length; i++) { if (nums[ids[i]]) continue;
+      var h = sections.filter(function (x) { return String(x.crn) === ids[i] && x.campus && (!course || x.course === course); })[0]; if (h) return h; }
+    return null;
+  }
   function crnsAll() {
     var ids = crns(), ou = orgUnit(); if (!ou || !window.fetch) return Promise.resolve(ids);
     var to = new Promise(function (r) { setTimeout(function () { r(null); }, 3000); });
     var get = fetch('/d2l/api/lp/1.30/courses/' + ou, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return Promise.race([get, to]).then(function (c) {
-      if (c) [c.Code, c.Name, c.Path].join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (ids.indexOf(d) < 0) ids.push(d); return m; });
-      return ids; });
+      var first = []; if (c) [c.Code, c.Name, c.Path].join(' ').replace(/(^|[^0-9])(\d{4,6})(?![0-9])/g, function (m, a, d) { if (first.indexOf(d) < 0) first.push(d); return m; });
+      return first.concat(ids.filter(function (d) { return first.indexOf(d) < 0; })); });
   }
   var SECTION_CAMPUS = '';   // the section's campus from its CRN (events pages start on it; 2026-12-09)
   function resolve() {
     if (!CAMPUS) {
       if (!/^events\//.test(p)) return Promise.resolve({ url: url, all: url });
       return crnsAll().then(function (ids0) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
-        var hit = (d.sections || []).filter(function (x) { return ids0.indexOf(String(x.crn)) >= 0 && x.campus; })[0]; SECTION_CAMPUS = hit ? hit.campus : '';
+        var hit = pick(d.sections || [], ids0, ''); SECTION_CAMPUS = hit ? hit.campus : '';
         return { url: url, all: url };
       }); });
     }
     var code = CAMPUS[1];
     return crnsAll().then(function (ids) { return fetch(BASE.replace(/instructions\/$/, 'labs/shared/lab-due-dates.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
-      var hit = (d.sections || []).filter(function (x) { return ids.indexOf(String(x.crn)) >= 0 && x.campus; })[0];
+      var hit = pick(d.sections || [], ids, code);
       return { url: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/' + (hit ? hit.campus : 'all') + '/'), all: url.replace('/' + code + '/' + CAMPUS[2] + '/', '/' + code + '/all/') };
     }); });
   }
