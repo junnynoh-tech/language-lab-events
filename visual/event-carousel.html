@@ -359,6 +359,34 @@ footer { padding-top: 0; font-size: .8rem; }
   .mobile-nav .nav { width: 40px; height: 40px; }
   .rail li { flex-basis: 170px; }
 }
+
+/* flip card */
+.flipcard { position: relative; perspective: 1600px; padding: 0 !important; display: block !important; }
+.flipcard .faces { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,.7,.2,1); }
+.flipcard.flipped .faces { transform: rotateY(180deg); }
+.flipcard .face { position: relative; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 9px; min-height: 100%; background: var(--surface); }
+.flipcard .back { position: absolute; inset: 0; transform: rotateY(180deg); overflow-y: auto; }
+.flipcard:not(.flipped) .back, .flipcard.flipped .front { pointer-events: none; }
+.summary.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; } .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font: 700 .78rem var(--sans); background: var(--raised); border: 1px solid var(--border); color: var(--ink); }
+.pill.ec { background: color-mix(in srgb, #1E6B45 14%, var(--surface)); border-color: color-mix(in srgb, #1E6B45 40%, transparent); color: var(--ink); }
+.pill.mp { background: color-mix(in srgb, var(--a, var(--navy)) 12%, var(--surface)); border-color: color-mix(in srgb, var(--a, var(--navy)) 40%, transparent); }
+.pill.pz { background: color-mix(in srgb, #B8952A 18%, var(--surface)); border-color: color-mix(in srgb, #B8952A 45%, transparent); }
+.pill.lang { background: color-mix(in srgb, #1A3A6B 10%, var(--surface)); border-color: color-mix(in srgb, #1A3A6B 30%, transparent); } .pill.club::before { content: "★"; font-size: .8em; color: var(--muted); }
+.backhead { margin: 0 34px 2px 0; display: grid; gap: 1px; } .backhead b { font: 700 1.1rem var(--serif); } .backhead span { font-size: .8rem; color: var(--muted); text-transform: capitalize; }
+.flipcard .back .tt-slot { justify-self: start; } .flipcard .back .tt, .flipcard .back .tt svg { width: 150px; }
+/* the peeling corner */
+.peel { position: absolute; right: 0; bottom: 0; width: var(--curl, 34px); height: var(--curl, 34px); border: 0; padding: 0; cursor: pointer; background: none; z-index: 3; transition: width .18s, height .18s; }
+.peel::before { content: ""; position: absolute; inset: 0; border-radius: 0 0 13px 0;
+  background: linear-gradient(315deg, var(--bg) 0 48%, rgba(0,0,0,.18) 49%, #dfe3e8 51%, #f7f8fa 72%, #ffffff 100%);
+  box-shadow: -3px -3px 8px rgba(0,0,0,.12); clip-path: polygon(100% 0, 100% 100%, 0 100%); transform: scaleX(-1) scaleY(-1); transform-origin: center; }
+.peel::before { clip-path: polygon(0 0, 100% 0, 0 100%); transform: none; background: linear-gradient(135deg, #fbfcfd 0%, #e6e9ee 46%, rgba(0,0,0,.16) 50%, transparent 51%); border-radius: 0; }
+.peel span { position: absolute; right: 6px; bottom: 5px; font: 800 .66rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: opacity .2s; }
+.flipcard.near .peel span { color: var(--ink); } .peel:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+:root[data-mode="dark"] .peel::before, :root.dark .peel::before { background: linear-gradient(135deg, #3a404b 0%, #2a2f38 46%, rgba(0,0,0,.35) 50%, transparent 51%); }
+@media (prefers-reduced-motion: reduce) { .flipcard .faces { transition: none; } .peel { transition: none; } }
+@media print { .flipcard .faces { transform: none !important; } .flipcard .back { position: static; transform: none; } .flipcard .face { backface-visibility: visible; } }
+.slide .info.flipcard { overflow: hidden !important; }
 </style>
 </head>
 <body>
@@ -733,8 +761,6 @@ function slideHTML(e, i) {
     ['Campus', `<span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span>`],
     e.entry?.url && e.entry.deadline ? ['Enter by', esc(byWhen(e.entry.deadline, e.entry.deadline_time))] : null,
     e.mini_project?.due ? ['Turn in by', esc(byWhen(e.mini_project.due, e.mini_project.due_time))] : null,
-    e.languages?.length ? ['Languages', esc(e.languages.join(', '))] : null,
-    e.partners?.length ? ['With', esc(e.partners.join(', '))] : null,
   ].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const badges = [e.prizes?.length || e.prizes_note ? '<span class="badge">🏆 Prizes</span>' : '', e.rubric ? '<span class="badge">Judged competition</span>' : ''].join('');
   const ec = e.extra_credit?.offered ? `<div class="ec"><b>✓ Extra credit</b><span>${esc(e.extra_credit.note || '')}</span></div>` : '';
@@ -751,26 +777,38 @@ function slideHTML(e, i) {
   const T = THEMES?.themes?.[themeOf(e)], tv = T ? ` style="--acc:${esc(T.text)};--acc-d:${esc(T.textDark || T.text)};--acc-bg:${esc(T.accent)}"` : '';
   return `<article class="slide${i === idx ? '' : ' is-hidden'}"${tv} id="ev-${esc(e.id)}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${LIST.length}: ${esc(e.title)}">
     ${(() => { const th = themeOf(e); return th ? `<div class="flyer themed" style="--panel:${esc(THEMES.themes[th].panel || '#1A3A6B')}"><div class="deco" aria-hidden="true">${themeSVG(th, 'xMidYMax')}</div>` : '<div class="flyer">'; })()}<div class="fbox" data-flyer="${i}">${placeholder(e)}</div></div>
-    <div class="info">
+    <div class="info flipcard" data-flip="${i}">
+     <div class="faces">
+      <div class="face front">
       <div class="toprow">
         <div class="tile" aria-hidden="true"><div class="m">${d.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dd">${d.getDate()}</div><div class="w">${d.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
         <div>
           <span class="status ${w.cls}">${i === 0 && w.cls !== 'now' ? 'Next up · ' : ''}${w.txt}</span>
           <h2>${esc(e.title)}</h2>
           ${e.title_alt ? `<p class="alt" lang="${esc(e.title_alt_lang || '')}">${esc(e.title_alt)}</p>` : ''}
-          ${badges ? `<div class="badges">${badges}</div>` : ''}
         </div>
       </div>
       <dl class="facts">${facts}</dl>
-      <div class="desc-row"><div>${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}</div>${trackOf(e) ? '<div class="tt-slot no-print"></div>' : ''}</div>
-      ${e.details ? `<p class="summary">${esc(e.details)}</p>` : ''}
-      ${ec}${mp}
+      ${e.summary ? `<p class="summary clamp">${esc(e.summary)}</p>` : ''}
+      ${pillsHTML(e)}
       <div class="actions no-print">
-        ${more}${entry}
+        ${more}
         <button class="btn ${hasMore ? 'secondary' : 'primary'}" type="button" data-ics="${i}">Add to my calendar</button>
-        <a class="btn secondary" data-open hidden target="_blank" rel="noopener">Open flyer</a>
-        ${link}
       </div>
+      </div>
+      <div class="face back" aria-hidden="true">
+        <p class="backhead"><b>${esc(e.title)}</b><span>${esc(backLabel(e))}</span></p>
+        ${trackOf(e) ? '<div class="tt-slot no-print"></div>' : ''}
+        ${e.details ? `<p class="summary">${esc(e.details)}</p>` : ''}
+        ${ec}${mp}
+        <div class="actions no-print">
+          ${entry}
+          <a class="btn secondary" data-open hidden target="_blank" rel="noopener">Open flyer</a>
+          ${link}
+        </div>
+      </div>
+     </div>
+     <button class="peel no-print" type="button" data-flipgo="${i}" aria-expanded="false" aria-label="More about this event: ${esc(backLabel(e))}" data-more="More about this event: ${esc(backLabel(e))}"><span>More</span></button>
     </div>
   </article>`;
 }
@@ -805,6 +843,7 @@ function render() {
 function go(i, announce = true) {
   if (!LIST.length) return;
   idx = Math.max(0, Math.min(LIST.length - 1, i));
+  document.querySelectorAll('.flipcard.flipped').forEach(c => flip(+c.dataset.flip, false));
   ttShow(LIST[idx]);
   document.querySelectorAll('.slide').forEach((s, k) => s.classList.toggle('is-hidden', k !== idx));
   document.querySelectorAll('#rail button').forEach((b, k) => b.setAttribute('aria-current', k === idx));
@@ -878,6 +917,35 @@ function demoEvents(D) {
   setTimeout(() => { const h = document.querySelector('.mast h1'); if (h && !h.querySelector('.demo-tag')) h.insertAdjacentHTML('beforeend', ' <span class="demo-tag">Demo · sample dates</span>'); }, 0);
   return out;
 }
+
+/* flip card (2026-12-09, Daniel): the front is the overview with pills (extra credit, mini-project, prizes, languages,
+   clubs); the back holds the record player, the full extra-credit note, mini-project steps, entry and links. The corner
+   peels back as the mouse comes near it; click (or tap) to flip, and flip back from the back's corner. */
+function pillsHTML(e) {
+  const P = [];
+  if (e.extra_credit?.offered) P.push('<span class="pill ec">✓ Extra credit</span>');
+  if (e.mini_project?.title) P.push('<span class="pill mp">Mini-project</span>');
+  if (e.prizes?.length || e.prizes_note) P.push('<span class="pill pz">🏆 Prizes</span>');
+  if (e.rubric) P.push('<span class="pill pz">Judged</span>');
+  (e.languages || []).forEach(l => P.push(`<span class="pill lang">${esc(l)}</span>`));
+  [...(e.partners || []), ...((e.hosts || []).filter(h => !/language lab/i.test(h)))].forEach(c => P.push(`<span class="pill club">${esc(c)}</span>`));
+  return P.length ? `<div class="pills">${P.join('')}</div>` : '';
+}
+function backLabel(e) {
+  return [trackOf(e) ? 'music' : '', e.extra_credit?.offered ? 'extra credit' : '', e.mini_project?.title ? 'mini-project' : '', e.entry?.url ? 'how to enter' : '', 'flyer'].filter(Boolean).join(' · ');
+}
+function flip(i, on) {
+  const c = document.querySelector(`.slide [data-flip="${i}"]`); if (!c) return;
+  const f = on == null ? !c.classList.contains('flipped') : on; c.classList.toggle('flipped', f);
+  c.querySelector('.front').setAttribute('aria-hidden', String(f)); c.querySelector('.back').setAttribute('aria-hidden', String(!f));
+  const pe = c.querySelector('.peel'); if (pe) { pe.setAttribute('aria-expanded', String(f)); pe.setAttribute('aria-label', f ? 'Back to the overview' : pe.dataset.more); pe.querySelector('span').textContent = f ? 'Back' : 'More'; }
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-flipgo]'); if (b) { ev.preventDefault(); flip(+b.dataset.flipgo); } });
+document.addEventListener('mousemove', ev => {   // the corner curls up as the mouse comes near it (within ~140px)
+  const c = ev.target.closest && ev.target.closest('.flipcard'); document.querySelectorAll('.flipcard.near').forEach(x => { if (x !== c) { x.classList.remove('near'); x.style.removeProperty('--curl'); } });
+  if (!c) return; const r = c.getBoundingClientRect(), d = Math.hypot(r.right - ev.clientX, r.bottom - ev.clientY), k = Math.max(0, Math.min(1, 1 - (d - 30) / 140));
+  c.classList.toggle('near', k > 0); c.style.setProperty('--curl', (34 + k * 46).toFixed(1) + 'px');
+}, { passive: true });
 const _render = render; render = function () { _render(); applyView(); };
 /* campus themes + curtain (2026-12-09, Daniel: "different color themes with a curtain ... so that they know there is a shift"):
    the masthead and accents take the campus's color; changing campus closes a curtain in the new color with its name,
