@@ -873,6 +873,15 @@ def where_you_record(v):
     return ("You can record at home or in the Language Lab (see <a href=\"#inlab\" data-goto=\"inlab\">Record in the Lab</a>)." if v.get("inlab")
             else "You record every lab on your own computer (Chrome on a laptop or desktop), somewhere quiet.")
 
+def task_due(L, v):
+    """Lab tasks row (Language Lab Info). FREN 1002 (talk_dropbox, 2026-12-11, Daniel: the due times in the tasks follow the
+    console): each deadline with its date and time from the Semester plan, the workshop's and the conversation's."""
+    if not C.get("talk_dropbox"): return "Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"
+    wd = L.get("workshop_date") if not v.get("no_workshop") else None
+    if L.get("review"): return f"Workshop due {due(dict(L, date=wd or L['date']), v)}" if (wd or L["date"]) else "Due date in D2L"
+    out = ([f"Workshop due {due(dict(L, date=wd), v)}"] if wd else []) + ([f"TalkAbroad due {due(L, v)}"] if L["date"] else [])
+    return " · ".join(out) or "Due date in D2L"
+
 def tutoring_line(v):
     """WCONLINE tutoring (help with a lab, practice). Separate from the lab session service (inlab)."""
     if not v.get("tutoring"): return ""
@@ -1225,8 +1234,8 @@ def folder_page(v):
 {conflict_note(v)}<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in req_parts) + "</ul>"
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
 <p class="labstate" aria-hidden="false"></p>
-<h3>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h3>
-<p class="meta"><b>{"Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
+<h3>Lab {L["n"]}: <span lang="{C.get("locale", "es")}">{e(L["title"])}</span></h3>
+<p class="meta"><b>{task_due(L, v)}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
 {quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>{"TalkAbroad" if C.get("platform") == "talkabroad" else "Bongo"}:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
     rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
