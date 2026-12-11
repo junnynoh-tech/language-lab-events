@@ -168,6 +168,10 @@ html,body{margin:0;padding:0;background:#fff;}
     var P = null; try { if (window.parent !== window) P = window.parent.document; } catch (e) { P = null; }
     if (!P || html.indexOf('data-d2l-ql') < 0) return html;
     var Q = {}; Array.prototype.forEach.call(P.querySelectorAll('a[id^="ql-"]'), function (a) { var h = a.getAttribute('href'); if (h) Q[a.id.slice(3)] = a.href.indexOf('{orgUnitId}') >= 0 || h.indexOf('{orgUnitId}') >= 0 ? a.href.split('{orgUnitId}').join(ou).split('%7BorgUnitId%7D').join(ou) : a.href; });
+    // quicklinks put in by hand with D2L's Insert Quicklink (2026-12-11, Daniel): no id, so a content quicklink fills the
+    // Language Lab Info button and a quiz quicklink the Guidelines Quiz button (an id-ed one wins)
+    Array.prototype.forEach.call(P.querySelectorAll('a[href*="quickLink.d2l"]:not([id^="ql-"])'), function (a) { var h = a.getAttribute('href') || '', m = /[?&](?:amp;)?type=([a-z]+)/i.exec(h), k = m && ({ content: 'lli', quiz: 'gq' })[m[1].toLowerCase()];
+      if (k && !Q[k]) Q[k] = a.href.indexOf('{orgUnitId}') >= 0 || h.indexOf('{orgUnitId}') >= 0 ? a.href.split('{orgUnitId}').join(ou).split('%7BorgUnitId%7D').join(ou) : a.href; });
     if (!Object.keys(Q).length) return html;
     var doc = new DOMParser().parseFromString(html, 'text/html');
     Array.prototype.forEach.call(doc.querySelectorAll('[data-d2l-ql]'), function (a) { var k = a.getAttribute('data-d2l-ql'); if (Q[k]) { a.setAttribute('href', Q[k].indexOf(location.origin + '/d2l/') === 0 ? Q[k].slice(location.origin.length) : Q[k]); a.removeAttribute('data-d2l-topic'); } });

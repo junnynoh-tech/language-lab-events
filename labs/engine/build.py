@@ -1270,7 +1270,8 @@ def quiz_page(L, v):
 # the Manage Files folder of each section type (for finding its own Language Lab Info item; 2026-12-08)
 LLI_FOLDER = {"span1001": {"inperson": "labs-regular-inperson", "online": "labs-regular-online", "summer": "labs-summer"},
               "span1002": {"inperson": "labs-regular-inperson", "online": "labs-regular-online", "summer": "labs-summer", "stone": "labs-regular-inperson-stone"},
-              "fren1001": {"inperson": "fren1001-regular", "online": "fren1001-regular", "summer": "fren1001-summer", "full": "fren1001-full"}}
+              "fren1001": {"inperson": "fren1001-regular", "online": "fren1001-regular", "summer": "fren1001-summer", "full": "fren1001-full"},
+              "fren1002": {"inperson": "labs-regular-inperson", "online": "labs-regular-online", "summer": "labs-summer"}}   # 2026-12-11
 
 
 def announcement_page(v, buttons=True):
