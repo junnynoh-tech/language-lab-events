@@ -317,7 +317,7 @@
       "id": "2027-11-10-matcha-more"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "dah",
       "title": "Tabling at Founders Day",
       "date": "2027-01-13",
@@ -331,12 +331,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "dah-draft-1",
+      "key": "dah-1",
       "id": "2027-01-13-tabling-at-founders-day",
       "theme": "founders-day"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "dah",
       "title": "Lingo Café and Early Chinese Lunar New Year",
       "date": "2027-01-25",
@@ -350,12 +350,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "dah-draft-2",
+      "key": "dah-2",
       "id": "2027-01-25-lingo-cafe-and-early-chinese-lunar-new-year",
       "theme": "lunar-new-year"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "dah",
       "title": "Lingo Café sponsored by the Korean Club",
       "date": "2027-02-22",
@@ -369,12 +369,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "dah-draft-3",
+      "key": "dah-3",
       "id": "2027-02-22-lingo-cafe-sponsored-by-the-korean-club",
       "theme": "korean-club"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "dah",
       "title": "Lingo Café sponsored by the Arabic Club",
       "date": "2027-03-31",
@@ -388,12 +388,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "dah-draft-4",
+      "key": "dah-4",
       "id": "2027-03-31-lingo-cafe-sponsored-by-the-arabic-club",
       "theme": "arabic-club"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "dah",
       "title": "Lingo Café sponsored by the Russian Club.",
       "date": "2027-04-26",
@@ -407,12 +407,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "dah-draft-5",
+      "key": "dah-5",
       "id": "2027-04-26-lingo-cafe-sponsored-by-the-russian-club",
       "theme": "russian-club"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "gvl",
       "title": "Lingo Café and Activities sponsored by ALPFA",
       "date": "2027-01-27",
@@ -426,12 +426,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "gvl-draft-1",
+      "key": "gvl-8",
       "id": "2027-01-27-lingo-cafe-and-activities-sponsored-by-alpfa",
       "theme": "alpfa"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "gvl",
       "title": "Lingo Café and Focus on the Francophone World",
       "date": "2027-02-24",
@@ -445,12 +445,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "gvl-draft-2",
+      "key": "gvl-9",
       "id": "2027-02-24-lingo-cafe-and-focus-on-the-francophone-world",
       "theme": "francophone"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "gvl",
       "title": "Lingo Café and Tea Around the World",
       "date": "2027-03-31",
@@ -464,12 +464,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "gvl-draft-3",
+      "key": "gvl-10",
       "id": "2027-03-31-lingo-cafe-and-tea-around-the-world",
       "theme": "tea-around-world"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "gvl",
       "title": "Lingo Café and Focus on Asian Pacific Heritage Month",
       "date": "2027-04-28",
@@ -483,12 +483,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "gvl-draft-4",
+      "key": "gvl-11",
       "id": "2027-04-28-lingo-cafe-and-focus-on-asian-pacific-heritage-month",
       "theme": "aapi-heritage"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "ocn",
       "title": "Tabling at Nighthawks Fest",
       "date": "2027-01-20",
@@ -502,12 +502,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "ocn-draft-1",
+      "key": "ocn-1",
       "id": "2027-01-20-tabling-at-nighthawks-fest",
       "theme": "nighthawks-fest"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "ocn",
       "title": "CharLab Celebrates Black History Month",
       "date": "2027-02-15",
@@ -521,12 +521,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "ocn-draft-2",
+      "key": "ocn-2",
       "id": "2027-02-15-charlab-celebrates-black-history-month",
       "theme": "black-history"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "ocn",
       "title": "CharLab Celebrates Carnaval",
       "date": "2027-03-15",
@@ -540,12 +540,12 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "ocn-draft-3",
+      "key": "ocn-3",
       "id": "2027-03-15-charlab-celebrates-carnaval",
       "theme": "carnaval"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "ocn",
       "title": "Celebrates Earth Day",
       "date": "2027-04-19",
@@ -559,15 +559,15 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "ocn-draft-4",
+      "key": "ocn-4",
       "id": "2027-04-19-celebrates-earth-day",
       "theme": "earth-day"
     },
     {
-      "status": "draft",
+      "status": "published",
       "campus": "cmg",
       "title": "Bilingual Poetry Event",
-      "date": "",
+      "date": "2027-04-01",
       "start": "",
       "end": "",
       "location": "Cumming Campus",
@@ -578,9 +578,10 @@
       "hosts": [
         "UNG Language Lab"
       ],
-      "key": "cmg-draft-1",
+      "key": "cmg-1",
       "id": "bilingual-poetry-event",
-      "theme": "bilingual-poetry"
+      "theme": "bilingual-poetry",
+      "day_tba": true
     }
   ],
   "library": 1
