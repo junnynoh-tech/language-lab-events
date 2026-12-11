@@ -315,6 +315,258 @@
       "flyer_pick": "matcha-more.json",
       "key": "gvl-2",
       "id": "2027-11-10-matcha-more"
+    },
+    {
+      "status": "draft",
+      "campus": "dah",
+      "title": "Tabling at Founders Day",
+      "date": "2027-01-13",
+      "start": "14:00",
+      "end": "17:00",
+      "location": "HOAG",
+      "summary": "Informational/Outreach Tabling event at university-wide Founders Day event.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "dah-draft-1",
+      "id": "2027-01-13-tabling-at-founders-day"
+    },
+    {
+      "status": "draft",
+      "campus": "dah",
+      "title": "Lingo Café and Early Chinese Lunar New Year",
+      "date": "2027-01-25",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Dunlap, 317",
+      "summary": "Coffee hour and conversation and culture event sponsored by the Asian Student Association.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "dah-draft-2",
+      "id": "2027-01-25-lingo-cafe-and-early-chinese-lunar-new-year"
+    },
+    {
+      "status": "draft",
+      "campus": "dah",
+      "title": "Lingo Café sponsored by the Korean Club",
+      "date": "2027-02-22",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Dunlap, 317",
+      "summary": "Coffee hour and conversation and culture event sponsored by the Korean Club.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "dah-draft-3",
+      "id": "2027-02-22-lingo-cafe-sponsored-by-the-korean-club"
+    },
+    {
+      "status": "draft",
+      "campus": "dah",
+      "title": "Lingo Café sponsored by the Arabic Club",
+      "date": "2027-03-31",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Dunlap, 317",
+      "summary": "Coffee hour and conversation and culture event sponsored by the Arabic Club.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "dah-draft-4",
+      "id": "2027-03-31-lingo-cafe-sponsored-by-the-arabic-club"
+    },
+    {
+      "status": "draft",
+      "campus": "dah",
+      "title": "Lingo Café sponsored by the Russian Club.",
+      "date": "2027-04-26",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Dunlap, 317",
+      "summary": "Coffee hour and conversation and culture event sponsored by the Russian Club.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "dah-draft-5",
+      "id": "2027-04-26-lingo-cafe-sponsored-by-the-russian-club"
+    },
+    {
+      "status": "draft",
+      "campus": "gvl",
+      "title": "Lingo Café and Activities sponsored by ALPFA",
+      "date": "2027-01-27",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Nesbitt, 4201",
+      "summary": "Coffee hour and activities sponsored by ALPFA",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "gvl-draft-1",
+      "id": "2027-01-27-lingo-cafe-and-activities-sponsored-by-alpfa"
+    },
+    {
+      "status": "draft",
+      "campus": "gvl",
+      "title": "Lingo Café and Focus on the Francophone World",
+      "date": "2027-02-24",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Nesbitt, 4201",
+      "summary": "Coffee hour and conversation and culture event sponsored by the International Student Association.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "gvl-draft-2",
+      "id": "2027-02-24-lingo-cafe-and-focus-on-the-francophone-world"
+    },
+    {
+      "status": "draft",
+      "campus": "gvl",
+      "title": "Lingo Café and Tea Around the World",
+      "date": "2027-03-31",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Nesbitt, 4201",
+      "summary": "Tea hour and conversation and culture event sponsored by the International Student Association.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "gvl-draft-3",
+      "id": "2027-03-31-lingo-cafe-and-tea-around-the-world"
+    },
+    {
+      "status": "draft",
+      "campus": "gvl",
+      "title": "Lingo Café and Focus on Asian Pacific Heritage Month",
+      "date": "2027-04-28",
+      "start": "12:00",
+      "end": "13:00",
+      "location": "Nesbitt, 4201",
+      "summary": "Coffee hour and conversation and culture event sponsored by the Asian Student Association.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "gvl-draft-4",
+      "id": "2027-04-28-lingo-cafe-and-focus-on-asian-pacific-heritage-month"
+    },
+    {
+      "status": "draft",
+      "campus": "ocn",
+      "title": "Tabling at Nighthawks Fest",
+      "date": "2027-01-20",
+      "start": "11:00",
+      "end": "13:00",
+      "location": "Oconee Campus",
+      "summary": "Informational/Outreach Tabling at campus-wide Nighthawks Fest event.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "ocn-draft-1",
+      "id": "2027-01-20-tabling-at-nighthawks-fest"
+    },
+    {
+      "status": "draft",
+      "campus": "ocn",
+      "title": "CharLab Celebrates Black History Month",
+      "date": "2027-02-15",
+      "start": "",
+      "end": "",
+      "location": "Oconee Campus",
+      "summary": "Week of February 15 - 19, 2027. Conversation and culture event to celebrate Afro-Latino culture",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "ocn-draft-2",
+      "id": "2027-02-15-charlab-celebrates-black-history-month"
+    },
+    {
+      "status": "draft",
+      "campus": "ocn",
+      "title": "CharLab Celebrates Carnaval",
+      "date": "2027-03-15",
+      "start": "",
+      "end": "",
+      "location": "Oconee Campus",
+      "summary": "Week of March 15 - 26, 2027. Conversation and culture event to celebrate Carnaval.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "ocn-draft-3",
+      "id": "2027-03-15-charlab-celebrates-carnaval"
+    },
+    {
+      "status": "draft",
+      "campus": "ocn",
+      "title": "Celebrates Earth Day",
+      "date": "2027-04-19",
+      "start": "",
+      "end": "",
+      "location": "Oconee Campus",
+      "summary": "Week of April 19 - 23, 2027. Conversation and culture event to celebrate Earth Day.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "ocn-draft-4",
+      "id": "2027-04-19-celebrates-earth-day"
+    },
+    {
+      "status": "draft",
+      "campus": "cmg",
+      "title": "Bilingual Poetry Event",
+      "date": "",
+      "start": "",
+      "end": "",
+      "location": "Cumming Campus",
+      "summary": "Bilingual Poetry Event in celebration of National Poetry Month. Date and Time TBA.",
+      "languages": [
+        "All languages"
+      ],
+      "hosts": [
+        "UNG Language Lab"
+      ],
+      "key": "cmg-draft-1",
+      "id": "bilingual-poetry-event"
     }
   ],
   "library": 1
