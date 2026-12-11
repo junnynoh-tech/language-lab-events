@@ -846,11 +846,13 @@ def trouble_blocks(v, L=None):
     return "\n".join([f'<div class="subtabs" role="tablist" aria-label="Kind of lab">{nav}</div>{panels}', quiz,
                       still + '<p>Addresses and what to include are in <a href="#contact" data-goto="contact">Contact</a>.</p></div>'])
 
-def inlab_tab(context="lab", L=None):
+def inlab_tab(context="lab", L=None, v=None):
     """Recording Bongo in the Lab, for section types with "inlab" (regular in-person sections)."""
     rooms = ("<p>" + "<br>".join(f'{e(c["room"])} ({e(c["name"])})' for c in CAMPUSES) + f'<br>{e(CAMPUSES[0]["hours"])}</p>') if ALL() else f'<p>{e(CAMPUS["room"])} ({e(CAMPUS["name"])})<br>{e(CAMPUS["hours"])}</p>'
-    intro = ("You can record this lab at home or in the Language Lab." if context == "lab"
-             else "You can record your labs at home or in the Language Lab. In the Lab:")
+    cb = v is not None and v.get("combined")   # one wording for in-person and online (2026-12-11)
+    mid, on = (", optionally,", " if you're on campus") if cb else ("", "")
+    intro = (f"You can record this lab at home or{mid} in the Language Lab{on}." if context == "lab"
+             else f"You can record your labs at home or{mid} in the Language Lab{on}. In the Lab:")
     bring = "Bring your notecard" + (" and slides" if (L and L["mode"] == "Camera + Screen") or context != "lab" else "") + "."
     note = f"<p>{es(C['wconline_note'])}</p>" if C.get("wconline_note") else "<p>Sign up with your UNG student email.</p>"
     return f"""<div class="labpanel"><h2>Record in the Lab</h2>
@@ -866,6 +868,8 @@ def inlab_tab(context="lab", L=None):
 <h3>Where</h3>{rooms}</div>"""
 
 def where_you_record(v):
+    if v.get("combined"): return ("You record on your own computer (Chrome on a laptop or desktop), somewhere quiet. On campus? You can also record in the Language Lab "
+                                  "(optional; see <a href=\"#inlab\" data-goto=\"inlab\">Record in the Lab</a>).")
     return ("You can record at home or in the Language Lab (see <a href=\"#inlab\" data-goto=\"inlab\">Record in the Lab</a>)." if v.get("inlab")
             else "You record every lab on your own computer (Chrome on a laptop or desktop), somewhere quiet.")
 
@@ -891,7 +895,7 @@ def bongo_page(L, v):
     if L.get("talk") and not v.get("no_workshop") and not split_wk(v):
         tabs.insert(1, ("workshop", "Before you talk", "Workshop", workshop_tab(L, v), ""))
     if v.get("inlab"):
-        tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("lab", L), "lab"))
+        tabs.append(("inlab", "Optional" if v.get("combined") else "In person", "Record in the Lab", inlab_tab("lab", L, v), "lab"))
     return page(f"{C['course']} · Lab {L['n']} · {L['title']}", head("", L["n"]),
                 f'<span lang="es">{e(L["title"])}</span> · {"TalkAbroad conversation" if L.get("talk") and not L.get("review") and split_wk(v) else "Bongo assignment"}{VT(v)}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
 
@@ -1217,7 +1221,7 @@ def folder_page(v):
 <li>Then record the <b>Lab Bongo</b> assignment. Its instructions are inside Bongo.</li>
 </ol>
 <p style="margin:8px 0 0">{where_you_record(v)} Set up Spanish accents before your first quiz: see <a href="#quizzes" data-goto="quizzes">Quizzes &amp; accents</a>.</p>
-{"" if v.get("inlab") else tutoring_line(v)}</div>
+{"" if v.get("inlab") and not v.get("combined") else tutoring_line(v)}</div>
 {conflict_note(v)}<ul class="parts">""" + "".join(f'<li><a href="#{k}" data-goto="{k}"><b>{t}</b></a></li>' for k, t, d, _ in req_parts) + "</ul>"
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
 <p class="labstate" aria-hidden="false"></p>
@@ -1257,7 +1261,7 @@ def folder_page(v):
             ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v), ""),
             ("contact", "Help", "Contact", contact, "")])
     if v.get("inlab"):
-        tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("folder"), "lab"))
+        tabs.append(("inlab", "Optional" if v.get("combined") else "In person", "Record in the Lab", inlab_tab("folder", v=v), "lab"))
     if C.get("no_accents") and not any(len(x) > 5 and x[5] == "quizzes" for x in tabs): tabs = [x for x in tabs if x[0] != "quizzes"]
     return page(f"{C['course']} · Language Lab Info", head(""),
                 f"{e(C['course_name'])}{VT(v, 'sub')}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Language Lab Info sections") + FOLDER_JS, kb=True)
@@ -1296,7 +1300,7 @@ LLI_FOLDER = {"span1001": {"inperson": "labs-regular-inperson", "online": "labs-
 
 def announcement_page(v, buttons=True):
     first = v.labs[0]
-    tut = (f'<div class="labpanel" style="margin-top:14px"><h3 style="margin-top:0">Want to record in the Lab?</h3><p>It\'s optional. Lab computers are set up for Bongo, and a Lab assistant can help you practice.</p>'
+    tut = (f'<div class="labpanel" style="margin-top:14px"><h3 style="margin-top:0">Want to record in the Lab?</h3><p>It\'s optional{" for students on campus" if v.get("combined") else ""}. Lab computers are set up for Bongo, and a Lab assistant can help you practice.</p>'
            f'<p style="margin:0"><a class="btn gold" href="{CAMPUS["wconline"]}" target="_blank" rel="noopener">Book a lab time on WCONLINE</a></p></div>') if v.get("inlab") else booking_card(v)
     facts = (f'<li class="due"><b>Lab 0 due</b> {lab0_due(v, True)[4:]}</li>' if v.lab0 else '') + (f'<li class="due"><b>Lab 1 due</b> {due_long(first, v)}</li><li><b>All labs</b> {when_text(v)}</li>' if v.has_dates
              else (f'<li class="due"><b>All labs</b> {when_text(v)}</li>' if C.get("due_day_known") and v.due_day else '<li class="due"><b>Due dates</b> listed in D2L</li>')) + "<li><b>Late work</b> not accepted</li>"

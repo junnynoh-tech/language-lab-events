@@ -1013,7 +1013,7 @@
    "sub": "In-person sections",
    "due_key": "FREN1001_regular",
    "gq_link": "/d2l/le/content/{orgUnitId}/Home",
-   "tutoring": "in person",
+   "tutoring": "in person or online",
    "inlab": true,
    "key": "inperson",
    "combined": true
@@ -1023,8 +1023,8 @@
    "sub": "Online sections",
    "due_key": "FREN1001_regular",
    "gq_link": "/d2l/le/content/{orgUnitId}/Home",
-   "tutoring": "online",
-   "inlab": false,
+   "tutoring": "in person or online",
+   "inlab": true,
    "key": "online",
    "combined": true
   },
