@@ -1015,7 +1015,8 @@
    "gq_link": "/d2l/le/content/{orgUnitId}/Home",
    "tutoring": "in person",
    "inlab": true,
-   "key": "inperson"
+   "key": "inperson",
+   "combined": true
   },
   {
    "label": "Online",
@@ -1024,7 +1025,8 @@
    "gq_link": "/d2l/le/content/{orgUnitId}/Home",
    "tutoring": "online",
    "inlab": false,
-   "key": "online"
+   "key": "online",
+   "combined": true
   },
   {
    "label": "Summer",

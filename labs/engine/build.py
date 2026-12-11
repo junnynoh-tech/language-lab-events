@@ -77,6 +77,11 @@ def es(s):
 
 # ---------------- variants ----------------
 
+def VT(v, k="label"):
+    """' · <section type>' for page titles; empty when the course runs one lab for several section types
+    (variant "combined": true; FREN 1001 in person + online, 2026-12-11, Daniel). File names and keys don't change."""
+    return "" if v.get("combined") else f" · {e(v[k])}"
+
 class Variant(dict):
     """A section type. .labs are the course labs in this variant's order, each with
     its number n, its due date, and the variant's overrides applied."""
@@ -662,7 +667,7 @@ def talk_lab0(v):
 <div class="box"><h3>Set up your account (one time)</h3>{steps(l0["steps"])}</div>
 <div class="note"><b>Your labs unlock</b> when you pass the Guidelines Quiz.</div>"""
     tabs = [("assignment", "Lab 0", "Assignment", task, ""), ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v, {"n": 0}), "")]
-    return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"), f'{e(l0["title"])} · Lab page · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
+    return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"), f'{e(l0["title"])} · Lab page{VT(v)}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
 def assignment_tab(L, v):
     if L.get("talk") or L.get("review"): return talk_tab(L, v)
@@ -888,7 +893,7 @@ def bongo_page(L, v):
     if v.get("inlab"):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("lab", L), "lab"))
     return page(f"{C['course']} · Lab {L['n']} · {L['title']}", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · {"TalkAbroad conversation" if L.get("talk") and not L.get("review") and split_wk(v) else "Bongo assignment"} · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
+                f'<span lang="es">{e(L["title"])}</span> · {"TalkAbroad conversation" if L.get("talk") and not L.get("review") and split_wk(v) else "Bongo assignment"}{VT(v)}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
 
 def wk_page(L, v):
     """The lab's pre-conversation workshop on its own page (FREN 1002, 2026-12-11)."""
@@ -898,7 +903,7 @@ def wk_page(L, v):
     body = top + workshop_tab(L, v).replace("<h2>Workshop</h2>", "", 1) + f'<div class="note"><b>Next:</b> your TalkAbroad conversation is a separate item, <b>Lab {L["n"]}: TalkAbroad conversation</b>, with its own dropbox.</div>'
     tabs = [("workshop", f"Lab {L['n']}", "Workshop", body, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), "")]
     return page(f"{C['course']} · Lab {L['n']} Workshop · {L['title']}", head("", L["n"]),
-                f'<span lang="fr">{e(L["title"])}</span> · Workshop · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop sections"), num=str(L["n"]))
+                f'<span lang="fr">{e(L["title"])}</span> · Workshop{VT(v)}{CT()}', console(tabs, f"Lab {L['n']} workshop sections"), num=str(L["n"]))
 
 def walt_page(L, v):
     """FREN 1002 workshop alternative (2026-11-13, Daniel): the lab page's look and hero image, for students the Lab
@@ -932,7 +937,7 @@ def walt_page(L, v):
             ("submit", "Step 3", "Submit", submit, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), ""),
             ("help", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>" + '<div class="box">' + ul(H["help"]) + "</div>", "")]
     return page(f"{C['course']} · Lab {L['n']} · Workshop alternative", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
+                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative{VT(v)}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
 
 def walt_review_page(L, v):
     """FREN 1002 workshop alternative for a lab with a TalkAbroad conversation (2026-11-16, Daniel), in two parts so no
@@ -971,7 +976,7 @@ def walt_review_page(L, v):
             ("submit", "Step 3", "Submit", submit, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), ""),
             ("help", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>" + '<div class="box">' + ul(H["help"]) + "</div>", "")]
     return page(f"{C['course']} · Lab {L['n']} · Workshop alternative", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
+                f'<span lang="es">{e(L["title"])}</span> · Workshop alternative{VT(v)}{CT()}', console(tabs, f"Lab {L['n']} workshop alternative"), num=str(L["n"])).replace("</title>", '</title><meta name="robots" content="noindex">', 1)
 
 def lab0_page(v):
     """Lab 0: the Bongo setup check (Camera + Screen, PowerPoint slides). Ungraded; with the
@@ -1001,7 +1006,7 @@ def lab0_page(v):
     tabs = [("assignment", "Lab 0", "Assignment", task, ""),
             ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v, L), "")]
     return page(f"{C['course']} · Lab 0 · {l0['title']}", head("", "0"),
-                f'{e(l0["title"])} · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, "Lab 0 sections"), num="0")
+                f'{e(l0["title"])} · Bongo assignment{VT(v)}{CT()}', console(tabs, "Lab 0 sections"), num="0")
 
 def conflict_note(v):
     """FREN 1002: no workshop time fits? An opt-in Microsoft Form (UNG sign-in), workshop sections only (2026-12-09)."""
@@ -1255,7 +1260,7 @@ def folder_page(v):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("folder"), "lab"))
     if C.get("no_accents") and not any(len(x) > 5 and x[5] == "quizzes" for x in tabs): tabs = [x for x in tabs if x[0] != "quizzes"]
     return page(f"{C['course']} · Language Lab Info", head(""),
-                f"{e(C['course_name'])} · {e(v['sub'])}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Language Lab Info sections") + FOLDER_JS, kb=True)
+                f"{e(C['course_name'])}{VT(v, 'sub')}{CT()} · {e(v.get('term', SEMESTER))}", console(tabs, "Language Lab Info sections") + FOLDER_JS, kb=True)
 
 FOLDER_JS = """<script>
 window.addEventListener('DOMContentLoaded', function(){
@@ -1311,7 +1316,7 @@ def announcement_page(v, buttons=True):
 <p style="margin-top:14px">Questions? Email {"your campus’s Language Lab" if ALL() else "the " + e(CAMPUS["name"]) + " Language Lab"}:</p>{emails_html()}
 <p lang="es">¡Buen semestre!<br>UNG Language Lab</p>
 </main>"""
-    return page(f"{C['course']} · Language Lab announcement", head(""), f"Welcome · {e(v['sub'])}{CT()}", body)
+    return page(f"{C['course']} · Language Lab announcement", head(""), f"Welcome{VT(v, 'sub')}{CT()}", body)
 
 def keyboard_page():
     body = f"""<main id="main" class="single">
