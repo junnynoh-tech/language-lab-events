@@ -122,12 +122,25 @@ a { color: var(--navy); }
 .ph .t { font: 700 1.9rem/1.12 var(--serif); }
 .ph .d { font: 500 1rem var(--sans); }
 .ph .note { font-size: .82rem; opacity: .8; }
+/* themed placeholder poster (2026-12-11): the event's accent, its scene softly behind, a thin inner frame */
+.ph { position: relative; overflow: hidden; isolation: isolate; text-align: left; }
+.ph > * { position: relative; z-index: 1; }
+.ph-th { background: var(--abg); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 16px 36px rgba(0,0,0,.5); }
+.ph-th::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 4px; pointer-events: none; z-index: 1; }
+.ph-th .deco { z-index: 0; opacity: .5; }
+.ph-th .k { color: #fff; opacity: .92; }
+.ph .t { text-wrap: balance; }
+.ph .pw { display: flex; flex-direction: column; gap: 4px; }
+.ph-th .pw { background: rgba(0,0,0,.38); margin: 0 -8px; padding: 12px 12px 10px; border-radius: 4px; }
+.ph .tm { font: 500 .92rem var(--sans); }
+.ph-th .note { align-self: flex-start; margin-top: 6px; font: 600 .74rem var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: 1; background: #fff; color: var(--abg); padding: 3px 8px; border-radius: 99px; }
 
 .info { padding: 26px 28px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .toprow { display: flex; align-items: flex-start; gap: 16px; }
 .tile { flex-shrink: 0; width: 76px; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; text-align: center; background: var(--raised); }
 .tile .m { background: var(--band-bg); color: var(--band-text); font: 700 .8rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 6px 0; }
 .tile .dd { font: 700 2rem/1 var(--serif); padding: 6px 0 2px; }
+.tile .dd.tba, .rail .rd.tba { font-size: 1.15rem; padding: 12px 0 6px; letter-spacing: .02em; }
 .tile .w { font: 600 .8rem var(--sans); color: var(--muted); padding-bottom: 6px; }
 .status { display: inline-flex; align-items: center; gap: 6px; font: 700 .82rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
 .status.now { color: var(--dah-tx); }
@@ -680,8 +693,12 @@ async function drawFlyer(e, box) {
     box.innerHTML = `<object data="${esc(url)}" type="application/pdf" aria-label="${esc(alt)}">${placeholder(e)}</object>`;
   }
 }
-function placeholder(e) {
-  return `<div class="ph" role="img" aria-label="${esc(e.title)}, ${esc(fmtDay(e))}"><span class="k">${esc(campusName(e.campus))} · Language Lab</span><span class="t">${esc(e.title)}</span><span><span class="d">${esc(e.day_tba ? fmtDay(e) : at(e.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }))} · ${esc(fmtTime(e.start))}</span><br><span class="note">Flyer coming soon</span></span></div>`;
+function placeholder(e) {   /* 2026-12-11: a poster in the event's theme until the real flyer is ready */
+  const th = themeOf(e), when = e.day_tba ? fmtDay(e) : at(e.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const time = e.start ? `${fmtTime(e.start)}${e.end ? ' – ' + fmtTime(e.end) : ''}` : 'Time TBA';
+  return `<div class="ph${th ? ' ph-th' : ''}" role="img" aria-label="${esc(`${e.title}. ${when}, ${time}${e.location ? ', ' + e.location : ''}. Flyer coming soon.`)}">${th ? `<div class="deco" aria-hidden="true">${themeSVG(th, 'xMidYMax')}</div>` : ''}
+    <span class="k">${esc(campusName(e.campus))} · Language Lab</span><span class="t">${esc(e.title)}</span>
+    <span class="pw"><span class="d">${esc(when)}</span><span class="tm">${esc(time)}${e.location ? ` · ${esc(e.location)}` : ''}</span><span class="note">Full flyer coming soon</span></span></div>`;
 }
 
 /* ---------- calendar file ---------- */
@@ -881,7 +898,7 @@ function slideHTML(e, i) {
      <div class="faces">
       <div class="face front">
       <div class="toprow">
-        <div class="tile" aria-hidden="true"><div class="m">${d.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dd">${dNum(e, d)}</div><div class="w">${e.day_tba ? d.getFullYear() : d.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
+        <div class="tile" aria-hidden="true"><div class="m">${d.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dd${e.day_tba ? ' tba' : ''}">${dNum(e, d)}</div><div class="w">${e.day_tba ? d.getFullYear() : d.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
         <div>
           <span class="status ${w.cls}">${i === 0 && w.cls !== 'now' ? 'Next up · ' : ''}${w.txt}</span>
           <h2>${esc(e.title)}</h2>
@@ -893,7 +910,7 @@ function slideHTML(e, i) {
       ${pillsHTML(e)}
       <div class="actions no-print">
         ${more}
-        <button class="btn ${hasMore ? 'secondary' : 'primary'}" type="button" data-ics="${i}">Add to my calendar</button>
+        ${e.day_tba ? '' : `<button class="btn ${hasMore ? 'secondary' : 'primary'}" type="button" data-ics="${i}">Add to my calendar</button>`}
       </div>
       </div>
       <div class="face back" aria-hidden="true">
@@ -987,7 +1004,7 @@ function monthsHTML() {
   const groups = []; LIST.forEach((e, i) => { const k = e.date.slice(0, 7); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k, items: [] }); g.items.push([e, i]); });
   return groups.map(g => `<section class="mon"><h2>${esc(at(g.k + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))}</h2><ol>${g.items.map(([e, i]) => { const d = at(e.date);
     return `<li><span class="rd"><small>${e.day_tba ? 'Day' : d.toLocaleDateString('en-US', { weekday: 'short' })}</small>${dNum(e, d)}</span><span class="mt"><b>${esc(e.title)}</b><span>${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')} <span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span></span></span>
-      <span class="ma"><button type="button" class="btn secondary" data-goview="${i}">See it</button><a class="btn secondary" href="event-details.html?ev=${encodeURIComponent(e.id)}" data-details="${esc(e.id)}">Details</a><button type="button" class="btn secondary" data-ics="${i}">Add to calendar</button></span></li>`; }).join('')}</ol></section>`).join('');
+      <span class="ma"><button type="button" class="btn secondary" data-goview="${i}">See it</button><a class="btn secondary" href="event-details.html?ev=${encodeURIComponent(e.id)}" data-details="${esc(e.id)}">Details</a>${e.day_tba ? '' : `<button type="button" class="btn secondary" data-ics="${i}">Add to calendar</button>`}</span></li>`; }).join('')}</ol></section>`).join('');
 }
 function applyView() {
   const f = $('filters');

@@ -332,7 +332,8 @@
         "UNG Language Lab"
       ],
       "key": "dah-draft-1",
-      "id": "2027-01-13-tabling-at-founders-day"
+      "id": "2027-01-13-tabling-at-founders-day",
+      "theme": "founders-day"
     },
     {
       "status": "draft",
@@ -350,7 +351,8 @@
         "UNG Language Lab"
       ],
       "key": "dah-draft-2",
-      "id": "2027-01-25-lingo-cafe-and-early-chinese-lunar-new-year"
+      "id": "2027-01-25-lingo-cafe-and-early-chinese-lunar-new-year",
+      "theme": "lunar-new-year"
     },
     {
       "status": "draft",
@@ -368,7 +370,8 @@
         "UNG Language Lab"
       ],
       "key": "dah-draft-3",
-      "id": "2027-02-22-lingo-cafe-sponsored-by-the-korean-club"
+      "id": "2027-02-22-lingo-cafe-sponsored-by-the-korean-club",
+      "theme": "korean-club"
     },
     {
       "status": "draft",
@@ -386,7 +389,8 @@
         "UNG Language Lab"
       ],
       "key": "dah-draft-4",
-      "id": "2027-03-31-lingo-cafe-sponsored-by-the-arabic-club"
+      "id": "2027-03-31-lingo-cafe-sponsored-by-the-arabic-club",
+      "theme": "arabic-club"
     },
     {
       "status": "draft",
@@ -404,7 +408,8 @@
         "UNG Language Lab"
       ],
       "key": "dah-draft-5",
-      "id": "2027-04-26-lingo-cafe-sponsored-by-the-russian-club"
+      "id": "2027-04-26-lingo-cafe-sponsored-by-the-russian-club",
+      "theme": "russian-club"
     },
     {
       "status": "draft",
@@ -422,7 +427,8 @@
         "UNG Language Lab"
       ],
       "key": "gvl-draft-1",
-      "id": "2027-01-27-lingo-cafe-and-activities-sponsored-by-alpfa"
+      "id": "2027-01-27-lingo-cafe-and-activities-sponsored-by-alpfa",
+      "theme": "alpfa"
     },
     {
       "status": "draft",
@@ -440,7 +446,8 @@
         "UNG Language Lab"
       ],
       "key": "gvl-draft-2",
-      "id": "2027-02-24-lingo-cafe-and-focus-on-the-francophone-world"
+      "id": "2027-02-24-lingo-cafe-and-focus-on-the-francophone-world",
+      "theme": "francophone"
     },
     {
       "status": "draft",
@@ -458,7 +465,8 @@
         "UNG Language Lab"
       ],
       "key": "gvl-draft-3",
-      "id": "2027-03-31-lingo-cafe-and-tea-around-the-world"
+      "id": "2027-03-31-lingo-cafe-and-tea-around-the-world",
+      "theme": "tea-around-world"
     },
     {
       "status": "draft",
@@ -476,7 +484,8 @@
         "UNG Language Lab"
       ],
       "key": "gvl-draft-4",
-      "id": "2027-04-28-lingo-cafe-and-focus-on-asian-pacific-heritage-month"
+      "id": "2027-04-28-lingo-cafe-and-focus-on-asian-pacific-heritage-month",
+      "theme": "aapi-heritage"
     },
     {
       "status": "draft",
@@ -494,7 +503,8 @@
         "UNG Language Lab"
       ],
       "key": "ocn-draft-1",
-      "id": "2027-01-20-tabling-at-nighthawks-fest"
+      "id": "2027-01-20-tabling-at-nighthawks-fest",
+      "theme": "nighthawks-fest"
     },
     {
       "status": "draft",
@@ -512,7 +522,8 @@
         "UNG Language Lab"
       ],
       "key": "ocn-draft-2",
-      "id": "2027-02-15-charlab-celebrates-black-history-month"
+      "id": "2027-02-15-charlab-celebrates-black-history-month",
+      "theme": "black-history"
     },
     {
       "status": "draft",
@@ -530,7 +541,8 @@
         "UNG Language Lab"
       ],
       "key": "ocn-draft-3",
-      "id": "2027-03-15-charlab-celebrates-carnaval"
+      "id": "2027-03-15-charlab-celebrates-carnaval",
+      "theme": "carnaval"
     },
     {
       "status": "draft",
@@ -548,7 +560,8 @@
         "UNG Language Lab"
       ],
       "key": "ocn-draft-4",
-      "id": "2027-04-19-celebrates-earth-day"
+      "id": "2027-04-19-celebrates-earth-day",
+      "theme": "earth-day"
     },
     {
       "status": "draft",
@@ -566,7 +579,8 @@
         "UNG Language Lab"
       ],
       "key": "cmg-draft-1",
-      "id": "bilingual-poetry-event"
+      "id": "bilingual-poetry-event",
+      "theme": "bilingual-poetry"
     }
   ],
   "library": 1

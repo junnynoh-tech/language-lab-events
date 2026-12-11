@@ -342,10 +342,10 @@ function render(e, R, base) {
   $('band').innerHTML = (fly ? `<a class="thumb" href="${esc(fly)}" target="_blank" rel="noopener"><img src="${esc(fly)}" alt="Flyer: ${esc(e.flyer_alt || e.title)} (opens full size)" onerror="flyerRetry(this)"></a>` : '') + `<div><a class="back" id="back" href="event-carousel.html#ev-${encodeURIComponent(e.id)}"><span class="arr" aria-hidden="true">←</span>All events</a>
       <h1>${esc(R?.title || e.title)}${(R?.title_alt || e.title_alt) ? `<span class="alt" lang="${esc(R?.title_alt_lang || e.title_alt_lang || 'es')}">${esc(R?.title_alt || e.title_alt)}</span>` : ''}</h1>
       <p class="when">${esc(fmtDay(e))} · ${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')}</p></div>
-    <div class="acts">${entry}<button class="btn ghost" type="button" id="icsBtn">Add to calendar</button>
+    <div class="acts">${entry}${e.day_tba ? '' : '<button class="btn ghost" type="button" id="icsBtn">Add to calendar</button>'}
       <div class="page-toolbar no-print"><button type="button" id="mode-btn" onclick="toggleMode()">Dark mode</button><button type="button" onclick="window.print()">🖨 Print</button><button type="button" id="fs-btn" onclick="toggleFS()">⛶ Full Screen</button></div></div>`;
   initMode();
-  $('icsBtn').onclick = () => ics(e);
+  if ($('icsBtn')) $('icsBtn').onclick = () => ics(e);
   if (params.get('ics') === '1') setTimeout(() => ics(e), 400);   // from the D2L events page: Apple / other calendar (2026-12-09)
   $('menuBack').href = $('back').href;
   if (PV) $('back').onclick = $('menuBack').onclick = ev => { ev.preventDefault(); PV.open('carousel', e.id); };
