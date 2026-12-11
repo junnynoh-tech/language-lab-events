@@ -592,10 +592,15 @@ def hero(L):
     cred = f'<a href="{e(url)}" target="_blank" rel="noopener">{e(credit)}</a>' if url else e(credit)
     return f'<figure class="hero"><img src="{C["github_images"]}{img}" alt=""><figcaption>{cred}</figcaption></figure>'
 
+def split_wk(v):
+    """FREN 1002 (2026-12-11, Daniel: "the preconversation workshop is different than the TalkAbroad conversation. split it"):
+    each lab's workshop gets its own page (its own Workshop dropbox); the lab page is the TalkAbroad conversation only."""
+    return bool(C.get("talk_dropbox")) and not v.get("no_workshop")
+
 def talk_tab(L, v):
     """TalkAbroad labs: short by design. The workshop has its own tab; reflection lives in the generator."""
     facts = [due_chip(L, v), f'<li>{e(L["ch_label"])}</li>', f'<li><b>Mode</b> {e(L["mode"])}</li>', f'<li><b>Length</b> {e(length(L))}</li>']
-    h = [hero(L), f'<h2>Lab {L["n"]}: <span lang="es">{e(L["title"])}</span></h2>', '<ul class="facts">' + "".join(facts) + "</ul>"]
+    h = [hero(L), f'<h2>Lab {L["n"]}{" TalkAbroad conversation" if not L.get("review") and split_wk(v) else (" Workshop" if L.get("review") and split_wk(v) else "")}: <span lang="es">{e(L["title"])}</span></h2>', '<ul class="facts">' + "".join(facts) + "</ul>"]
     book = f'<p><a class="btn gold" href="{e(C["wconline"])}" target="_blank" rel="noopener">Sign up on WCONLINE</a></p>'
     if L.get("review"):
         h.append(f'<p>{e(L["context"])} You attend {e(v.get("workshop_where", "in person"))}.</p><div class="note"><b>Graded on attendance and participation only.</b> No TalkAbroad and no submission.</div>')
@@ -603,7 +608,7 @@ def talk_tab(L, v):
         if WKG and L["id"] in WKG["labs"]: h.append('<h3>What you\'ll do</h3><ul class="wk-meta"><li>About 30 min</li><li>Groups of 4–6</li><li>French only</li></ul>' + wk_stages(L))
         return "\n".join(h)
     wk = not v.get("no_workshop")
-    how = ([(f'<b>Workshop:</b> sign up and attend {e(v.get("workshop_where", "in person"))}' + (f" by {L['workshop_date'].strftime('%b')} {L['workshop_date'].day}" if L.get("workshop_date") else "") + '. See the <a href="#workshop" data-goto="workshop">Workshop</a> tab.')] if wk else []) + [
+    how = ([(f'<b>Workshop:</b> sign up and attend {e(v.get("workshop_where", "in person"))}' + (f" by {L['workshop_date'].strftime('%b')} {L['workshop_date'].day}" if L.get("workshop_date") else "") + ('. It has its own page: the <b>Lab ' + str(L["n"]) + ' Workshop</b> item.' if split_wk(v) else '. See the <a href="#workshop" data-goto="workshop">Workshop</a> tab.'))] if wk else []) + [
         "<b>Talk:</b> book at least 36 hours ahead, then have your 15-minute conversation in French. Ask your partner at least 2 questions.",
         (f"<b>Submit:</b> upload your preparation notes and your conversation video to the <b>Lab {L['n']} TalkAbroad</b> dropbox." if C.get("talk_dropbox") else "<b>Submit:</b> upload your preparation notes and the mp3 to the lab's dropbox.")]
     h.append('<div class="box"><h3>What to do</h3>' + steps(how) + "</div>")
@@ -878,12 +883,22 @@ def bongo_page(L, v):
     tabs = [("assignment", f"Lab {L['n']}", "Assignment", assignment_tab(L, v), ""),
             ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), ""),
             ("troubleshooting", "Help", "Troubleshooting", "<h2>Troubleshooting</h2>\n" + trouble_blocks(v, L), "")]
-    if L.get("talk") and not v.get("no_workshop"):
+    if L.get("talk") and not v.get("no_workshop") and not split_wk(v):
         tabs.insert(1, ("workshop", "Before you talk", "Workshop", workshop_tab(L, v), ""))
     if v.get("inlab"):
         tabs.append(("inlab", "In person", "Record in the Lab", inlab_tab("lab", L), "lab"))
     return page(f"{C['course']} · Lab {L['n']} · {L['title']}", head("", L["n"]),
-                f'<span lang="es">{e(L["title"])}</span> · Bongo assignment · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
+                f'<span lang="es">{e(L["title"])}</span> · {"TalkAbroad conversation" if L.get("talk") and not L.get("review") and split_wk(v) else "Bongo assignment"} · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} sections"), num=str(L["n"]))
+
+def wk_page(L, v):
+    """The lab's pre-conversation workshop on its own page (FREN 1002, 2026-12-11)."""
+    wd = L.get("workshop_date")
+    facts = ([f'<li class="due"><b>Attend by</b> {wd.strftime("%a, %b")} {wd.day}</li>'] if wd else []) + [f'<li>{e(L["ch_label"])}</li>', '<li><b>Graded on</b> attendance and participation</li>']
+    top = f'{hero(L)}<h2>Lab {L["n"]} Workshop: <span lang="fr">{e(L["title"])}</span></h2><ul class="facts">{"".join(facts)}</ul>'
+    body = top + workshop_tab(L, v).replace("<h2>Workshop</h2>", "", 1) + f'<div class="note"><b>Next:</b> your TalkAbroad conversation is a separate item, <b>Lab {L["n"]}: TalkAbroad conversation</b>, with its own dropbox.</div>'
+    tabs = [("workshop", f"Lab {L['n']}", "Workshop", body, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), "")]
+    return page(f"{C['course']} · Lab {L['n']} Workshop · {L['title']}", head("", L["n"]),
+                f'<span lang="fr">{e(L["title"])}</span> · Workshop · {e(v["label"])}{CT()}', console(tabs, f"Lab {L['n']} workshop sections"), num=str(L["n"]))
 
 def walt_page(L, v):
     """FREN 1002 workshop alternative (2026-11-13, Daniel): the lab page's look and hero image, for students the Lab
@@ -1146,7 +1161,7 @@ def map_page(v):
     labs = []
     for L in v.labs:
         d = f'Due {due(L, v).rsplit(",", 1)[0]}' if L["date"] else "Due date in D2L"
-        steps_ = (["Mini-Quiz"] if MINI_QUIZZES and L.get("quiz_topics") else []) + (["Workshop", "TalkAbroad"] if talk and not v.get("no_workshop") else ["TalkAbroad"] if talk else ["Bongo"])
+        steps_ = (["Mini-Quiz"] if MINI_QUIZZES and L.get("quiz_topics") else []) + (["Workshop"] if talk and L.get("review") else ["Workshop", "TalkAbroad"] if talk and not v.get("no_workshop") else ["TalkAbroad"] if talk else ["Bongo"])
         tags = '<span class="tags">' + '<i aria-hidden="true">›</i>'.join(f"<em>{x}</em>" for x in steps_) + "</span>"
         labs.append(item(str(L["n"]), f'Lab {L["n"]}: <span lang="{C.get("locale", "es")}">{e(L["title"])}</span>', d, "lab", tags))
     cap = ("Remember to pass the Lab Guidelines Quiz" + (" and complete Lab 0" if talk else " and submit Lab 0") + " to unlock the labs.")
@@ -1348,6 +1363,8 @@ def outputs():
             out.append((GH / f"{CODE}-lab-0-{SLUG}-{v.key}.html", lab0_page(v)))
             for L in v.labs:
                 out.append((GH / f"{CODE}-lab-{L['n']}-{SLUG}-{v.key}.html", bongo_page(L, v)))
+                if L.get("talk") and not L.get("review") and split_wk(v):   # the workshop's own page (2026-12-11)
+                    out.append((GH / f"{CODE}-lab-{L['n']}-workshop-{v.key}.html", wk_page(L, v)))
                 if L.get("alt") and C.get("alt_help") and not v.get("no_workshop"):   # FREN 1002 workshop alternative (2026-11-13)
                     out.append((GH / f"{CODE}-lab-{L['n']}-workshop-alt-{v.key}.html", walt_page(L, v)))
                 name = D2L / f"{CODE}-lab-{L['n']}-quiz{quiz_suffix(v)}.html"
