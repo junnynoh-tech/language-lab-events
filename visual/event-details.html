@@ -257,6 +257,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const at = (d, t) => new Date(`${d}T${t || '00:00'}`);
 const fmtTime = t => { if (!t) return 'Time TBA';   /* 2026-12-11: an event added with its time TBA */ const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const fmtDate = d => at(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+/* 2026-12-11: day_tba = only the month is known (date is the 1st) */
+const fmtDay = e => e.day_tba ? at(e.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + ' (day TBA)' : fmtDate(e.date);
 const ordinal = n => n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10 * (Math.floor(n / 10) % 10 !== 1)] || 'th');
 /* flyer missing under its saved name? try the same name in other image types, then drop the thumbnail */
 function flyerRetry(img) { const t = img._tries || (img._tries = ['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg', '.heic'].flatMap(x => [x, x.toUpperCase()]).map(x => img.src.replace(/\.[a-z0-9]+(\?.*)?$/i, x)).filter(u => u !== img.src));
@@ -309,6 +311,7 @@ function imgFallback(img) {
   img.dataset.tried = [...tried, next].join('|'); img.src = img.dataset.base + next;
 }
 function ics(e) {
+  if (e.day_tba) { alert('The day isn’t set yet. Check back to add it to your calendar.'); return; }
   const d = e.date.replace(/-/g, ''), t = x => (x || '00:00').replace(':', '') + '00';
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNG Language Lab//Events//EN', 'BEGIN:VEVENT', `UID:${e.id}@ung-language-lab`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
     ...(e.start ? [`DTSTART:${d}T${t(e.start)}`, `DTEND:${d}T${t(e.end || e.start)}`] : [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${new Date(at(e.date).getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '')}`]), `SUMMARY:${(e.title || '').replace(/[,;]/g, '\\$&')}`, `LOCATION:${(e.location || '').replace(/[,;]/g, '\\$&')}`, 'END:VEVENT', 'END:VCALENDAR'];
@@ -338,7 +341,7 @@ function render(e, R, base) {
   $('band').classList.toggle('has-thumb', !!fly);
   $('band').innerHTML = (fly ? `<a class="thumb" href="${esc(fly)}" target="_blank" rel="noopener"><img src="${esc(fly)}" alt="Flyer: ${esc(e.flyer_alt || e.title)} (opens full size)" onerror="flyerRetry(this)"></a>` : '') + `<div><a class="back" id="back" href="event-carousel.html#ev-${encodeURIComponent(e.id)}"><span class="arr" aria-hidden="true">←</span>All events</a>
       <h1>${esc(R?.title || e.title)}${(R?.title_alt || e.title_alt) ? `<span class="alt" lang="${esc(R?.title_alt_lang || e.title_alt_lang || 'es')}">${esc(R?.title_alt || e.title_alt)}</span>` : ''}</h1>
-      <p class="when">${esc(fmtDate(e.date))} · ${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')}</p></div>
+      <p class="when">${esc(fmtDay(e))} · ${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')}</p></div>
     <div class="acts">${entry}<button class="btn ghost" type="button" id="icsBtn">Add to calendar</button>
       <div class="page-toolbar no-print"><button type="button" id="mode-btn" onclick="toggleMode()">Dark mode</button><button type="button" onclick="window.print()">🖨 Print</button><button type="button" id="fs-btn" onclick="toggleFS()">⛶ Full Screen</button></div></div>`;
   initMode();
@@ -351,7 +354,7 @@ function render(e, R, base) {
 
   const S = [];
   /* 1. start: facts + steps */
-  const facts = R?.facts?.length ? R.facts : [{ label: 'When', value: `${fmtDate(e.date)}, ${fmtTime(e.start)}` }, { label: 'Where', value: e.location }];
+  const facts = R?.facts?.length ? R.facts : [{ label: 'When', value: `${fmtDay(e)}, ${fmtTime(e.start)}` }, { label: 'Where', value: e.location }];
   const steps = e.mini_project?.steps?.length ? e.mini_project.steps : (e.activities || []).map(a => a.text).filter(Boolean);
   /* step headings only when the event gives them (mini_project.step_titles); the deliverable is always "Turn in" */
   const stepTitles = e.mini_project?.steps?.length ? (e.mini_project.step_titles || []) : [];

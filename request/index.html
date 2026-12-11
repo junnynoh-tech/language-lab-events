@@ -314,7 +314,7 @@ function check(i, show = false) {
 function clash() {
   const d = v('e-date'), s = v('e-start'), e = v('e-end'), box = $('clash');
   if (!d) { box.textContent = ''; box.className = 'note'; return; }
-  const hit = EVENTS.filter(x => x.date === d && x.status !== 'draft' && /4201/.test(x.location || '') && x.start < e && s < x.end);
+  const hit = EVENTS.filter(x => x.date === d && !x.day_tba && x.status !== 'draft' && /4201/.test(x.location || '') && x.start < e && s < x.end);
   box.className = 'note ' + (hit.length ? 'warn' : 'ok');
   box.textContent = hit.length ? `The Lab already has “${hit[0].title}” then (${fmtTime(hit[0].start)}–${fmtTime(hit[0].end)}). You can still ask, but another time is more likely to work.` : 'Nothing else is on the Lab’s calendar at that time.';
 }

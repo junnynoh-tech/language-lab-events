@@ -574,7 +574,7 @@ async function downloadPDF() {
     if (!LIST.length) page.drawText('No upcoming events right now. Check back soon.', { x: M, y, size: 12, font: I, color: MUTED });
     for (const e of LIST) {
       const d = at(e.date), tx = M + 62, tw = W - M - tx;
-      const title = wrap(e.title, B, 14, tw), when = safe(`${fmtDate(e.date)}  ·  ${fmtTime(e.start)}${e.end ? ' - ' + fmtTime(e.end) : ''}`).replace(/·/g, '-');
+      const title = wrap(e.title, B, 14, tw), when = safe(`${fmtDay(e)}  ·  ${fmtTime(e.start)}${e.end ? ' - ' + fmtTime(e.end) : ''}`).replace(/·/g, '-');
       const where = safe([e.location, campusName(e.campus)].filter(Boolean).join('  -  '));
       const sum = e.summary ? wrap(e.summary, R, 10, tw) : [];
       const tags = [e.extra_credit?.offered ? 'Extra credit' : '', e.mini_project?.title ? 'Mini-project: ' + e.mini_project.title : '', e.prizes?.length || e.prizes_note ? 'Prizes' : '', (e.languages || []).length ? 'Languages: ' + e.languages.join(', ') : '', (e.partners || []).length ? 'With: ' + e.partners.join(', ') : ''].filter(Boolean);
@@ -583,7 +583,7 @@ async function downloadPDF() {
       if (y - h < 50) newPage();
       page.drawRectangle({ x: M, y: y - 46, width: 48, height: 48, color: NAVY });
       page.drawText(d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(), { x: M + 24 - B.widthOfTextAtSize(d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(), 8) / 2, y: y - 14, size: 8, font: B, color: GOLD });
-      const dd = String(d.getDate()); page.drawText(dd, { x: M + 24 - B.widthOfTextAtSize(dd, 20) / 2, y: y - 38, size: 20, font: B, color: rgb(1, 1, 1) });
+      const dd = String(dNum(e, d)); page.drawText(dd, { x: M + 24 - B.widthOfTextAtSize(dd, 20) / 2, y: y - 38, size: 20, font: B, color: rgb(1, 1, 1) });
       let yy = y - 12; title.forEach(l => { page.drawText(l, { x: tx, y: yy, size: 14, font: B, color: INK }); yy -= 17; });
       page.drawText(when, { x: tx, y: yy, size: 10, font: B, color: NAVY }); yy -= 14;
       page.drawText(where, { x: tx, y: yy, size: 10, font: R, color: MUTED }); yy -= 15;
@@ -601,13 +601,17 @@ window.addEventListener('beforeprint', loadAllFlyers);
 
 /* ---------- dates ---------- */
 const at = (d, t) => new Date(`${d}T${t || '00:00'}`);
-const endOf = e => e.end ? at(e.date, e.end) : at(e.date, '23:59');
+const endOf = e => e.day_tba ? (d => new Date(d.getFullYear(), d.getMonth() + 1, 0, 23, 59))(at(e.date)) : e.end ? at(e.date, e.end) : at(e.date, '23:59');
 const fmtTime = t => { if (!t) return 'Time TBA';   /* 2026-12-11: an event added with its time TBA */ const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const fmtDate = d => at(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+/* 2026-12-11: day_tba = only the month is known (date is the 1st) */
+const fmtDay = e => e.day_tba ? at(e.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + ' (day TBA)' : fmtDate(e.date);
+const dNum = (e, d) => e.day_tba ? 'TBA' : d.getDate();
 /* deadlines: optional time; a date with no time means the end of that day */
 const byWhen = (d, t) => at(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (t ? ', ' + fmtTime(t) : '');
 const passed = (d, t) => !!d && NOW > at(d, t || '23:59');
 function when(e) {
+  if (e.day_tba) return { txt: 'Day TBA', cls: '' };
   const s = at(e.date, e.start), en = endOf(e);
   if (NOW >= s && NOW <= en) return { txt: 'Happening now', cls: 'now' };
   const days = Math.round((at(e.date) - at(NOW.toISOString().slice(0, 10))) / 864e5);
@@ -677,11 +681,12 @@ async function drawFlyer(e, box) {
   }
 }
 function placeholder(e) {
-  return `<div class="ph" role="img" aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}"><span class="k">${esc(campusName(e.campus))} · Language Lab</span><span class="t">${esc(e.title)}</span><span><span class="d">${esc(at(e.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }))} · ${esc(fmtTime(e.start))}</span><br><span class="note">Flyer coming soon</span></span></div>`;
+  return `<div class="ph" role="img" aria-label="${esc(e.title)}, ${esc(fmtDay(e))}"><span class="k">${esc(campusName(e.campus))} · Language Lab</span><span class="t">${esc(e.title)}</span><span><span class="d">${esc(e.day_tba ? fmtDay(e) : at(e.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }))} · ${esc(fmtTime(e.start))}</span><br><span class="note">Flyer coming soon</span></span></div>`;
 }
 
 /* ---------- calendar file ---------- */
 function ics(e) {
+  if (e.day_tba) { const lv = document.getElementById('live'); if (lv) lv.textContent = 'The day isn’t set yet: add it to your calendar once it is.'; alert('The day isn’t set yet. Check back to add it to your calendar.'); return; }
   const d = e.date.replace(/-/g, ''), t = x => (x || '00:00').replace(':', '') + '00';
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNG Language Lab//Events//EN', 'BEGIN:VEVENT',
     `UID:${e.id}@ung-language-lab`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
@@ -851,7 +856,7 @@ addEventListener('popstate', () => closeOver());
 function slideHTML(e, i) {
   const w = when(e), d = at(e.date);
   const facts = [
-    ['When', `${esc(fmtDate(e.date))}<br>${esc(fmtTime(e.start))}${e.end ? ' – ' + esc(fmtTime(e.end)) : ''}`],
+    ['When', `${esc(fmtDay(e))}<br>${esc(fmtTime(e.start))}${e.end ? ' – ' + esc(fmtTime(e.end)) : ''}`],
     ['Where', `${esc(e.location || 'Location to be announced')}`],
     ['Campus', `<span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span>`],
     e.entry?.url && e.entry.deadline ? ['Enter by', esc(byWhen(e.entry.deadline, e.entry.deadline_time))] : null,
@@ -876,7 +881,7 @@ function slideHTML(e, i) {
      <div class="faces">
       <div class="face front">
       <div class="toprow">
-        <div class="tile" aria-hidden="true"><div class="m">${d.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dd">${d.getDate()}</div><div class="w">${d.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
+        <div class="tile" aria-hidden="true"><div class="m">${d.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dd">${dNum(e, d)}</div><div class="w">${e.day_tba ? d.getFullYear() : d.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>
         <div>
           <span class="status ${w.cls}">${i === 0 && w.cls !== 'now' ? 'Next up · ' : ''}${w.txt}</span>
           <h2>${esc(e.title)}</h2>
@@ -924,8 +929,8 @@ function render() {
   }
   $('rail-wrap').hidden = LIST.length < 2;
   $('slides').innerHTML = LIST.map(slideHTML).join('');
-  $('rail').innerHTML = LIST.map((e, i) => { const d = at(e.date); return `<li><button type="button" data-go="${i}" aria-current="${i === idx}" aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}, ${esc(campusName(e.campus))}">
-      <span class="rd"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>
+  $('rail').innerHTML = LIST.map((e, i) => { const d = at(e.date); return `<li><button type="button" data-go="${i}" aria-current="${i === idx}" aria-label="${esc(e.title)}, ${esc(fmtDay(e))}, ${esc(campusName(e.campus))}">
+      <span class="rd"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${dNum(e, d)}</span>
       <span class="rt">${esc(e.title)}</span>
       <span class="rm"><span class="campus" data-c="${esc(e.campus)}">${esc(e.campus.toUpperCase())}</span>${esc(fmtTime(e.start))}</span></button></li>`; }).join('');
   $('count').textContent = `${LIST.length} event${LIST.length === 1 ? '' : 's'}`;
@@ -946,7 +951,7 @@ function go(i, announce = true) {
   ['next', 'next-m'].forEach(id => $(id).disabled = idx === LIST.length - 1);
   $('count-m').textContent = `${idx + 1} of ${LIST.length}`;
   pageTheme(LIST[idx]);
-  if (announce) { const e = LIST[idx]; $('live').textContent = `Event ${idx + 1} of ${LIST.length}: ${e.title}, ${fmtDate(e.date)}.`; }
+  if (announce) { const e = LIST[idx]; $('live').textContent = `Event ${idx + 1} of ${LIST.length}: ${e.title}, ${fmtDay(e)}.`; }
 }
 
 document.addEventListener('click', ev => {
@@ -981,7 +986,7 @@ function monthsHTML() {
   if (!LIST.length) return '';
   const groups = []; LIST.forEach((e, i) => { const k = e.date.slice(0, 7); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k, items: [] }); g.items.push([e, i]); });
   return groups.map(g => `<section class="mon"><h2>${esc(at(g.k + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))}</h2><ol>${g.items.map(([e, i]) => { const d = at(e.date);
-    return `<li><span class="rd"><small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small>${d.getDate()}</span><span class="mt"><b>${esc(e.title)}</b><span>${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')} <span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span></span></span>
+    return `<li><span class="rd"><small>${e.day_tba ? 'Day' : d.toLocaleDateString('en-US', { weekday: 'short' })}</small>${dNum(e, d)}</span><span class="mt"><b>${esc(e.title)}</b><span>${esc(fmtTime(e.start))}${e.end ? '–' + esc(fmtTime(e.end)) : ''} · ${esc(e.location || '')} <span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span></span></span>
       <span class="ma"><button type="button" class="btn secondary" data-goview="${i}">See it</button><a class="btn secondary" href="event-details.html?ev=${encodeURIComponent(e.id)}" data-details="${esc(e.id)}">Details</a><button type="button" class="btn secondary" data-ics="${i}">Add to calendar</button></span></li>`; }).join('')}</ol></section>`).join('');
 }
 function applyView() {
@@ -1113,7 +1118,7 @@ let SP = null;
 function openSpin() {
   if (SP || LIST.length < 2) return;
   const st = document.querySelector('#carousel .stage');
-  st.insertAdjacentHTML('beforeend', `<div class="spin" id="spin" role="listbox" aria-label="Spin through the flyers. Arrow keys move; Enter picks." tabindex="0">${LIST.map((e, i) => `<div class="card" role="option" data-card="${i}" aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}">${flyerHTML(i)}</div>`).join('')}<p class="spinhint">Drag or swipe · tap the middle flyer to choose</p></div>`);
+  st.insertAdjacentHTML('beforeend', `<div class="spin" id="spin" role="listbox" aria-label="Spin through the flyers. Arrow keys move; Enter picks." tabindex="0">${LIST.map((e, i) => `<div class="card" role="option" data-card="${i}" aria-label="${esc(e.title)}, ${esc(fmtDay(e))}">${flyerHTML(i)}</div>`).join('')}<p class="spinhint">Drag or swipe · tap the middle flyer to choose</p></div>`);
   SP = { el: $('spin'), pos: idx, v: 0, raf: 0, drag: null };
   st.classList.add('spinning'); place(); SP.el.focus();
 }
@@ -1166,7 +1171,7 @@ function spotlight(from, target) {
 /* pointer: tap / drag / hold, on the flyer and on the spin cards */
 let PT = null;
 const peek = (i, x, y) => { const e = LIST[i]; if (!e) return; let p = $('peek'); if (!p) { document.body.insertAdjacentHTML('beforeend', '<div id="peek" class="peek" role="status" aria-live="polite"></div>'); p = $('peek'); }
-  p.innerHTML = `<div class="pf">${flyerHTML(i)}</div><b>${esc(e.title)}</b><span>${esc(fmtDate(e.date))} · ${esc(fmtTime(e.start))}</span><span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span><small>${i + 1} of ${LIST.length}</small>`;
+  p.innerHTML = `<div class="pf">${flyerHTML(i)}</div><b>${esc(e.title)}</b><span>${esc(fmtDay(e))} · ${esc(fmtTime(e.start))}</span><span class="campus" data-c="${esc(e.campus)}">${esc(campusName(e.campus))}</span><small>${i + 1} of ${LIST.length}</small>`;
   p.classList.add('on'); };
 const unpeek = () => { const p = $('peek'); if (p) p.classList.remove('on'); };
 document.addEventListener('pointerdown', ev => {
@@ -1273,7 +1278,7 @@ function tidyEvents(doc) {
   if (!DATA) { $('slides').innerHTML = `<div class="empty"><h2>Events could not be loaded</h2><p>The events list is missing. Please let the Language Lab know.</p></div>`; $('rail-wrap').hidden = true; return; }
   if (params.get('demo') === '1') DATA.events = demoEvents(DATA);   // a presentation set: nothing saved, students never see it
   ALL = (DATA.events || []).filter(e => e.status !== 'draft' && endOf(e) >= NOW)
-    .sort((a, b) => at(a.date, a.start) - at(b.date, b.start));
+    .sort((a, b) => (a.day_tba ? endOf(a) : at(a.date, a.start)) - (b.day_tba ? endOf(b) : at(b.date, b.start)));
   if (DATA.title) $('sub').textContent = DATA.title;
   if (PV) THEMES = PV.themes || null;
   else try { const r = await fetch(BASE + 'themes.json', { cache: 'no-store' }); if (r.ok) THEMES = await r.json(); } catch (e) {}
