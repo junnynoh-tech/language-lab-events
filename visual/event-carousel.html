@@ -602,7 +602,7 @@ window.addEventListener('beforeprint', loadAllFlyers);
 /* ---------- dates ---------- */
 const at = (d, t) => new Date(`${d}T${t || '00:00'}`);
 const endOf = e => e.end ? at(e.date, e.end) : at(e.date, '23:59');
-const fmtTime = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const fmtTime = t => { if (!t) return 'Time TBA';   /* 2026-12-11: an event added with its time TBA */ const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const fmtDate = d => at(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 /* deadlines: optional time; a date with no time means the end of that day */
 const byWhen = (d, t) => at(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (t ? ', ' + fmtTime(t) : '');
@@ -685,7 +685,7 @@ function ics(e) {
   const d = e.date.replace(/-/g, ''), t = x => (x || '00:00').replace(':', '') + '00';
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNG Language Lab//Events//EN', 'BEGIN:VEVENT',
     `UID:${e.id}@ung-language-lab`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
-    `DTSTART:${d}T${t(e.start)}`, `DTEND:${d}T${t(e.end || e.start)}`,
+    ...(e.start ? [`DTSTART:${d}T${t(e.start)}`, `DTEND:${d}T${t(e.end || e.start)}`] : [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${new Date(at(e.date).getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '')}`]),
     `SUMMARY:${(e.title || '').replace(/[,;]/g, '\\$&')}`, `LOCATION:${(e.location || '').replace(/[,;]/g, '\\$&')}`,
     `DESCRIPTION:${(e.summary || '').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n')}`, 'END:VEVENT', 'END:VCALENDAR'];
   const a = document.createElement('a');
