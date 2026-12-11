@@ -95,12 +95,15 @@ class Variant(dict):
         l0 = next((l for l in (cls or {}).get("labs", []) if l["label"] == "Lab 0"), None)
         self.lab0 = {"date": date.fromisoformat(l0["date"]), "time": l0.get("time") or self.due_time} if l0 and l0.get("date") and (l0.get("time") or self.due_time) else None
         wk = {int(l["label"].split()[-1]): date.fromisoformat(l["date"]) for l in (cls or {}).get("labs", []) if l["label"].startswith("Workshop ")} if C.get("last_lab_workshop") else {}
+        # workshops' own due time from the console (step 2 › Workshops; 2026-12-11, Daniel: FREN 1002 workshops 5 PM, TalkAbroad 11:59 PM)
+        wkt = {int(l["label"].split()[-1]): l["time"] for l in (cls or {}).get("labs", []) if l["label"].startswith("Workshop ") and l.get("time")} if wk else {}
         order = cfg.get("order") or [L["id"] for L in C["labs"]]
         self.labs = []
         for n, lid in enumerate(order, 1):
             L = dict(LAB_BY_ID[lid]); L.update(cfg.get("overrides", {}).get(lid, {}))
             L["n"] = n; L["date"] = dates.get(n) or (wk.get(n) if L.get("review") else None)
-            if wk: L["workshop_date"] = wk.get(n)
+            if wk: L["workshop_date"] = wk.get(n); L["workshop_time"] = wkt.get(n)
+            if L.get("review") and not dates.get(n) and wkt.get(n): L["time"] = wkt[n]   # a workshop-only lab (FREN 1002 Lab 5) is due at the workshop time
             self.labs.append(L)
         self.signature = (tuple(order), cfg.get("due_key"), json.dumps(cfg.get("overrides", {}), sort_keys=True))
     @property
@@ -117,10 +120,13 @@ def quiz_suffix(v):
 
 def due(L, v):
     d = L["date"]
-    return f"{d.strftime('%a, %b')} {d.day}, {v.due_time}" if d else "Due date in D2L"
+    return f"{d.strftime('%a, %b')} {d.day}, {L.get('time') or v.due_time}" if d else "Due date in D2L"
 def due_long(L, v):
     d = L["date"]
-    return f"{d.strftime('%A, %B')} {d.day}, {v.due_time}" if d else "see D2L"
+    return f"{d.strftime('%A, %B')} {d.day}, {L.get('time') or v.due_time}" if d else "see D2L"
+def ws_of(L):
+    """The lab as its workshop: the workshop's date and (if the console set one) its own due time."""
+    return dict(L, date=L.get("workshop_date") or L["date"], time=L.get("workshop_time") or L.get("time"))
 def lab0_due(v, long=False):
     """Lab 0's due line: its date from the Lab calendar, else "Complete in the first week"."""
     x = v.lab0
@@ -138,7 +144,8 @@ def due_chip(L, v):
     return f'<li class="due"><b>Due</b> {due(L, v)}</li>' if L["date"] else '<li class="due"><b>Due</b> date in D2L</li>'
 def due_iso(L, v):
     """Due date and time for the browser (local time), e.g. 2026-09-04T15:00."""
-    h, m = re.match(r"(\d+):(\d+)", v.due_time).groups(); h = int(h) % 12 + (12 if "PM" in v.due_time.upper() else 0)
+    t = L.get("time") or v.due_time
+    h, m = re.match(r"(\d+):(\d+)", t).groups(); h = int(h) % 12 + (12 if "PM" in t.upper() else 0)
     return f"{L['date'].isoformat()}T{h:02d}:{m}"
 
 def when_text(v):
@@ -613,7 +620,7 @@ def talk_tab(L, v):
         if WKG and L["id"] in WKG["labs"]: h.append('<h3>What you\'ll do</h3><ul class="wk-meta"><li>About 30 min</li><li>Groups of 4–6</li><li>French only</li></ul>' + wk_stages(L))
         return "\n".join(h)
     wk = not v.get("no_workshop")
-    how = ([(f'<b>Workshop:</b> sign up and attend {e(v.get("workshop_where", "in person"))}' + (f" by {L['workshop_date'].strftime('%b')} {L['workshop_date'].day}" if L.get("workshop_date") else "") + ('. It has its own page: the <b>Lab ' + str(L["n"]) + ' Workshop</b> item.' if split_wk(v) else '. See the <a href="#workshop" data-goto="workshop">Workshop</a> tab.'))] if wk else []) + [
+    how = ([(f'<b>Workshop:</b> sign up and attend {e(v.get("workshop_where", "in person"))}' + (f" by {L['workshop_date'].strftime('%b')} {L['workshop_date'].day}" + (f", {L['workshop_time']}" if L.get("workshop_time") else "") if L.get("workshop_date") else "") + ('. It has its own page: the <b>Lab ' + str(L["n"]) + ' Workshop</b> item.' if split_wk(v) else '. See the <a href="#workshop" data-goto="workshop">Workshop</a> tab.'))] if wk else []) + [
         "<b>Talk:</b> book at least 36 hours ahead, then have your 15-minute conversation in French. Ask your partner at least 2 questions.",
         (f"<b>Submit:</b> upload your preparation notes and your conversation video to the <b>Lab {L['n']} TalkAbroad</b> dropbox." if C.get("talk_dropbox") else "<b>Submit:</b> upload your preparation notes and the mp3 to the lab's dropbox.")]
     h.append('<div class="box"><h3>What to do</h3>' + steps(how) + "</div>")
@@ -878,8 +885,11 @@ def task_due(L, v):
     console): each deadline with its date and time from the Semester plan, the workshop's and the conversation's."""
     if not C.get("talk_dropbox"): return "Due " + due(L, v).rsplit(",", 1)[0] if L["date"] else "Due date in D2L"
     wd = L.get("workshop_date") if not v.get("no_workshop") else None
-    if L.get("review"): return f"Workshop due {due(dict(L, date=wd or L['date']), v)}" if (wd or L["date"]) else "Due date in D2L"
-    out = ([f"Workshop due {due(dict(L, date=wd), v)}"] if wd else []) + ([f"TalkAbroad due {due(L, v)}"] if L["date"] else [])
+    def short(x):   # "Feb 5, 5 PM" (2026-12-11, Daniel: shorter; every lab is due on the same weekday, said above the list)
+        d = x["date"]; t = re.sub(r":00(?= [AP]M)", "", x.get("time") or v.due_time)
+        return f"{d.strftime('%b')} {d.day}, {t}"
+    if L.get("review"): return f"Workshop {short(ws_of(L))}" if (wd or L["date"]) else "Due date in D2L"
+    out = ([f"Workshop {short(ws_of(L))}"] if wd else []) + ([f"TalkAbroad {short(L)}"] if L["date"] else [])
     return " · ".join(out) or "Due date in D2L"
 
 def tutoring_line(v):
@@ -911,7 +921,7 @@ def bongo_page(L, v):
 def wk_page(L, v):
     """The lab's pre-conversation workshop on its own page (FREN 1002, 2026-12-11)."""
     wd = L.get("workshop_date")
-    facts = ([f'<li class="due"><b>Attend by</b> {wd.strftime("%a, %b")} {wd.day}</li>'] if wd else []) + [f'<li>{e(L["ch_label"])}</li>', '<li><b>Graded on</b> attendance and participation</li>']
+    facts = ([f'<li class="due"><b>Attend by</b> {due(ws_of(L), v)}</li>'] if wd else []) + [f'<li>{e(L["ch_label"])}</li>', '<li><b>Graded on</b> attendance and participation</li>']
     top = f'{hero(L)}<h2>Lab {L["n"]} Workshop: <span lang="fr">{e(L["title"])}</span></h2><ul class="facts">{"".join(facts)}</ul>'
     body = top + workshop_tab(L, v).replace("<h2>Workshop</h2>", "", 1) + f'<div class="note"><b>Next:</b> your TalkAbroad conversation is a separate item, <b>Lab {L["n"]}: TalkAbroad conversation</b>, with its own dropbox.</div>'
     tabs = [("workshop", f"Lab {L['n']}", "Workshop", body, ""), ("vocabulary", e(L["ch_label"]), "Vocabulary", vocab_tab(L, v), "")]
@@ -925,7 +935,7 @@ def walt_page(L, v):
     a, H = L["alt"], C["alt_help"]
     talk = a.get("talk", True)
     if a.get("mode") == "review": return walt_review_page(L, v)
-    WL = dict(L, date=L.get("workshop_date") or L["date"]) if C.get("talk_dropbox") else L   # 2026-11-16: due with the workshop, not the conversation
+    WL = ws_of(L) if C.get("talk_dropbox") else L   # 2026-11-16: due with the workshop, not the conversation
     facts = [due_chip(WL, v), f'<li>{e(L["ch_label"])}</li>', '<li><b>Mode</b> Video + reflection sheet</li>', '<li><b>Length</b> 1.5–2 min</li>']
     still = ('<div class="note"><b>Your TalkAbroad conversation is still due</b>' + (f' {due_long(L, v)}, in the Lab {L["n"]} TalkAbroad dropbox' if C.get("talk_dropbox") and L["date"] else '') + '. This replaces the workshop only.</div>') if talk else ""
     task = [hero(L), f'<h2>Lab {L["n"]}: <span lang="es">{e(a["t"])}</span></h2>', '<ul class="facts">' + "".join(facts) + "</ul>",
@@ -958,7 +968,7 @@ def walt_review_page(L, v):
     After (After form from their own recording + a 1-minute correction video, TalkAbroad dropbox, with the conversation).
     Offered only by the professor or the lab coordinator."""
     a, H = L["alt"], C["alt_help"]
-    WL = dict(L, date=L.get("workshop_date") or L["date"])
+    WL = ws_of(L)
     q = f'?lab={L["n"]}'
     before = f'<a href="../workshop-alternative.html{q}" target="_blank" rel="noopener">Download the Before form</a>'
     after = f'<a href="../workshop-alternative-after.html{q}" target="_blank" rel="noopener">Download the After form</a>'
@@ -1235,14 +1245,14 @@ def folder_page(v):
     rows = "".join(f"""<div class="labrow"{f' data-due="{due_iso(L, v)}"' if L["date"] else ""}><span class="n" aria-hidden="true">{L["n"]}</span><div>
 <p class="labstate" aria-hidden="false"></p>
 <h3>Lab {L["n"]}: <span lang="{C.get("locale", "es")}">{e(L["title"])}</span></h3>
-<p class="meta"><b>{task_due(L, v)}</b> · {e(L["ch_label"])} · {L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
+<p class="meta"><b>{task_due(L, v)}</b> · {e(L["ch_label"])}{"" if C.get("talk_dropbox") else " · " + L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
 {quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>{"TalkAbroad" if C.get("platform") == "talkabroad" else "Bongo"}:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
     rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + {e(l0["title"])}</h3>
-<p class="meta"><b>{lab0_due(v)}</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
+<p class="meta"><b>{re.sub(r"^Due [A-Z][a-z]{2}, ", "Due ", lab0_due(v)) if C.get("talk_dropbox") else lab0_due(v)}</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
 <p style="margin:0">Pass the Guidelines Quiz, then record a one-minute test with your camera and PowerPoint slides. Together they unlock the labs.</p></div></div>""" + rows
-    tasks = (f'<h2>Lab tasks</h2><p>{e(v.get("term", SEMESTER))}. ' + (f"All due by {v.due_time}." if v.has_dates else "Due dates are in D2L.") + f"</p>{rows}"
+    tasks = (f'<h2>Lab tasks</h2><p>{e(v.get("term", SEMESTER))}. ' + ((f"All due on {v.due_day}s." if C.get("talk_dropbox") else f"All due by {v.due_time}.") if v.has_dates else "Due dates are in D2L.") + f"</p>{rows}"
              '<div class="note" style="margin-top:16px"><b>Don\'t see the labs in D2L?</b> They unlock when you complete Lab 0 (the Guidelines Quiz and the Bongo setup check). '
              'Review the <a href="#requirements" data-goto="requirements">Requirements</a> first.</div>')
     wc = tutoring_line(v)
