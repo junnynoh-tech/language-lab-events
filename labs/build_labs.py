@@ -2,6 +2,7 @@
 
     python3 labs/build_labs.py                 build every course whose status is "approved" -> instructions/<code>/
     python3 labs/build_labs.py --sync-engine   first copy the engine from TeachingOS (labs/lab-builder), then build
+                                               (stops if labs/engine/ was edited directly; see sync_engine)
     python3 labs/build_labs.py --import CODE SRC   (TeachingOS only) bring a course's local source into labs/courses/CODE
     python3 labs/build_labs.py --to-local      (TeachingOS only) write the GitHub edits back to the local source folders
 
@@ -21,7 +22,7 @@ What lives where (no student data anywhere):
 The editor stores lists of pairs as named fields ({"question", "guide"} instead of ["…", "…"]); decode() turns them back
 into the engine's shape, and the round trip is checked (python3 labs/build_labs.py --check).
 """
-import json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -228,10 +229,44 @@ def build():
 
 # ---------------- TeachingOS helpers ----------------
 TOS = REPO.parent / "lab-builder"
-def sync_engine():
+# Sync guard (Phase 0, 2026-12-12). labs/engine/.synced.json holds each engine file's SHA-256 as of the last sync. If the
+# copy here no longer matches that record, it was edited directly (as on 2026-12-11), and a plain sync would overwrite
+# those edits with an older lab-builder copy: stop instead, before anything is built, committed or pushed.
+SYNC_RECORD = ENGINE / ".synced.json"
+ENGINE_BACKUPS = REPO.parent / "_engine-backups"        # outside the repository, so a backup is never published
+sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None
+
+def write_sync_record():
+    rec = dump({"_about": "SHA-256 of each engine file at the last sync from lab-builder (build_labs.py --sync-engine). "
+                          "Don't edit; a mismatch means labs/engine/ was changed directly.",
+                "files": {f: sha(ENGINE / f) for f in ENGINE_FILES}})
+    if not SYNC_RECORD.exists() or SYNC_RECORD.read_text(encoding="utf-8") != rec: SYNC_RECORD.write_text(rec, encoding="utf-8")
+
+def sync_engine(force=False):
     ENGINE.mkdir(exist_ok=True)
-    for f in ENGINE_FILES: shutil.copy(TOS / f, ENGINE / f)
-    print("engine copied from", TOS)
+    rec = load(SYNC_RECORD).get("files", {}) if SYNC_RECORD.exists() else None
+    missing = [f for f in ENGINE_FILES if not (TOS / f).exists()]
+    if missing: sys.exit(f"STOP: lab-builder is missing {', '.join(missing)} ({TOS}). Nothing was copied.")
+    differ = [f for f in ENGINE_FILES if sha(TOS / f) != sha(ENGINE / f)]
+    if not differ:
+        write_sync_record(); print("engine already identical to", TOS); return
+    edited = differ if rec is None else [f for f in differ if sha(ENGINE / f) != rec.get(f)]
+    if edited and not force:
+        why = "there is no sync record yet" if rec is None else "they were changed here since the last sync"
+        sys.exit("STOP: --sync-engine would overwrite labs/engine/ " + ", ".join(edited) + f" ({why}).\n"
+                 "  Nothing was copied. If the copy here is the newer one, copy it to lab-builder first:\n"
+                 + "".join(f"    cp {ENGINE / f} {TOS / f}\n" for f in edited)
+                 + "  then run --sync-engine again. To discard the edits here instead: --sync-engine --overwrite-engine-edits")
+    if edited:   # forced: report, back up, verify the backup, then copy
+        stamp = time.strftime("%Y-%m-%d_%H%M%S"); bk = ENGINE_BACKUPS / stamp; bk.mkdir(parents=True, exist_ok=False)
+        print("FORCED: overwriting labs/engine/ files that differ from the sync record:")
+        for f in edited:
+            print(f"  {f}: here {sha(ENGINE / f)[:12]} -> lab-builder {sha(TOS / f)[:12]}")
+            shutil.copy2(ENGINE / f, bk / f)
+            if sha(bk / f) != sha(ENGINE / f): sys.exit(f"STOP: backup of {f} didn't verify. Nothing was copied.")
+        print("  backup:", bk)
+    for f in differ: shutil.copy(TOS / f, ENGINE / f)
+    write_sync_record(); print("engine copied from", TOS, "(" + ", ".join(differ) + ")")
 
 QUIZ_FACTS = lambda q: {lid: {"blocks": [{"kind": "item", "type": b["type"], "points": b["points"]} for b in x.get("blocks", []) if b.get("kind") == "item"]} for lid, x in q.items()}
 
@@ -269,5 +304,5 @@ if __name__ == "__main__":
     if "--import" in a: i = a.index("--import"); import_course(a[i + 1], a[i + 2]); sys.exit()
     if "--to-local" in a: to_local(); sys.exit()
     if "--check" in a: sys.exit(0 if check() else 1)
-    if "--sync-engine" in a: sync_engine()
+    if "--sync-engine" in a or "--overwrite-engine-edits" in a: sync_engine(force="--overwrite-engine-edits" in a)
     build()

@@ -1,0 +1,10 @@
+{
+ "_about": "SHA-256 of each engine file at the last sync from lab-builder (build_labs.py --sync-engine). Don't edit; a mismatch means labs/engine/ was changed directly.",
+ "files": {
+  "build.py": "204b7077d404a6f0bbc5cd20662bccfa6dc434ab66b63353219e81085dd9e4e8",
+  "make_site.py": "ac5b8564e093c45625284a73539a36185d1c01bae6a19cdbf2194efb3cee12b8",
+  "keyboard.py": "369deadf9f9475fb448f1c752ddd9241ae899d8e5100c417a73a807945c020d9",
+  "keyboard_fr.py": "32bf37d57754a04c280487e1bb10391e3b505a5fbe7b17470eadec8a692814ce",
+  "fr_locale.py": "ba9d829ec7eb5a13023637cb8c354d27c9e4a4ef0d8bee2c87b5324441ad1b17"
+ }
+}
