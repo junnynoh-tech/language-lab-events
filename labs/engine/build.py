@@ -133,13 +133,6 @@ def lab0_due(v, long=False):
     if not x: return "Complete in the first week"
     d = x["date"]
     return f"Due {d.strftime('%A, %B' if long else '%a, %b')} {d.day}, {x['time']}"
-def lab0_attr(v):
-    x = v.lab0
-    if not x: return ""
-    m = re.match(r"(\d+):(\d+)\s*([AP]M)", x["time"].upper())
-    if not m: return ""
-    h = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
-    return f' data-due="{x["date"].isoformat()}T{h:02d}:{m.group(2)}"'
 def due_chip(L, v):
     return f'<li class="due"><b>Due</b> {due(L, v)}</li>' if L["date"] else '<li class="due"><b>Due</b> date in D2L</li>'
 def due_iso(L, v):
@@ -1248,7 +1241,9 @@ def folder_page(v):
 <p class="meta"><b>{task_due(L, v)}</b> · {e(L["ch_label"])}{"" if C.get("talk_dropbox") else " · " + L["mode"]}{(" · " + str(L["prompts"]) + " prompts") if L.get("prompts") else ""}{" · video comment" if L.get("peer") else ""}</p>
 {quiz_line(L) if MINI_QUIZZES and L.get("quiz_topics") else ""}<p class="quizline"><b>{"TalkAbroad" if C.get("platform") == "talkabroad" else "Bongo"}:</b> {es(L["summary"])}</p></div></div>""" for L in v.labs)
     l0 = POLICY["lab0"]
-    rows = f"""<div class="labrow"{lab0_attr(v)}><span class="n" aria-hidden="true">0</span><div>
+    # 2026-12-13 (Approval 4b.4.2): Lab 0 is the setup step, not a lab in the sequence. Its row shows its due date as
+    # text but carries no data-due, so the status script (Current lab / Closed, and the switch to Lab tasks) starts at Lab 1.
+    rows = f"""<div class="labrow"><span class="n" aria-hidden="true">0</span><div>
 <h3>Lab 0: Guidelines Quiz + {e(l0["title"])}</h3>
 <p class="meta"><b>{re.sub(r"^Due [A-Z][a-z]{2}, ", "Due ", lab0_due(v)) if C.get("talk_dropbox") else lab0_due(v)}</b> · Quiz, then {l0["mode"]} · 0% of your grade</p>
 <p style="margin:0">Pass the Guidelines Quiz, then record a one-minute test with your camera and PowerPoint slides. Together they unlock the labs.</p></div></div>""" + rows
@@ -1292,8 +1287,8 @@ window.addEventListener('DOMContentLoaded', function(){
   var now = new Date(), rows = [].slice.call(document.querySelectorAll('.labrow[data-due]')), current = null;
   rows.forEach(function(r){
     var due = new Date(r.getAttribute('data-due')), st = r.querySelector('.labstate');
-    if(now > due){ r.classList.add('past'); st.textContent = 'Closed'; }
-    else if(!current){ current = r; r.classList.add('current'); st.textContent = 'Current lab'; }
+    if(now > due){ r.classList.add('past'); if(st) st.textContent = 'Closed'; }
+    else if(!current){ current = r; r.classList.add('current'); if(st) st.textContent = 'Current lab'; }
   });
   if(rows.length && now > new Date(rows[0].getAttribute('data-due')) && !location.hash){
     var t = document.getElementById('tab-tasks'); if(t){ t.click(); try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} }
