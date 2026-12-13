@@ -400,8 +400,8 @@ window.addEventListener('DOMContentLoaded', function(){
   var now = new Date(), rows = [].slice.call(document.querySelectorAll('.labrow[data-due]')), current = null;
   rows.forEach(function(r){
     var due = new Date(r.getAttribute('data-due')), st = r.querySelector('.labstate');
-    if(now > due){ r.classList.add('past'); st.textContent = 'Closed'; }
-    else if(!current){ current = r; r.classList.add('current'); st.textContent = 'Current lab'; }
+    if(now > due){ r.classList.add('past'); if(st) st.textContent = 'Closed'; }
+    else if(!current){ current = r; r.classList.add('current'); if(st) st.textContent = 'Current lab'; }
   });
   if(rows.length && now > new Date(rows[0].getAttribute('data-due')) && !location.hash){
     var t = document.getElementById('tab-tasks'); if(t){ t.click(); try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} }
