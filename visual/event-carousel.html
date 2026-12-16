@@ -1116,10 +1116,19 @@ const _render = render; render = function () { _render(); applyView(); };
 const CAMPUS_COLOR = { gvl: '#1A3A6B', dah: '#166534', ocn: '#5B21B6', cmg: '#155E75', all: '#1A3A6B' };
 function campusTheme() { const c = campusFilter || 'all'; document.documentElement.dataset.campus = c;
   const sub = $('sub'); if (sub) sub.textContent = c === 'all' ? 'Upcoming events across UNG campuses' : `Upcoming events · ${campusName(c)} campus`; }
+/* a campus switch starts over on the main carousel (2026-12-16, Daniel: the previous campus's flyers stayed on screen after
+   the curtain, from the spin view, which sits over the slides and isn't rebuilt): spin, details, preview and page turns close */
+function home() {
+  if (SP) { cancelAnimationFrame(SP.raf); SP.el.remove(); document.querySelector('#carousel .stage')?.classList.remove('spinning'); SP = null; }
+  document.querySelectorAll('.peek').forEach(x => x.classList.remove('on'));
+  if ($('details-over')) { if (history.state?.over) { try { history.replaceState(null, ''); } catch (e) {} } closeOver(true); }
+  document.querySelectorAll('.flipcard.flipped').forEach(x => flip(+x.dataset.flip, false, true));
+  $('carousel')?.scrollIntoView({ block: 'nearest' });
+}
 function curtain(c) {
   let cu = $('curtain'); if (!cu) { document.body.insertAdjacentHTML('beforeend', '<div class="curtain" id="curtain" aria-hidden="true"><i class="l"></i><i class="r"></i><b></b></div>'); cu = $('curtain'); }
   cu.style.setProperty('--cc', CAMPUS_COLOR[c] || CAMPUS_COLOR.all); cu.querySelector('b').textContent = c === 'all' ? 'All campuses' : campusName(c);
-  const swap = () => { campusFilter = c; idx = 0; render(); $('live').textContent = `Showing ${c === 'all' ? 'all campuses' : campusName(c)}: ${LIST.length} event${LIST.length === 1 ? '' : 's'}.`; };
+  const swap = () => { home(); campusFilter = c; idx = 0; render(); $('live').textContent = `Showing ${c === 'all' ? 'all campuses' : campusName(c)}: ${LIST.length} event${LIST.length === 1 ? '' : 's'}.`; };
   if (RM) { swap(); return; }
   cu.className = 'curtain'; void cu.offsetWidth; cu.classList.add('close');
   setTimeout(() => { swap(); cu.classList.add('open'); }, 520);
